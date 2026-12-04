@@ -222,6 +222,7 @@ function onAttempt(sess, item, r) {
     else if (t === 'jump-test-failed') lines.push('Jump test over. Back to the frontier.');
     else if (t === 'rescue') lines.push('Next: a fresh one of the same kind. Get it right to carry on.');
     else if (t === 'rescue-cleared') lines.push('Back on track.');
+    else if (t === 'rescue-ended') lines.push('Read the worked solution below. We’ll move on for now; this one comes back in review tomorrow.');
     else if (t === 'prerequisite-suggested') {
       lines.push(`This one keeps catching you. Short detour first: ${e.problems || 3} problems on ${nm} (Level ${e.level}), then straight back.`);
     } else if (t === 'detour-done') lines.push(`Detour done. Back to ${subName(e.returnTo)}.`);

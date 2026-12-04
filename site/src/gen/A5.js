@@ -1,7 +1,7 @@
 // A5 Percentages — generators (Topic Map v5.1 §A5). Calculator from L3.
 // L1 multiples of 10% on easy amounts → L2 any whole percentage → L3 decimals and reverse problems → L4 several changes, stories.
 import { int, choose, pick } from '../core/rng.js';
-import { F, gcd, key, texQ } from '../core/num.js';
+import { F, gcd, key, texQ, moneyAnswer } from '../core/num.js';
 import { Q, isTerm, dstr, rhu, dn, dpOf, tx, nt, pt, approx, money } from './A4.js';
 
 const pc = (p) => `${nt(p)}\\%`;                                    // LaTeX "17.5\%"
@@ -10,7 +10,7 @@ const DEC_PCTS = ['2.5', '12.5', '17.5', '7.5', '0.5', '3.5', '4.5', '1.5', '22.
 const dpN = (n) => `${n} decimal place${n > 1 ? 's' : ''}`;
 const ask = (n) => ` Give your answer to ${dpN(n)}.`;
 const m$ = (s) => (Q(s).d === 1n ? pt(dstr(Q(s))) : pt(rhu(Q(s), 2)));       // plain-text money amount: £800 or £12.50
-const rounded = (f, n) => { const v = rhu(f, n); return { value: v, display: nt(v), params: { dp: n } }; };
+const rounded = (f, n, isMoney = false) => { const v = rhu(f, n); return isMoney ? { value: v, display: '\\pounds' + nt(v), params: { dp: n, money: true } } : { value: v, display: nt(v), params: { dp: n } }; };
 const roundLine = (f, n) => (isTerm(f) && dpOf(dstr(f)) <= n ? `This is exact; to ${dpN(n)}: ${tx(nt(rhu(f, n)))}` : `Round to ${dpN(n)}: ${tx(nt(rhu(f, n)))}`);
 const wholePct = (q, lo, hi) => String(int(q, lo, hi));
 const anyPct = (q) => (int(q, 0, 2) === 0 ? choose(q, DEC_PCTS) : String(int(q, 1, 60)));
@@ -73,7 +73,7 @@ const gPercentOf = {
     const prompt = inp.context === null ? `Work out ${tx(`${pc(inp.percent)}`)} of ${tx(nt(inp.amount))}.`
       : PO_CTX[inp.context].replace('{a}', inp.context === 1 ? m$(inp.amount) : pt(inp.amount)).replace('{p}', inp.percent);
     return {
-      prompt: prompt + ask(2), answer: rounded(v, 2),
+      prompt: prompt + ask(2), answer: rounded(v, 2, inp.context === 1),
       solution: [`${tx(`${pc(inp.percent)} = ${nt(inp.percent)} \\div 100 = ${nt(m)}`)}`, tx(`${nt(m)} \\times ${nt(inp.amount)} = ${approx(v)}`), roundLine(v, 2), `Answer: ${tx(nt(rhu(v, 2)))}`],
     };
   },
@@ -136,7 +136,7 @@ const gMultiplier = {
     const prompt = inp.context === null ? `${inp.dir === 'up' ? 'Increase' : 'Decrease'} ${tx(nt(inp.amount))} by ${tx(pc(inp.percent))} using a multiplier.`
       : MU_CTX[inp.context][1].replace('{a}', isMoney ? m$(inp.amount) : pt(inp.amount)).replace('{p}', inp.percent);
     return {
-      prompt: prompt + ask(2), answer: rounded(v, 2),
+      prompt: prompt + ask(2), answer: rounded(v, 2, isMoney),
       solution: [`Multiplier: ${tx(`1 ${inp.dir === 'up' ? '+' : '-'} ${nt(dstr(p))} = ${nt(dstr(mult))}`)}`,
         tx(`${nt(inp.amount)} \\times ${nt(dstr(mult))} = ${approx(v)}`), roundLine(v, 2), `Answer: ${tx(nt(rhu(v, 2)))}`],
     };
@@ -203,7 +203,7 @@ const gReverse = {
     const prompt = inp.context === null ? `After a ${tx(pc(inp.percent))} ${inp.dir === 'up' ? 'increase' : 'decrease'} an amount is ${tx(nt(inp.final))}. Find the original amount.`
       : RV_CTX[inp.context][1].replace('{a}', m$(inp.final)).replace('{p}', inp.percent);
     return {
-      prompt: prompt + ask(2), answer: rounded(v, 2),
+      prompt: prompt + ask(2), answer: rounded(v, 2, inp.context !== null),
       solution: [`The multiplier for a ${pc(inp.percent).replace('\\%', '%')} ${inp.dir === 'up' ? 'increase' : 'decrease'} is ${tx(nt(dstr(mult)))}, so original ${tx(`\\times ${nt(dstr(mult))} = ${nt(inp.final)}`)}`,
         `Divide: ${tx(`${nt(inp.final)} \\div ${nt(dstr(mult))} = ${approx(v)}`)}`, roundLine(v, 2), `Answer: ${tx(nt(rhu(v, 2)))}`],
     };
@@ -231,7 +231,7 @@ const gSimple = {
       `Interest: ${tx(`${nt(P)} \\times ${nt(inp.rate)} \\div 100 \\times ${texQ(yrs)} = ${approx(I)}`)}`];
     if (inp.ask === 'total') sol.push(`Total: ${tx(`${nt(P)} + ${approx(I)} = ${approx(T)}`)}`);
     sol.push(roundLine(v, 2), `Answer: ${money(v)}`);
-    return { prompt: who + q + ask(2), answer: { value: rhu(v, 2), display: '\\pounds' + nt(rhu(v, 2)), params: { dp: 2 } }, solution: sol.slice(0, 6) };
+    return { prompt: who + q + ask(2), answer: rounded(v, 2, true), solution: sol.slice(0, 6) };
   },
 };
 
@@ -261,7 +261,7 @@ const gRepeated = {
   build(L, inp) {
     const mults = inp.changes.map((c) => (c.dir === 'up' ? F(1).add(Q(c.percent).div(H)) : F(1).sub(Q(c.percent).div(H))));
     const v = mults.reduce((a, m) => a.mul(m), Q(inp.amount)); const same = inp.context !== null; const n = inp.changes.length;
-    let prompt, sol;
+    let prompt, sol; const isMoney = !same || inp.context !== 2;
     if (same) {
       const t = RC_SAME[inp.context]; const isMoney = inp.context !== 2;
       prompt = t[1].replace('{a}', isMoney ? m$(inp.amount) : pt(inp.amount)).replace('{p}', inp.changes[0].percent).replace('{n}', n);
@@ -271,7 +271,7 @@ const gRepeated = {
       prompt = `A price of £${m$(inp.amount)} is ${words}. Find the final price, in £.`;
       sol = [`Multipliers: ${tx(mults.map((m) => nt(dstr(m))).join(',\\ '))}`, `${tx(`${nt(inp.amount)} \\times ${mults.map((m) => nt(dstr(m))).join(' \\times ')} = ${approx(v)}`)}`];
     }
-    return { prompt: prompt + ask(2), answer: rounded(v, 2), solution: [...sol, roundLine(v, 2), `Answer: ${tx(nt(rhu(v, 2)))}`] };
+    return { prompt: prompt + ask(2), answer: rounded(v, 2, isMoney), solution: [...sol, roundLine(v, 2), `Answer: ${tx(nt(rhu(v, 2)))}`] };
   },
 };
 
@@ -332,8 +332,8 @@ export const fullProblems = {
       return {
         prompt: `A ${inp.item} costs £${m$(inp.total)} including ${inp.rate}% VAT. Find the price before VAT and the VAT paid.`,
         steps: [
-          { prompt: `Find the price before VAT, in £. Give your answer to 2 decimal places.`, subskill: 'A5.reverse', answer: { value: b2, display: nt(b2), params: { dp: 2 } } },
-          { prompt: `Find the VAT paid, in £.`, subskill: 'A4.add-sub', answer: { value: dstr(vat), display: nt(dstr(vat)) } },
+          { prompt: `Find the price before VAT, in £. Give your answer to 2 decimal places.`, subskill: 'A5.reverse', answer: rounded(before, 2, true) },
+          { prompt: `Find the VAT paid, in £.`, subskill: 'A4.add-sub', answer: moneyAnswer(vat) },
         ],
         answer: { value: { a: b2, b: v2 }, display: `\\pounds${nt(b2)}\\text{ and }\\pounds${nt(v2)}` },
         solution: [`Including VAT the multiplier is ${tx(nt(dstr(mult)))}.`, `Before VAT: ${tx(`${nt(rhu(Q(inp.total), 2))} \\div ${nt(dstr(mult))} = ${nt(b2)}`)}`,

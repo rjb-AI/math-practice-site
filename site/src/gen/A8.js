@@ -1,44 +1,12 @@
 // A8 Powers, roots, standard form and accuracy (Topic Map v5.1 A8). Contract §3.
 // Calculator: no-calc, except A8.bounds L3+ and A8.tolerance (calc).
 // This file also exports the shared exact-decimal helpers (round half up, sf, standard form) used by A9.
-import { F, key, texQ } from '../core/num.js';
+import { F, key, texQ, decStr, terminates, roundDp, exp10, roundSf, pow10, sform } from '../core/num.js';
 import { int, choose, pick } from '../core/rng.js';
 
-// ------------------------------------------------------------------ shared exact helpers
+// ------------------------------------------------------------------ shared exact helpers (rounding now lives in core/num.js)
 export const B10 = (k) => 10n ** BigInt(k);
-const fixed = (q, k) => { let s = q.toString(); if (k <= 0) return s; s = s.padStart(k + 1, '0'); return s.slice(0, -k) + '.' + s.slice(-k); };
-// exact decimal string of a terminating fraction ("0.0025", "-12.5", "300")
-export function decStr(f) {
-  const n = f.n, d = f.d; let dd = d;
-  while (dd % 2n === 0n) dd /= 2n; while (dd % 5n === 0n) dd /= 5n;
-  if (dd !== 1n) throw new Error('decStr: not a terminating decimal ' + f.toFraction());
-  let k = 0; while (B10(k) % d !== 0n) k++;
-  return (f.s < 0n && n !== 0n ? '-' : '') + fixed(n * (B10(k) / d), k);
-}
-export const terminates = (f) => { let d = f.d; while (d % 2n === 0n) d /= 2n; while (d % 5n === 0n) d /= 5n; return d === 1n; };
-// round half up (a 5 rounds away from zero) to dp decimal places; dp < 0 rounds to tens, hundreds, ...
-export function roundDp(f, dp) {
-  const neg = f.s < 0n, n = f.n, d = f.d;
-  let q, out;
-  if (dp >= 0) { const num = n * B10(dp); q = num / d; if (2n * (num % d) >= d) q++; out = fixed(q, dp); }
-  else { const den = d * B10(-dp); q = n / den; if (2n * (n % den) >= den) q++; out = (q * B10(-dp)).toString(); }
-  return (neg && q !== 0n ? '-' : '') + out;
-}
-// floor(log10 |f|), f != 0
-export function exp10(f) {
-  const n = f.n, d = f.d; let e = n.toString().length - d.toString().length;
-  const le = (k) => (k >= 0 ? B10(k) * d <= n : d <= n * B10(-k));
-  while (!le(e)) e--; while (le(e + 1)) e++; return e;
-}
-// round half up to sf significant figures; keeps significant trailing zeros ("2.10", "10.0", "45600")
-export function roundSf(f, sf) {
-  if (f.n === 0n) return '0';
-  const e = exp10(f); let s = roundDp(f, sf - 1 - e);
-  if (exp10(F(s)) > e) s = roundDp(f, sf - 2 - e);
-  return s;
-}
-export const pow10 = (e) => F(10).pow(e);
-export function sform(f) { const e = exp10(f); return { m: f.div(pow10(e)), e }; }
+export { decStr, terminates, roundDp, exp10, roundSf, pow10, sform };
 // LaTeX for an ASCII decimal string; integer parts of 5+ digits grouped with thin spaces
 export function numTex(s) {
   s = String(s); const neg = s.startsWith('-'); if (neg) s = s.slice(1);

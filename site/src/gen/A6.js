@@ -115,9 +115,10 @@ const gShare = {
     const shares = inp.ratio.map((x) => dstr(Q(x).mul(unit)));
     return {
       prompt: `${prompt} Work out each person's share in £, in the order ${listNames(nm)}.`,
-      answer: { value: shares, display: shares.map((s) => `\\pounds${Q(s).d === 1n ? nt(s) : nt(rhu(Q(s), 2))}`).join(',\\ ') },
+      // money (Topic Map §5): every share keeps 2 dp; the list shows one box per person
+      answer: { value: shares.map((s) => rhu(Q(s), 2)), display: shares.map((s) => `\\pounds${nt(rhu(Q(s), 2))}`).join(',\\ '), params: { n: shares.length, items: { type: 'decimal', exact: true, money: true } } },
       solution: [first, `Multiply each ratio number by one part: ${tx(inp.ratio.map((x, i) => `${nt(x)} \\times ${nt(dstr(unit))} = ${nt(shares[i])}`).join(',\\ '))}`,
-        `Answer: ${nm.map((x, i) => `${x} £${Q(shares[i]).d === 1n ? pt(shares[i]) : pt(rhu(Q(shares[i]), 2))}`).join(', ')}`],
+        `Answer: ${nm.map((x, i) => `${x} £${pt(rhu(Q(shares[i]), 2))}`).join(', ')}`],
     };
   },
 };
@@ -158,7 +159,7 @@ const gUnitRate = {
       const rates = inp.packs.map((p) => Q(p.price).div(Q(p.qty)).mul(100)); const bi = rates[0].compare(rates[1]) < 0 ? 0 : 1; const v = rhu(rates[bi], 2);
       return {
         prompt: `Pack A: ${inp.packs[0].qty} g for £${rhu(Q(inp.packs[0].price), 2)}. Pack B: ${inp.packs[1].qty} g for £${rhu(Q(inp.packs[1].price), 2)}. Which pack is the better buy? Give the cost per 100 g of the better buy, in £, to 2 decimal places.`,
-        answer: { value: v, display: `\\pounds${nt(v)}`, params: { dp: 2 } },
+        answer: { value: v, display: `\\pounds${nt(v)}`, params: { dp: 2, money: true } },
         solution: [`Pack A: ${tx(`${nt(inp.packs[0].price)} \\div ${inp.packs[0].qty} \\times 100 = ${approx(rates[0])}`)}`, `Pack B: ${tx(`${nt(inp.packs[1].price)} \\div ${inp.packs[1].qty} \\times 100 = ${approx(rates[1])}`)}`,
           `Pack ${'AB'[bi]} costs less per 100 g, so it is the better buy: ${tx(nt(v))} to 2 dp.`, `Answer: Pack ${'AB'[bi]}, £${v} per 100 g`],
       };
@@ -166,7 +167,7 @@ const gUnitRate = {
     const t = UR_T[inp.template]; const v = Q(inp.top).div(Q(inp.bottom)).mul(Q(inp.per)); const isM = (k) => (k === 't' ? [0, 2, 5].includes(inp.template) : inp.template === 3);
     const prompt = t[0].replace('{t}', isM('t') ? rhu(Q(inp.top), 2) : pt(inp.top)).replace('{b}', isM('b') ? rhu(Q(inp.bottom), 2) : pt(inp.bottom)) + ` Give your answer to 2 decimal places.`;
     return {
-      prompt, answer: { value: rhu(v, 2), display: nt(rhu(v, 2)), params: { dp: 2 } },
+      prompt, answer: t[1] === 'money' ? { value: rhu(v, 2), display: `\\pounds${nt(rhu(v, 2))}`, params: { dp: 2, money: true } } : { value: rhu(v, 2), display: nt(rhu(v, 2)), params: { dp: 2 } },
       solution: [`Divide what you want "per" by the other amount: ${tx(`${nt(inp.top)} \\div ${nt(inp.bottom)}${inp.per !== '1' ? ` \\times ${inp.per}` : ''} = ${approx(v)}`)}`,
         isTerm(v) && dpOf(dstr(v)) <= 2 ? `This is exact; to 2 dp: ${tx(nt(rhu(v, 2)))}` : `Round to 2 decimal places: ${tx(nt(rhu(v, 2)))}`, `Answer: ${tx(nt(rhu(v, 2)))}`],
     };
@@ -196,12 +197,18 @@ const gProportion = {
     if (a === 'x') { num = [c, b]; den = d; } else if (b === 'x') { num = [a, d]; den = c; } else if (c === 'x') { num = [a, d]; den = b; } else { num = [b, c]; den = a; }
     const v = Q(num[0]).mul(Q(num[1])).div(Q(den)); const T = (s) => (s === 'x' ? 'x' : nt(s));
     const eq = `\\frac{${T(a)}}{${T(b)}} = \\frac{${T(c)}}{${T(d)}}`;
+    const isMoney = inp.context === 1; // money is a decimal to the nearest penny, not a fraction (finding R1-08)
     const prompt = inp.context === null || inp.context === undefined ? `Solve ${tx(eq)}. Give ${tx('x')} as a fraction or whole number.`
-      : PR_CTX[inp.context][0].replace('{a}', pt(a)).replace('{b}', inp.context === 1 ? rhu(Q(b), 2) : pt(b)).replace('{c}', pt(c)) + ' Give your answer as a fraction or whole number.';
+      : PR_CTX[inp.context][0].replace('{a}', pt(a)).replace('{b}', isMoney ? rhu(Q(b), 2) : pt(b)).replace('{c}', pt(c)) + (isMoney ? ' Give your answer to the nearest penny.' : ' Give your answer as a fraction or whole number.');
     const lines = [];
     if (inp.context !== null && inp.context !== undefined) lines.push(`Set up the proportion: ${tx(eq)}`);
     lines.push(`Cross-multiply: ${tx(`${T(a)} \\times ${T(d)} = ${T(b)} \\times ${T(c)}`)}`,
       `${tx(`x = \\frac{${nt(num[0])} \\times ${nt(num[1])}}{${nt(den)}} = ${texQ(v)}`)}`, `Answer: ${tx(`x = ${texQ(v)}`)}`);
+    if (isMoney) {
+      const m = rhu(v, 2);
+      lines.splice(lines.length - 1, 1, `To the nearest penny: ${tx(`\\pounds${nt(m)}`)}`, `Answer: ${tx(`\\pounds${nt(m)}`)}`);
+      return { prompt, answer: { value: m, display: `\\pounds${nt(m)}`, params: { type: 'decimal', dp: 2, money: true } }, solution: lines };
+    }
     return { prompt, answer: { value: key(v), display: texQ(v) }, solution: lines };
   },
 };
@@ -265,7 +272,8 @@ const gDirectInverse = {
     const [yv, xv, yu, xu, sentence] = DI_CTX[inp.kind][inp.context]; const x1 = Q(inp.x1), y1 = Q(inp.y1), x2 = Q(inp.x2);
     const pw = inp.kind === 'square' || inp.kind === 'inv-square' ? 2 : 1; const inv = inp.kind === 'inverse' || inp.kind === 'inv-square';
     const xp1 = x1.pow(pw), xp2 = x2.pow(pw); const k = inv ? y1.mul(xp1) : y1.div(xp1); const y2 = inv ? k.div(xp2) : k.mul(xp2); const v = rsf(y2, 3);
-    const u = (s) => (s ? `\\text{ ${s}}` : ''); const xs = pw === 2 ? `${xv}^2` : xv;
+    // Ω in math mode: no KaTeX strict warning (R1-12)
+    const u = (s) => (s === 'Ω' ? '\\,\\Omega' : s ? `\\text{ ${s}}` : ''); const xs = pw === 2 ? `${xv}^2` : xv;
     const law = inv ? `${yv} = \\frac{k}{${xs}}` : `${yv} = k${xs}`;
     return {
       prompt: `${sentence} When ${tx(`${xv} = ${nt(inp.x1)}${u(xu)}`)}, ${tx(`${yv} = ${nt(inp.y1)}${u(yu)}`)}. Find ${tx(yv)} when ${tx(`${xv} = ${nt(inp.x2)}${u(xu)}`)}. Give your answer to 3 significant figures.`,

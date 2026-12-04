@@ -36,9 +36,21 @@ export const VERDICT = {
   wrong: { icon: '✗', word: 'Not quite', cls: 'bad' },
 };
 
-// Answer value (contract §3.1 shapes) -> plain display text with Unicode minus
-export function valueText(v) {
+// Answer value (contract §3.1 shapes) -> plain display text with Unicode minus.
+// With the spec, template boxes are put back into their pattern ("6.3 × 10^3", "0.1(6)", "43 r 2").
+export function valueText(v, spec) {
   if (v == null) return '';
+  if (spec && spec.type === 'template' && v && Array.isArray(v.boxes)) {
+    const b = v.boxes.map((x) => valueText(x));
+    if (spec.kind === 'digits' || (typeof spec.pattern === 'object' && spec.pattern?.form === 'digits') || /^digits\(/.test(String(spec.pattern))) return b.join('');
+    if (spec.kind === 'recurring') return `${b[0] || '0'}.${b[1] || ''}(${b[2] || ''})`;
+    const pat = Array.isArray(spec.pattern) ? spec.pattern[v.form || 0] : spec.pattern;
+    if (typeof pat === 'string' && pat !== 'shown') {
+      let i = 0; const nxt = () => (i < b.length ? b[i++] : '');
+      const out = pat.replace(/\[prefix\]|\{[^{}_]+\/[^{}_]+\}|_/g, () => nxt());
+      if (i === b.length) return out.replace(/-/g, '−');
+    }
+  }
   if (typeof v === 'string') return v.replace(/-/g, '−').replace(/\binf\b/g, '∞');
   if (Array.isArray(v)) return v.map(valueText).join(', ');
   if (typeof v === 'object') {

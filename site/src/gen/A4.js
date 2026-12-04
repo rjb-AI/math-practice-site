@@ -1,7 +1,7 @@
 // A4 Decimals — generators (Topic Map v5.1 §A4). No calculator. No negatives.
 // Also exports the exact-decimal helpers used by A5.js and A6.js (one shared round-half-up).
 import { int, choose, pick } from '../core/rng.js';
-import { F, Fr, gcd, key, texQ } from '../core/num.js';
+import { F, Fr, gcd, key, texQ, roundDp, roundSf, moneyAnswer } from '../core/num.js';
 
 // ------------------------------------------------------------------ exact decimal helpers
 const P10 = (k) => 10n ** BigInt(k);
@@ -15,24 +15,10 @@ export function dstr(f) {
   const m = f.n * (P10(k) / f.d); let s = fixed(m, k); if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
   return (neg && m !== 0n ? '-' : '') + s;
 }
-// THE rounding helper: round half up (away from zero) on exact values, exactly dp places ("6.00")
-export function rhu(f, dp) {
-  f = Q(f); const neg = f.s < 0n; const n = f.n, d = f.d;
-  const m = (2n * n * P10(dp) + d) / (2n * d);
-  return (neg && m !== 0n ? '-' : '') + fixed(m, dp);
-}
-// round to sf significant figures (half up), keeping the significant trailing zeros ("12.0", "0.0450", "12300")
-export function rsf(f, sf) {
-  f = Q(f); if (f.n === 0n) return '0'; const neg = f.s < 0n; const n = f.n, d = f.d;
-  let e = n.toString().length - d.toString().length; // 10^e <= x < 10^(e+1)
-  const ge = (e) => (e >= 0 ? n >= d * P10(e) : n * P10(-e) >= d);
-  while (!ge(e)) e--; while (ge(e + 1)) e++;
-  let dp = sf - 1 - e;
-  const rnd = (dp) => (dp >= 0 ? (2n * n * P10(dp) + d) / (2n * d) : (2n * n + d * P10(-dp)) / (2n * d * P10(-dp)));
-  let m = rnd(dp); if (m >= P10(sf)) { dp -= 1; m = rnd(dp); }
-  const s = dp >= 0 ? fixed(m, dp) : (m * P10(-dp)).toString();
-  return (neg ? '-' : '') + s;
-}
+// THE rounding helpers (core/num.js): round half up on exact values, exactly dp places ("6.00"); sf keeps
+// significant trailing zeros ("12.0", "0.0450", "12300")
+export const rhu = (f, dp) => roundDp(Q(f), dp);
+export const rsf = (f, sf) => roundSf(Q(f), sf);
 export const dn = (n, k) => dstr(F(n).div(F(10).pow(k)));           // integer n / 10^k as a decimal string
 export const dpOf = (s) => { const t = String(s).split('.')[1]; return t ? t.length : 0; };
 export const tx = (s) => `\\(${s}\\)`;
@@ -115,7 +101,7 @@ const gOrder = {
     const lead = inp.context ? `These are the ${inp.context}: ${tx(list(xs))}. ` : '';
     return {
       prompt: `${lead}Write ${inp.context ? 'them' : `these ${xs.length} numbers`} in order, ${asc ? 'smallest' : 'largest'} first${inp.context ? '.' : `: ${tx(list(xs))}`}`,
-      answer: { value: sorted, display: list(sorted) },
+      answer: { value: sorted, display: list(sorted), params: { n: sorted.length } },
       solution: [
         `Give every number ${m} decimal places: ${tx(list(xs.map(pad)))}`,
         `Compare the whole parts, then the digits after the point from left to right.`,
@@ -287,11 +273,12 @@ const gAddSub = {
     const res = inp.op === '+' ? Q(inp.a).add(Q(inp.b)) : Q(inp.a).sub(Q(inp.b)); const v = dstr(res);
     const m = Math.max(dpOf(inp.a), dpOf(inp.b)); const opT = inp.op === '+' ? '+' : '-';
     const expr = `${nt(inp.a)} ${opT} ${nt(inp.b)}`;
-    const fm = (x) => (inp.context !== null && AS_CTX[inp.context][1] === 'money' ? rhu(Q(x), 2) : pt(x));
+    const isMoney = inp.context !== null && AS_CTX[inp.context][1] === 'money';
+    const fm = (x) => (isMoney ? rhu(Q(x), 2) : pt(x));
     const prompt = inp.context === null ? `Work out ${tx(expr)}.` : AS_CTX[inp.context][2].replace('{a}', fm(inp.a)).replace('{b}', fm(inp.b));
     return {
       prompt,
-      answer: { value: v, display: nt(v) },
+      answer: isMoney ? moneyAnswer(res) : { value: v, display: nt(v) },
       solution: [
         `Line up the decimal points; fill gaps with zeros: ${tx(`${nt(rhu(Q(inp.a), m))} ${opT} ${nt(rhu(Q(inp.b), m))}`)}`,
         `${inp.op === '+' ? 'Add' : 'Subtract'} column by column from the right: ${tx(`${nt(rhu(res, m))}`)}`,
@@ -327,10 +314,11 @@ const gMul = {
   build(L, inp) {
     const p = Q(inp.a).mul(Q(inp.b)); const v = dstr(p); const da = dpOf(inp.a), db = dpOf(inp.b);
     const ia = Number(inp.a.replace('.', '')), ib = Number(inp.b.replace('.', '')); const prod = ia * ib;
-    const prompt = inp.context === null ? `Work out ${tx(`${nt(inp.a)} \\times ${nt(inp.b)}`)}.` : MUL_CTX[inp.context][0].replace('{a}', MUL_CTX[inp.context][1] === 'money' ? rhu(Q(inp.a), 2) : inp.a).replace('{b}', inp.b);
+    const isMoney = inp.context !== null && MUL_CTX[inp.context][1] === 'money';
+    const prompt = inp.context === null ? `Work out ${tx(`${nt(inp.a)} \\times ${nt(inp.b)}`)}.` : MUL_CTX[inp.context][0].replace('{a}', isMoney ? rhu(Q(inp.a), 2) : inp.a).replace('{b}', inp.b);
     return {
       prompt,
-      answer: { value: v, display: nt(v) },
+      answer: isMoney ? moneyAnswer(p) : { value: v, display: nt(v) },
       solution: [
         `Ignore the points: ${tx(`${ia} \\times ${ib} = ${nt(String(prod))}`)}`,
         `Decimal places: ${da} + ${db} = ${da + db}, so the answer is ${tx(nt(rhu(p, da + db)))}`,
@@ -434,8 +422,8 @@ export const fullProblems = {
         steps: [
           { prompt: `Work out ${tx(`${inp.budget} \\div ${inp.price}`)}${exact ? '' : ' to 2 decimal places'}.`, subskill: 'A4.divide', answer: s1 },
           { prompt: `How many whole ${inp.item} can you buy?`, subskill: 'A4.divide', answer: { value: n, display: n, params: { type: 'integer' } } },
-          { prompt: `What do ${n} ${inp.item} cost, in £? (${tx(`${n} \\times ${inp.price}`)})`, subskill: 'A4.multiply', answer: { value: dstr(cost), display: nt(dstr(cost)) } },
-          { prompt: `What change is left from £${inp.budget}, in £?`, subskill: 'A4.add-sub', answer: { value: dstr(change), display: nt(dstr(change)) } },
+          { prompt: `What do ${n} ${inp.item} cost, in £? (${tx(`${n} \\times ${inp.price}`)})`, subskill: 'A4.multiply', answer: moneyAnswer(cost) },
+          { prompt: `What change is left from £${inp.budget}, in £?`, subskill: 'A4.add-sub', answer: moneyAnswer(change) },
         ],
         answer: { value: { a: n, b: rhu(change, 2) }, display: `${n}\\text{ ${inp.item}, }${moneyT(change)}\\text{ change}` },
         solution: [

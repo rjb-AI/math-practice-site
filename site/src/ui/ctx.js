@@ -143,7 +143,7 @@ export async function makeFullProblem(fpId, level) {
   const steps = (p.steps || []).map((s, i) => {
     const d = data?.steps?.[i];
     let spec;
-    if (d && d.subskill === s.subskill && d.specFrom !== 'subskill' && d.answerSpec) spec = { ...resolveSpec(d.answerSpec, level), ...(s.answer?.params || {}) };
+    if (d && d.subskill === s.subskill && d.specFrom !== 'subskill' && d.answerSpec) spec = { ...resolveSpec(d.answerSpec, level), ...(s.answer?.params || {}), level, subskill: s.subskill };
     else spec = specFor(ctx.skills, s.subskill, level, s.answer?.params);
     return { ...s, spec };
   });

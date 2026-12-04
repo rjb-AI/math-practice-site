@@ -10,6 +10,13 @@ const ap = (u, op, w) => (op === '+' ? u + w : op === '-' ? u - w : op === '*' ?
 const chainTex = (nums, ops) => nums.map((n, i) => (i ? ` ${OPT[ops[i - 1]]} ${pm(n)}` : `${n}`)).join('');
 
 // ------------------------------------------------------------------ A7.number-line
+// A blank number line (ticks and labels, no points: the points would give the order away) that covers the
+// numbers with at most 20 steps, 0 always on it. Figure spec: src/figure/README.md numberLine.
+function lineFor(nums) {
+  const lo = Math.min(0, ...nums), hi = Math.max(0, ...nums);
+  const step = [1, 2, 5, 10, 20, 25, 50, 100].find((s) => Math.ceil(hi / s) - Math.floor(lo / s) <= 20);
+  return { type: 'numberLine', min: Math.floor(lo / step) * step, max: Math.ceil(hi / step) * step, step };
+}
 const temps = ['Oslo', 'Moscow', 'Ottawa', 'Reykjavik', 'Helsinki', 'Stockholm', 'Winnipeg', 'Anchorage', 'Ulaanbaatar', 'Tromsø'];
 const gNumberLine = {
   version: 1,
@@ -30,7 +37,7 @@ const gNumberLine = {
       ? `Midnight temperatures (°C): ${x.places.map((p, i) => `${p} \\(${x.nums[i]}\\)`).join(', ')}. Write the ${x.nums.length} temperatures in order, ${x.order === 'asc' ? 'coldest' : 'warmest'} first.`
       : `Write these ${x.nums.length} numbers in order, ${word}: ${shown}.`;
     const disp = sorted.join(',\\ ');
-    return { prompt, answer: ans(sorted.map(String), disp),
+    return { prompt, answer: ans(sorted.map(String), disp, { n: sorted.length }), figure: lineFor(x.nums),
       solution: fin(['On a number line, numbers further left are smaller; a negative with a bigger size is further left (\\(-7 < -3\\))',
         `Negatives: ${x.nums.filter((v) => v < 0).sort((a, b) => a - b).map((v) => `\\(${v}\\)`).join(' < ')}; then zero and positives`, `${word[0].toUpperCase() + word.slice(1)}: \\(${disp}\\)`], disp) };
   },

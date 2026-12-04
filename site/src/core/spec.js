@@ -23,3 +23,19 @@ export const specFor = (skills, subskillId, level, params) => {
   if (params && params.type) return { ...params, level, subskill: subskillId };
   return { ...resolveSpec(s.answerSpec, level), ...(params || {}), level, subskill: subskillId };
 };
+
+// Digits templates (A10): ONE canonical encoding shared by generators, the input and the checker.
+//   value  {boxes: [one digit each, most significant first]}, hex digits upper case
+//   params {pattern: "digits(N)" | "digits(fit)", base}   (skills.json may carry {form:'digits', size:'N'|'fit'})
+// The input shows one wide box and splits what was typed into one digit per box.
+// Returns {n: number|null, base: number|null} for a digits template spec, else null.
+export function digitsPattern(spec) {
+  if (!spec) return null;
+  const p = spec.pattern;
+  let size = null, isDigits = spec.kind === 'digits';
+  if (typeof p === 'string') { const m = /^\s*digits\((\d+|fit)\)\s*$/.exec(p); if (m) { isDigits = true; size = m[1]; } }
+  else if (p && typeof p === 'object' && !Array.isArray(p) && p.form === 'digits') { isDigits = true; size = String(p.size ?? 'fit'); }
+  if (!isDigits) return null;
+  const b = spec.base === 'shown' ? (spec.params || {}).base : spec.base;
+  return { n: size && /^\d+$/.test(size) ? Number(size) : null, base: Number.isInteger(Number(b)) && Number(b) > 1 ? Number(b) : null };
+}

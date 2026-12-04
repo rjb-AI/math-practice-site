@@ -69,7 +69,7 @@ export function askAnswer(area, fb, opts) {
     const v = res.verdict;
     if (attempts === 1) firstTry = isRight(v);
     unmount();
-    clear(box).append(h('p.your', 'Your answer: ', h('b', valueText(value))));
+    clear(box).append(h('p.your', 'Your answer: ', h('b', valueText(value, opts.spec))));
     const final = isRight(v) || attempts >= tries;
     const result = { firstTry, solved: isRight(v), attempts, verdict: v, input: value, final };
     const extra = opts.onAttempt?.(result) || {};
@@ -108,8 +108,8 @@ export function askAnswer(area, fb, opts) {
     for (const l of extra.lines || []) kids.push(typeof l === 'string' ? h('p.event', l) : l);
     if (!result.solved) {
       kids.push(h('div.side',
-        h('div', h('span.k', 'You'), h('div', valueText(result.input))),
-        h('div', h('span.k', 'Answer'), h('div', { html: opts.answer.display ? texHTML(opts.answer.display) : valueText(opts.answer.value) }))));
+        h('div', h('span.k', 'You'), h('div', valueText(result.input, opts.spec))),
+        h('div', h('span.k', 'Answer'), h('div', { html: opts.answer.display ? texHTML(opts.answer.display) : valueText(opts.answer.value, opts.spec) }))));
       if (opts.solution?.length) kids.push(h('div.solution', h('p.k', 'Worked solution'), opts.solution.map((l) => h('p', { html: mathHTML(l) }))));
     }
     card(result.solved ? result.verdict : 'wrong', ...kids);

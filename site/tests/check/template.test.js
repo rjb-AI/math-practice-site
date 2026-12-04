@@ -31,7 +31,11 @@ table('template boxes', [
   [B('mirror line _'), b('y = -x'), b('-x = y'), 'correct'],
   [B('mirror line _'), b('y = -x'), b('y = x'), 'wrong'],
   [B('mirror line _'), b('x = 3'), b('x = 3'), 'correct'],
-  [B('v = _ sin(_t + _)'), b('10', '314', '0.785'), b('10', '314', '0.7854'), 'correct'], // default 3 sf
+  [B('v = _ sin(_t + _)', { sf: 3 }), b('10', '314', '0.785'), b('10', '314', '0.7854'), 'correct-note'], // rounded boxes state sf (R1-05)
+  [B('_ r _'), b('2023', '1'), b('2024', '1'), 'wrong'], // exact numbers compare exactly (R1-05)
+  [B('_ ≤ x < _'), b('4550', '4650'), b('4551', '4650'), 'wrong'],
+  [B('_ ≤ x < _'), b('0.1635', '0.1645'), b('0.1636', '0.1645'), 'wrong'],
+  [B('_√_'), b('2', '3'), b('2', '3'), 'correct'],
   [B('v = _ sin(_t + _)'), b('10', '314', '0.785'), b('10', '314', '0.8'), 'wrong'],
   [B('y = _ + _x'), b('2.5', '0.75'), b('2.5', '0.75'), 'correct'],
   [B('_ remainder _'), b('15', '3'), b('15', ''), 'wrong'],
@@ -124,6 +128,11 @@ table('template ratio, digits, recurring, prefix, matrix', [
   [{ type: 'template', kind: 'digits', base: 16 }, b('3', 'F'), b('3', 'f'), 'correct'],
   [{ type: 'template', kind: 'digits', base: 16 }, b('3', 'F'), b('3', 'G'), 'wrong'],
   [{ type: 'template', kind: 'digits', base: 'shown' }, b('3', 'F'), b('3', 'F'), 'correct'],
+  [{ type: 'template', kind: 'digits', base: 2, pattern: 'digits(4)' }, b('0', '0', '1', '0'), b('0', '0', '1', '0'), 'correct'], // R1-01/02
+  [{ type: 'template', kind: 'digits', base: 2, pattern: 'digits(4)' }, b('0', '0', '1', '0'), b('0010'), 'correct'], // one-box value read the same
+  [{ type: 'template', base: 16, pattern: 'digits(2)' }, b('F', '6'), b('F', '6'), 'correct'], // kind from the pattern
+  [{ type: 'template', kind: 'digits', base: 16, pattern: 'digits(2)' }, b('F', '6'), b('0', 'F', '6'), 'correct'], // extra leading zero
+  [{ type: 'template', kind: 'digits', base: 2, pattern: 'digits(5)' }, b('1', '0', '0', '1', '1'), b('1', '0', '0', '1', '0'), 'wrong'],
   [{ type: 'template', kind: 'recurring' }, b('0', '', '3'), b('0', '', '3'), 'correct'],
   [{ type: 'template', kind: 'recurring' }, b('0', '', '3'), b('0', '', '33'), 'right-value', /shortest/],
   [{ type: 'template', kind: 'recurring' }, b('0', '', '3'), b('0', '3', '3'), 'right-value'],

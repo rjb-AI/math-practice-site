@@ -1,4 +1,5 @@
 // Template answers: numbers in boxes inside a fixed pattern (Topic Map §2, "How template boxes are compared").
+import { digitsPattern } from '../core/spec.js';
 import { Fr, Unreadable, readReal, compareNumber, gcdB, squareFree, normWord, rv, parseDecimal } from './num.js';
 
 export const boxesOf = (v) => {
@@ -27,7 +28,11 @@ function compareBox(ctx, spec, e, t) {
   if (normWord(e) === normWord(t)) return { verdict: 'correct' };
   if (isWord(e)) return { verdict: 'wrong' }; // a choice box such as {clockwise / anticlockwise}
   if (isNumeric(e) && !boxNeedsMath(e)) {
-    try { return compareNumber(e, t, { simplest: true, sf: spec.sf, defaultSf: 3, exact: false }); }
+    // Exact expected numbers (integers, decimals, fractions) are compared exactly unless the spec states a
+    // rounding (sf/dp). The 3 sf default (Map §2) is only for values that are not exact (√, π).
+    const ev = readReal(e);
+    const acc = spec.dp !== undefined && spec.dp !== null && spec.dp !== 'asked' ? { dp: Number(spec.dp) } : spec.sf !== undefined && spec.sf !== null && spec.sf !== 'asked' ? { sf: Number(spec.sf) } : {};
+    try { return compareNumber(ev, t, { simplest: true, ...acc, defaultSf: ev.q ? undefined : 3, exact: false }); }
     catch (err) { if (err.unreadable) return { verdict: 'wrong', note: err.message, unreadable: true }; throw err; }
   }
   if (boxNeedsMath(e) && ctx.math) return ctx.exprBox(e, t);
@@ -73,13 +78,19 @@ function ratioKind(eb, tb) {
 }
 
 // ---------- kind = digits ----------
+// Canonical encoding (core/spec.js digitsPattern): {boxes: [one digit each]}. The input sends one digit per
+// box too, but a box holding several digits (an older one-box value) is read the same way, so the number of
+// boxes never decides the verdict: the digit strings are compared, leading zeros aside.
 function digitsKind(spec, eb, tb) {
-  let base = Number(spec.base);
-  if (!Number.isInteger(base)) base = eb.some((d) => /[a-f]/i.test(d)) ? 16 : 0;
-  const ok = (d) => d === '' || (/^[0-9a-f]$/i.test(d) && (!base || parseInt(d, 16) < base));
-  if (!tb.every(ok)) return { verdict: 'wrong', note: base ? `Each box holds one base-${base} digit.` : undefined };
-  const read = (b) => b.join('').toUpperCase().replace(/^0+/, '') || '0';
-  return read(eb) === read(tb) ? { verdict: 'correct' } : { verdict: 'wrong' };
+  const dp = digitsPattern(spec) || {};
+  const E = eb.join('').replace(/\s+/g, '').toUpperCase(), T = tb.join('').replace(/\s+/g, '').toUpperCase();
+  let base = dp.base || Number(spec.base);
+  if (!Number.isInteger(base) || base < 2) base = /[A-F]/.test(E) ? 16 : 0;
+  if (T === '') return { verdict: 'wrong' };
+  const ok = (d) => /^[0-9A-F]$/.test(d) && (!base || parseInt(d, 16) < base);
+  if (![...T].every(ok)) return { verdict: 'wrong', note: base ? `Use only base-${base} digits.` : undefined };
+  const strip = (x) => x.replace(/^0+/, '') || '0';
+  return strip(E) === strip(T) ? { verdict: 'correct' } : { verdict: 'wrong' };
 }
 
 // ---------- kind = recurring ----------
@@ -234,8 +245,8 @@ export function checkTemplate(ctx, spec, expected, input) {
   const eb = boxesOf(expected), tb = boxesOf(input);
   if (!eb) throw new Error('template: expected value needs {boxes: [...]}');
   if (!tb) return { verdict: 'wrong', note: "Can't read this.", unreadable: true };
-  if (tb.length !== eb.length) return { verdict: 'wrong' };
-  const kind = spec.kind || 'boxes';
+  const kind = spec.kind || (digitsPattern(spec) ? 'digits' : 'boxes');
+  if (kind !== 'digits' && tb.length !== eb.length) return { verdict: 'wrong' };
   const pattern = typeof spec.pattern === 'string' ? spec.pattern : null;
   try {
     switch (kind) {

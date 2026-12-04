@@ -565,7 +565,7 @@ for (const id of Object.keys(B)) {
       if (id === 'A3.improper-to-mixed' || id === 'A3.add-mixed') answer = mixAns(parseQ(c.right));
       else if (id === 'A3.common-denom') answer = { value: c.right, display: c.right };
       else if (id === 'A3.compare') answer = { value: c.right, display: c.right };
-      else if (id === 'A3.order') answer = { value: c.right.split('|'), display: lx(c.rightText) };
+      else if (id === 'A3.order') { const v = c.right.split('|'); answer = { value: v, display: lx(c.rightText), params: { n: v.length } }; }
       else if (id === 'A3.of-amount') answer = L === 1 ? { value: c.right, display: c.right } : fracAns(parseQ(c.right));
       else answer = fracAns(parseQ(c.right));
       if (id === 'A3.improper-to-mixed') s.neg = inp.f.startsWith('-') ? `Work with the size ${inp.f.slice(1)}, then put the minus sign back` : '';

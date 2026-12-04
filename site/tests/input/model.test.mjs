@@ -123,7 +123,7 @@ test('degree sign: only one, dropped from the value', () => {
 
 test('functions, roots, abs, pi, letters → math.js text', () => {
   const ed = type(ed1(), ['3', 'sin', 'x', '→', '+', 'ln', '2', '→', '−', 'log', '1', '0', '0', '→', '+', '√', 'x', '→', '+', '|x|', '−', '2', '→', 'π']);
-  assert.equal(text(ed), '3*sin(x)+log(2)-log10(100)+sqrt(x)+abs(-2)*pi');
+  assert.equal(text(ed), '3*sin(x)+ln(2)-log10(100)+sqrt(x)+abs(-2)*pi');
   const e2 = type(ed1(), ['V', 'I', '(', 'R', '+', '2', ')', '(', 'x', ')']);
   assert.equal(text(e2), 'V*I*(R+2)*(x)');
 });
@@ -144,7 +144,7 @@ test('toLatex marks cursor and open slots', () => {
 });
 
 test('parseText round-trips getValue strings', () => {
-  for (const s of ['2*x^2+5*x-3', '(1)/(2)+x', '3*sin(x)+log(2)-log10(100)+sqrt(x)', 'x^(2*n)', 'abs(x-1)*pi', '12*3']) {
+  for (const s of ['2*x^2+5*x-3', '(1)/(2)+x', '3*sin(x)+ln(2)-log10(100)+sqrt(x)', 'x^(2*n)', 'abs(x-1)*pi', '12*3']) {
     const f = M.newField('alg', { seq: M.parseText(s) });
     assert.equal(M.readField(f), s, s);
   }
@@ -204,4 +204,15 @@ test('keypad layouts: rows of 4/6 keys, letters from the problem', () => {
     assert.ok(p.strip.length <= 7);
   }
   assert.deepEqual(M.padLayout('number', { hex: true }).strip, ['▾', 'A', 'B', 'C', 'D', 'E', 'F']);
+});
+
+test('round 1 fixes: ln key → ln(), digits value split per digit, list count, "." on the first algebra layer', () => {
+  const ed = type(ed1(), ['ln', 'x']);
+  assert.equal(text(ed), 'ln(x)'); // R1-07: the checker reads ln as natural log, log as base 10
+  assert.deepEqual(M.digitsValue('00a1'), { boxes: ['0', '0', 'A', '1'] }); // R1-01/02
+  assert.equal(M.digitsValue(null), null);
+  assert.equal(M.listFixedCount({ count: 'shown', n: 3 }), 3); // R1-04
+  assert.equal(M.listFixedCount({ count: 'shown' }), null); // no n: "+ add another", never a guessed 2
+  assert.equal(M.listFixedCount({ labels: ['a', 'b'] }), 2);
+  assert.ok(M.padLayout('alg123', {}).strip.includes('.')); // R1-09
 });

@@ -210,7 +210,7 @@ function startsOperand(n) {
   if (n.t !== 'c') return true;
   return /^[0-9.A-Za-zπθ∞(]$/.test(n.v);
 }
-const FN_OUT = { sin: 'sin', cos: 'cos', tan: 'tan', log: 'log10', ln: 'log' };
+const FN_OUT = { sin: 'sin', cos: 'cos', tan: 'tan', log: 'log10', ln: 'ln' }; // checker: log = base 10, ln = natural
 
 // math.js syntax with ASCII minus. opts.number: a number box (letters only A–F digits, no implicit *).
 export function toText(seq, opts = {}) {
@@ -289,7 +289,7 @@ export function toDisplayText(seq) {
 }
 
 // ---- parsing a value string back into tokens (setValue) ----
-const FN_IN = { sin: 'sin', cos: 'cos', tan: 'tan', log10: 'log', log: 'ln', ln: 'ln' };
+const FN_IN = { sin: 'sin', cos: 'cos', tan: 'tan', log10: 'log', log: 'log', ln: 'ln' };
 export function parseText(str, opts = {}) {
   const s = String(str).replace(/−/g, '-').replace(/\s+/g, '');
   let i = 0;
@@ -346,7 +346,23 @@ export function parseText(str, opts = {}) {
   return seq(null);
 }
 
+// ---- lists ----
+// How many boxes a list shows: labels → one each; a number count → that many; count "shown" → params.n
+// (generators pass it). With no n, the list grows with "+ add another" (null) instead of guessing.
+export function listFixedCount(spec) {
+  if (spec.labels) return spec.labels.length;
+  if (typeof spec.count === 'number') return spec.count;
+  if (/^\d+$/.test(String(spec.count ?? ''))) return Number(spec.count);
+  if (spec.count === 'shown' && Number(spec.n) > 0) return Number(spec.n);
+  return null;
+}
+
 // ---- answer value composers (strings, ASCII minus) ----
+// Digits template: what was typed in the one wide box → {boxes: [one digit each]} (hex upper case).
+export function digitsValue(typed) {
+  if (typed === null || typed === undefined || typed === '') return null;
+  return { boxes: String(typed).toUpperCase().split('') };
+}
 export function composeFraction(top, bottom, neg) {
   if (top === null) return null;
   const sign = neg ? '-' : '';
@@ -440,7 +456,7 @@ export function padLayout(name, opts = {}) {
   if (name === 'alg123' || name === 'algxy') {
     const L = algebraLetters(opts.vars);
     const strip = ['▾', '÷'];
-    if (name === 'alg123') return { cols: 6, strip, rows: [['7', '8', '9', '(', ')', '⌫'], ['4', '5', '6', '×', 'a/b', '^'], ['1', '2', '3', '+', '−', '√'], ['xy', '0', L[0], 'π', '←', '→']] };
+    if (name === 'alg123') return { cols: 6, strip: [...strip, '.'], rows: [['7', '8', '9', '(', ')', '⌫'], ['4', '5', '6', '×', 'a/b', '^'], ['1', '2', '3', '+', '−', '√'], ['xy', '0', L[0], 'π', '←', '→']] };
     return { cols: 6, strip, rows: [[L[0], L[1], L[2], L[3], L[4], '⌫'], [L[5], L[6], 'e', '.', 'a/b', '^'], ['sin', 'cos', 'tan', 'log', 'ln', '|x|'], ['123', '+', '−', '×', '←', '→']] };
   }
   // number pad, strip extras from the box

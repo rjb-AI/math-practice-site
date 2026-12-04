@@ -80,8 +80,8 @@ function updateCoast(st, catalog, id, correct, at, events) {
   events.push({ type: 'jump-test-offered', subskill: t.subskill, level: t.level, problems: RULES.jumpTestSize });
 }
 
-function triggerRescue(st, catalog, id, level, events) {
-  st.pending.rescue = { subskill: id, level };
+function triggerRescue(st, catalog, id, level, events, failed = 0) {
+  st.pending.rescue = failed ? { subskill: id, level, failed } : { subskill: id, level };
   const n = (st.session.rescues[id] = (st.session.rescues[id] || 0) + 1);
   st.stats.rescues++;
   events.push({ type: 'rescue', subskill: id, level, count: n });
@@ -136,8 +136,20 @@ export function recordAnswer(state, answer, catalog = null) {
       if (first && --d.left <= 0) { st.pending.detour = null; events.push({ type: 'detour-done', returnTo: d.returnTo }); }
       return { state: st, events };
     }
-    if (correct) { st.pending.rescue = null; events.push({ type: 'rescue-cleared', subskill: id, level }); }
-    else triggerRescue(st, catalog, id, level, events);      // must get one right to carry on
+    if (correct) { st.pending.rescue = null; events.push({ type: 'rescue-cleared', subskill: id, level }); return { state: st, events }; }
+    if (attempt < RULES.rescueAfterWrongTries) return { state: st, events };   // a try is left on this problem
+    // a failed rescue problem: another fresh one, up to a cap; then move on and review it tomorrow
+    const failed = ((st.pending.rescue && st.pending.rescue.subskill === id ? st.pending.rescue.failed : 0) || 0) + 1;
+    if (failed >= RULES.rescueMaxFailed) {
+      st.pending.rescue = null;
+      const sk2 = skillOf(st, id); const due = dayNumber(at) + RULES.reviewIntervalsDays[0];
+      if (sk2.review && !sk2.review.graduated) { sk2.review.level = Math.max(sk2.review.level, level); sk2.review.stage = 0; sk2.review.dueDay = Math.min(sk2.review.dueDay, due); }
+      else sk2.review = { level, stage: 0, dueDay: due };
+      events.push({ type: 'rescue-ended', subskill: id, level, failed });
+      events.push({ type: 'review-scheduled', subskill: id, level: sk2.review.level, dueDay: sk2.review.dueDay });
+      return { state: st, events };
+    }
+    triggerRescue(st, catalog, id, level, events, failed);   // must get one right to carry on
     return { state: st, events };
   }
 

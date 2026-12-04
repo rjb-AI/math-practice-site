@@ -62,17 +62,17 @@ The checker compares the learner's input to `answer.value` under the resolved sp
 | Type | `value` | Notes / params |
 |---|---|---|
 | integer | `"12"`, `"-3"` | |
-| decimal | `"3.14"` | params `{dp: 2}` or `{sf: 3}` when the problem states rounding; the value keeps trailing zeros (`"2.10"`, `"10.0"`); money answers add `{money: true}` |
+| decimal | `"3.14"` | params `{dp: 2}` or `{sf: 3}` when the problem states rounding; the value keeps trailing zeros (`"2.10"`, `"10.0"`); money answers (an amount in £ asked for) add `{money: true}` and the value and display always have 2 dp (`"169.20"`, `"106.00"`; `core/num.js moneyAnswer`). Estimates in £ are rounding answers, not money |
 | fraction | `"7/12"`, `"-7/12"`, `"3"` | spec `simplest: true` → form check |
 | mixed-number | `"2 3/4"`, `"-2 3/4"`, `"3/4"`, `"3"` | |
 | choice | `"<"`; multi-select: array of option strings in option order | params `{options: ["<","=",">"]}` if not in spec |
-| list | `["1/2","2/3"]` | spec says ordered/unordered and item type |
+| list | `["1/2","2/3"]` | spec says ordered/unordered and item type; `count: "shown"` lists pass params `{n: value.length}` (the input shows n boxes; with no n it shows "+ add another"); money items: params `{items: {type: 'decimal', exact: true, money: true}}` |
 | expression | math.js syntax `"x^2 + 3*x"` | spec `form`: factored / expanded / simplified / any-equivalent |
 | angle | `"35.5"` | degrees unless spec says radians; params `{dp}` |
 | complex | `"3+4j"` or `{"mod":"5","arg":"53.1"}` | |
 | interval | `"(2, inf)"`, `"[-1, 3)"` | |
 | point / vector | `["3","-1"]` | |
-| template | `{"boxes": ["15","12"]}` | params `{pattern: "2 _/12"}`. Kinds: **digits** `{boxes: [one digit each]}`, hex upper case, params `{pattern: "digits(N)", base}`; **prefix** `{boxes: ["4.7", "m"]}` (micro = µ U+00B5); **standard form** `{boxes: [a, n]}`; recurring decimal `{boxes: [whole, nonrep, rep]}` (nonrep may be `""`) |
+| template | `{"boxes": ["15","12"]}` | params `{pattern: "2 _/12"}`. Numeric boxes are compared **exactly** for exact numbers; a box holding a rounded value needs params `{sf}` or `{dp}` (no 3-sf default for exact numbers). Kinds: **digits** (one encoding for generator, input and checker, `core/spec.js digitsPattern`): `{boxes: [one digit each]}`, hex upper case, params `{pattern: "digits(N)" or "digits(fit)", base}` (skills.json's `{form:'digits', size}` means the same); the input shows ONE wide box and splits the typed digits one per box; the checker compares the digit strings, leading zeros aside, whatever the box count; **prefix** `{boxes: ["4.7", "m"]}` (micro = µ U+00B5); **standard form** `{boxes: [a, n]}`; recurring decimal `{boxes: [whole, nonrep, rep]}` (nonrep may be `""`: the input lets the middle box stay empty and sends `""`) |
 | parts | `{"a": <value>, "b": <value>}` | spec gives each part's type |
 
 `answer.display` is the LaTeX shown when revealing the answer.
@@ -93,7 +93,7 @@ prepare(spec) → Promise; checkSync(spec, expectedValue, input) → result     
 ```js
 mountInput(container, spec, { onChange(value), onSubmit(value) }) → { getValue(), setValue(v), clear(), focus(), destroy() }
 ```
-Renders the answer boxes for the spec and the bottom keypad (fixed bottom, 48px keys, no system keyboard: `inputmode="none"` / readonly boxes). `getValue()` returns the `value` shape of §3.1 (strings), or `null` while incomplete. The caller passes a fully resolved spec (nested `typeByLevel` resolved) with `spec.level` set. Extra shapes (agreed with the input module): template with a pattern array → `{form, boxes}`; matrix → `boxes` flat, row by row (needs `params.rows/cols`); worded answer → the string itself; interval union → `" U "`; parts keys `a`, `b`, `c`. Keys `log` → `log10()`, `ln` → `log()` (math.js meaning). Reference layout: the mock-up in `/home/claude/scratch-design/mock.html` and Build Plan v5 §9 (simplify to the MVP: no graph input).
+Renders the answer boxes for the spec and the bottom keypad (fixed bottom, 48px keys, no system keyboard: `inputmode="none"` / readonly boxes). `getValue()` returns the `value` shape of §3.1 (strings), or `null` while incomplete. The caller passes a fully resolved spec (nested `typeByLevel` resolved) with `spec.level` set. Extra shapes (agreed with the input module): template with a pattern array → `{form, boxes}`; matrix → `boxes` flat, row by row (needs `params.rows/cols`); worded answer → the string itself; interval union → `" U "`; parts keys `a`, `b`, `c`. Keys `log` → `log10()`, `ln` → `ln()` (the checker reads learner input with `log` = base 10 and `ln` = natural log; generator values keep math.js syntax, where `log` = ln). Reference layout: the mock-up in `/home/claude/scratch-design/mock.html` and Build Plan v5 §9 (simplify to the MVP: no graph input).
 
 ## 6. Engine API (`src/engine/index.js`, pure functions, no DOM)
 
@@ -108,7 +108,7 @@ weekly(state, now) → {target, gained}
 testOut(state, catalog, topic, results) → {state, passed}
 saveState(state) / loadState() / exportState(state) → string / importState(string)  // localStorage with try/catch; export is gzip-free JSON text
 ```
-Rules: MVP Plan §2 and §3 (5 of last 6 → level up; coasting detector 10 in a row or ≥ 90% of last 20 → 3-problem jump test; 2–3 stretch per session; stuck rescue after 2 wrong; spaced review at 1, 3, 7, 21 days; session mix 60/25/15; weekly target default 8; free practice never counts as progress). Defaults live in one exported `RULES` object.
+Rules: MVP Plan §2 and §3 (5 of last 6 → level up; coasting detector 10 in a row or ≥ 90% of last 20 → 3-problem jump test; 2–3 stretch per session; stuck rescue after 2 wrong, capped at 3 failed rescue problems (then move on, sub-skill due for review tomorrow, event `rescue-ended`); spaced review at 1, 3, 7, 21 days; session mix 60/25/15; weekly target default 8; free practice never counts as progress). Defaults live in one exported `RULES` object.
 
 ## 7. Figure API (`src/figure/index.js`)
 

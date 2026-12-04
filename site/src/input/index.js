@@ -4,6 +4,7 @@
 // ./input.css on the page.
 import katex from '../../vendor/katex/katex.js';
 import * as M from './model.js';
+import { digitsPattern } from '../core/spec.js';
 
 let activeMount = null; // only the active mount shows its keypad
 let uid = 0;
@@ -326,6 +327,7 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
   function templateWidget(spec, label) {
     const kind = spec.kind || 'boxes';
     let pattern = spec.pattern;
+    if (digitsPattern(spec)) return digitsTemplate(spec, label);
     if (pattern && typeof pattern === 'object' && !Array.isArray(pattern)) return gridTemplate(spec, label, pattern);
     const forms = Array.isArray(pattern) ? pattern : [pattern === 'shown' || !pattern ? '_' : pattern];
     const boxOpts = kind === 'expr' ? null : { frac: true };
@@ -338,7 +340,7 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
       for (const it of items) {
         if (it.text) { line.append(txt(it.text)); continue; }
         n++;
-        const L = `${label}${forms.length > 1 ? `, form ${fi + 1}` : ''}, box ${n}`;
+        const L = `${label}${forms.length > 1 ? `, form ${fi + 1}` : ''}, box ${n}${kind === 'recurring' && n === 2 ? ' (leave empty if no digits come before the repeating block)' : ''}`;
         if (it.choice) { const w = toggleWidget(it.choice, L, it.prefix ? 'mi-toggle mi-chip' : 'mi-toggle'); slots.push(w); line.append(w.el); continue; }
         const w = kind === 'expr' ? algBox(L, it.sup ? 'mi-sup' : it.sub ? 'mi-sub' : '') : numBox(L, { ...boxOpts, cls: it.sup ? 'mi-sup' : it.sub ? 'mi-sub' : '' });
         if (it.sup || it.sub) w.el.classList.add(it.sup ? 'mi-supwrap' : 'mi-subwrap');
@@ -368,7 +370,8 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
     return {
       el: wrap,
       get: () => {
-        const boxes = cur().map((s) => s.get());
+        // recurring decimals: the middle box (digits before the repeating block) may be left empty
+        const boxes = cur().map((s, i) => { const v = s.get(); return v === null && kind === 'recurring' && i === 1 ? '' : v; });
         if (boxes.includes(null)) return null;
         return forms.length > 1 ? { form, boxes } : { boxes };
       },
@@ -380,13 +383,13 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
     };
   }
 
+  // Digits template: one wide box; the value is one digit per box (core/spec.js digitsPattern).
+  function digitsTemplate(spec, label) {
+    const { n, base } = digitsPattern(spec);
+    const b = numBox(`${label}, ${n ? `${n} ` : ''}digits${base ? ` in base ${base}` : ''}`, { hex: base === 16, cls: 'mi-wide' }, base ? `(base ${base})` : '');
+    return { el: row(b.el), get: () => M.digitsValue(b.get()), set: (v) => b.set((v.boxes || []).join('')), clear: b.clear };
+  }
   function gridTemplate(spec, label, pattern) {
-    const p = spec.params || spec;
-    if (pattern.form === 'digits') {
-      const base = spec.base === 'shown' ? p.base : spec.base;
-      const b = numBox(`${label}, digits${base ? ` in base ${base}` : ''}`, { hex: Number(base) === 16, cls: 'mi-wide' }, base ? `(base ${base})` : '');
-      return { el: row(b.el), get: () => { const v = b.get(); return v === null ? null : { boxes: [v] }; }, set: (v) => b.set(v.boxes[0]), clear: b.clear };
-    }
     // matrix: "2×2", "row", "fit" (size from params.rows / params.cols)
     let rows = Number(spec.rows || 2), cols = Number(spec.cols || 2);
     const m = /^(\d+)\s*[×x]\s*(\d+)$/.exec(String(pattern.size || ''));
@@ -411,7 +414,7 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
   function listWidget(spec, label) {
     const itemSpec = resolve(spec.items || { type: 'decimal' }, level);
     const labels = spec.labels || null;
-    const fixed = labels ? labels.length : spec.count === 'shown' || typeof spec.count === 'number' ? Number(typeof spec.count === 'number' ? spec.count : spec.n || 2) : null;
+    const fixed = M.listFixedCount(spec);
     const wrap = h('div', 'mi-list');
     const box = h('div', 'mi-items');
     const items = [];

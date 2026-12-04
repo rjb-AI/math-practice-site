@@ -142,6 +142,20 @@ test('stuck rescue: 2 wrong on one problem -> rescue; a fresh one must be right 
   assert.equal(r3.state.skills['T1.a'].hist[1].length, 1); // rescue answers don't touch the mastery window
 });
 
+test('rescue cap: 3 failed rescue problems -> move on, sub-skill due for review tomorrow', () => {
+  let st = run(E.createState(), [{ subskill: 'T1.a', level: 2, correct: false }, { subskill: 'T1.a', level: 2, correct: false, attempt: 2 }]).state;
+  const failRescue = (s) => run(s, [{ subskill: 'T1.a', level: 2, correct: false, kind: 'rescue' }, { subskill: 'T1.a', level: 2, correct: false, kind: 'rescue', attempt: 2 }]);
+  let r = failRescue(st); assert.equal(r.state.pending.rescue.failed, 1);
+  r = failRescue(r.state); assert.equal(r.state.pending.rescue.failed, 2);
+  st = r.state; st.pending.detour = null; // (the detour on the 3rd rescue is tested below)
+  r = failRescue(st);
+  assert.equal(r.state.pending.rescue, null);
+  assert.ok(r.events.some((e) => e.type === 'rescue-ended'));
+  const rv = r.state.skills['T1.a'].review;
+  assert.equal(rv.stage, 0); assert.equal(rv.level, 2);
+  assert.equal(E.nextUp(r.state), null);
+});
+
 test('3 rescues on one sub-skill in a session -> weakest prerequisite detour, then back', () => {
   const c = cat();
   let st = E.createState();

@@ -25,6 +25,7 @@ export const RULES = deepFreeze({
   // Stuck rescue: 2 wrong tries on one problem -> worked solution + one fresh problem that must be right.
   rescueAfterWrongTries: 2,
   rescuesBeforePrereq: 3,         // 3 rescues on one sub-skill in a session -> prerequisite detour
+  rescueMaxFailed: 3,             // 3 failed rescue problems in a row -> show the solution, move on, review it tomorrow
   prereqDetourSize: 3,            // problems in that detour, then straight back
 
   // Spaced review of mastered levels (days). A wrong review goes back to the first interval.
