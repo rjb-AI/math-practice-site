@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Math Site Host Check</title>
+<link rel="icon" href="data:,">
+<style>
+/* VOICE: plain test bench, a checklist you run and paste back.
+   IDEA: an engineer's commissioning sheet: each row is a test, a button and a result.
+   PICTURE: the results sheet itself, filled in live.
+   COLOUR and TYPE: the site's own rules: #121212 ground, white text, 20px base, blue/yellow/orange verdicts.
+   LAYOUT: one column, jump links at the top (not pinned), results card at the end. */
+html,body{background:#121212;color:#fff;margin:0}
+html{font-size:20px;scroll-padding-top:12px}
+*{box-sizing:border-box;min-width:0}
+body{font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px max(16px,env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:auto}
+h1{font-size:1.6rem;line-height:1.15;margin:.4em 0 .3em}
+h2{font-size:1.2rem;margin:0 0 .4em}
+p{margin:.4em 0}
+a{color:#5AB0FF}
+button{font:inherit;color:#fff;background:#2a2a2a;border:2px solid #5AB0FF;border-radius:10px;min-height:48px;padding:8px 14px;margin:6px 8px 6px 0;cursor:pointer}
+button:focus-visible{outline:3px solid #FFE066;outline-offset:2px}
+section{border-top:2px solid #333;padding:18px 0}
+.r{display:block;margin-top:6px;padding:8px 10px;border-radius:8px;background:#1e1e1e;white-space:pre-wrap;overflow-wrap:anywhere}
+.ok{color:#5AB0FF}.warn{color:#FFE066}.bad{color:#FFB347}
+.jump{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;margin:8px 0 4px;list-style:none}
+textarea,input[type=file]{font:inherit;color:#fff;background:#1e1e1e;border:2px solid #555;border-radius:8px;width:100%;padding:8px}
+textarea{min-height:140px}
+#kp{position:fixed;left:0;right:0;bottom:0;display:none;background:#1b1b1b;border-top:2px solid #5AB0FF;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+#kp .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;height:244px}
+#kp .g button{margin:0;min-height:0}
+#kp .bar{display:flex;gap:6px;height:48px;margin-top:6px}
+#kp .bar button{flex:1;margin:0;min-height:0}
+@font-face{font-family:ProbeFont;src:url(probe-font.woff2) format("woff2");font-display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>Host check</h1>
+<p>This page tests what the publishing platform allows before the math site is built. Open it in <b>Safari</b> and again <b>inside the Claude app</b>. Tap each test, then tap <b>Copy results</b> and paste them into the chat. Open it again tomorrow and do the same, so we can see whether saved data survives overnight.</p>
+<p id="where" class="r"></p>
+<ul class="jump">
+<li><a href="#t-frame">1 Frame</a></li><li><a href="#t-sw">2 Offline</a></li><li><a href="#t-home">3 Home Screen</a></li>
+<li><a href="#t-save">4 Saving</a></li><li><a href="#t-persist">5 Storage</a></li><li><a href="#t-load">6 Loading files</a></li>
+<li><a href="#t-copy">7 Copy and share</a></li><li><a href="#t-file">8 File and paste</a></li><li><a href="#t-kp">9 Keypad</a></li>
+<li><a href="#results">Results</a></li>
+</ul>
+
+<section id="t-frame"><h2>1. Top-level page or in a frame?</h2>
+<p>Checked automatically when the page opens.</p><span class="r" id="r-frame">Not run yet.</span></section>
+
+<section id="t-sw"><h2>2. Working offline (service worker)</h2>
+<p>A service worker is a background script that lets a site reopen with no internet. Tap the button. If it says "registered", turn on airplane mode, reload the page, and tap the matching answer.</p>
+<button id="b-sw">Try service worker</button><span class="r" id="r-sw">Not run yet.</span>
+<p>After reloading in airplane mode, did the page open?</p>
+<button data-manual="offline-reload" data-v="opened">It opened</button><button data-manual="offline-reload" data-v="failed">It didn't open</button><button data-manual="offline-reload" data-v="skipped">Skipped</button>
+<span class="r" id="m-offline-reload">Not answered.</span></section>
+
+<section id="t-home"><h2>3. Add to Home Screen</h2>
+<p>In Safari: Share → Add to Home Screen, then open it from the home screen icon. This row shows whether the page is running full screen from the icon.</p>
+<span class="r" id="r-home"></span>
+<p>Did Add to Home Screen work, and did the page open full screen?</p>
+<button data-manual="home-screen" data-v="worked, full screen">Worked, full screen</button><button data-manual="home-screen" data-v="worked, not full screen">Worked, not full screen</button><button data-manual="home-screen" data-v="not offered">Not offered</button>
+<span class="r" id="m-home-screen">Not answered.</span></section>
+
+<section id="t-save"><h2>4. Saving progress</h2>
+<p>Tap Save. Then reload, close the app completely and reopen, and come back tomorrow. Each time, this row shows what was saved before.</p>
+<button id="b-save">Save now</button><span class="r" id="r-save">Not run yet.</span></section>
+
+<section id="t-persist"><h2>5. Lasting storage</h2>
+<p>Asks the browser to keep this site's data safe from automatic clean-up.</p>
+<button id="b-persist">Ask for lasting storage</button><span class="r" id="r-persist">Not run yet.</span></section>
+
+<section id="t-load"><h2>6. Loading files on demand</h2>
+<p>Loads a font, a script and a 126 KB data file only when asked, the way the real site will load each topic.</p>
+<button id="b-load">Load font, script and data</button><span class="r" id="r-load">Not run yet.</span>
+<p id="fontprobe" style="font-family:ProbeFont,serif;font-size:1.4rem">Font sample: ¾ + ⅚ = 1 7/12</p></section>
+
+<section id="t-copy"><h2>7. Copy and share</h2>
+<button id="b-copy">Copy a test line</button><button id="b-share">Share a file</button><button id="b-dl">Download a file</button>
+<span class="r" id="r-copy">Not run yet.</span></section>
+
+<section id="t-file"><h2>8. Choose a file and paste a long text</h2>
+<p>Choose any file. Then tap "Make 100 KB", copy the text it shows, and paste it into the box.</p>
+<input type="file" id="f-in">
+<button id="b-big">Make 100 KB</button>
+<textarea id="ta" aria-label="Paste box"></textarea>
+<span class="r" id="r-file">Not run yet.</span></section>
+
+<section id="t-kp"><h2>9. Keypad at the bottom of the screen</h2>
+<p>Shows a 300-pixel test keypad with a Check button in a 48-pixel bar, fixed at the bottom. Check that the Check button sits clear of Safari's toolbar and the home bar, then close it.</p>
+<button id="b-kp">Show test keypad</button>
+<p>Was the Check button fully visible and easy to tap?</p>
+<button data-manual="keypad" data-v="clear">Yes, clear</button><button data-manual="keypad" data-v="covered">Partly covered</button>
+<span class="r" id="m-keypad">Not answered.</span></section>
+
+<section id="results"><h2>Results</h2>
+<button id="b-results">Copy results</button><button id="b-clear">Clear results</button>
+<span class="r" id="r-results">Tap Copy results when you've run the tests.</span>
+<textarea id="out" aria-label="Results text" readonly></textarea></section>
+
+<div id="kp" role="dialog" aria-label="Test keypad">
+<div class="g"><button>7</button><button>8</button><button>9</button><button>÷</button><button>4</button><button>5</button><button>6</button><button>×</button><button>1</button><button>2</button><button>3</button><button>−</button><button>0</button><button>.</button><button>a/b</button><button>+</button></div>
+<div class="bar"><button id="kp-close">Close</button><button style="border-color:#FFE066">Check</button></div>
+</div>
+
+<script>
+{
+const KEY = 'hostcheck-v1', RKEY = 'hostcheck-results-v1';
+const FRESH = ['where', 'r-frame', 'r-home', 'r-save'];
+const $ = (id) => document.getElementById(id);
+const keep = () => { try { if (store) store.setItem(RKEY, JSON.stringify({ R, C })); } catch (e) {} };
+const set = (id, text, cls) => { const el = $(id); if (el) { el.textContent = text; el.className = 'r ' + (cls || ''); } R[id] = text; C[id] = cls || ''; keep(); };
+const stamp = () => { const d = new Date(); return d.toLocaleString(); };
+let store = null; try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); store = localStorage; } catch (e) { store = null; }
+const load = () => { try { return JSON.parse(store.getItem(KEY) || 'null'); } catch (e) { return null; } };
+const prev = store ? load() : null;
+let R = {}, C = {};
+try { const k = store && JSON.parse(store.getItem(RKEY) || 'null'); if (k) { R = k.R || {}; C = k.C || {}; } } catch (e) {}
+for (const id of Object.keys(R)) { if (FRESH.includes(id)) continue; const el = $(id); if (el) { el.textContent = R[id]; el.className = 'r ' + (C[id] || ''); } }
+const ua = navigator.userAgent;
+const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const context = /CriOS|FxiOS|EdgiOS/.test(ua) ? 'other iOS browser' : /Claude/i.test(ua) ? 'Claude app' : /Safari/.test(ua) && /iPhone|iPad/.test(ua) ? 'Safari or in-app view (iOS)' : 'other';
+set('where', `Opened ${stamp()} · ${context}${standalone ? ' · from Home Screen' : ''} · ${location.origin}`);
+
+// 1 frame
+let top = 'unknown'; try { top = window.top === window.self ? 'top-level page' : 'inside a frame'; } catch (e) { top = 'inside a frame (cross-origin)'; }
+set('r-frame', `${top}. Screen ${screen.width}×${screen.height}, window ${innerWidth}×${innerHeight}.`, top === 'top-level page' ? 'ok' : 'warn');
+
+// 3 home screen
+set('r-home', standalone ? 'Running from the Home Screen, full screen.' : 'Not running from the Home Screen right now.', standalone ? 'ok' : 'warn');
+
+// 2 service worker
+const swNow = () => ('serviceWorker' in navigator && navigator.serviceWorker.controller) ? 'This load was served by a service worker.' : 'This load was not served by a service worker.';
+$('b-sw').addEventListener('click', async () => {
+  if (!('serviceWorker' in navigator)) { set('r-sw', 'Service workers are not available here. ' + swNow(), 'bad'); return; }
+  try { const reg = await navigator.serviceWorker.register('sw.js'); set('r-sw', `Registered (scope ${reg.scope}). ${swNow()}`, 'ok'); }
+  catch (e) { set('r-sw', `Refused: ${e && e.message ? e.message : e}. ${swNow()}`, 'bad'); }
+});
+
+// 4 saving
+const showSave = () => {
+  if (!store) { set('r-save', 'Saving is not available here (storage blocked).', 'bad'); return; }
+  if (!prev) { set('r-save', 'Nothing saved before. Tap Save now.', 'warn'); return; }
+  const ageH = ((Date.now() - prev.at) / 3600000).toFixed(1);
+  set('r-save', `Found an earlier save: #${prev.count}, made ${new Date(prev.at).toLocaleString()} (${ageH} hours ago). Saving works across this reopen.`, 'ok');
+};
+showSave();
+$('b-save').addEventListener('click', () => {
+  if (!store) { set('r-save', 'Saving is not available here (storage blocked).', 'bad'); return; }
+  const rec = { at: Date.now(), count: ((prev && prev.count) || 0) + 1 };
+  try { store.setItem(KEY, JSON.stringify(rec)); set('r-save', `Saved #${rec.count} at ${stamp()}. Now reload, close and reopen, and check again tomorrow.`, 'ok'); }
+  catch (e) { set('r-save', 'Save failed: ' + e.message, 'bad'); }
+  try { const rq = indexedDB.open('hostcheck', 1); rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
+    rq.onsuccess = () => { try { const tx = rq.result.transaction('kv', 'readwrite'); tx.objectStore('kv').put(rec, 'last'); tx.oncomplete = () => { R['idb'] = 'IndexedDB write worked.'; keep(); }; } catch (e) { R['idb'] = 'IndexedDB failed: ' + e.message; } };
+    rq.onerror = () => { R['idb'] = 'IndexedDB refused.'; }; } catch (e) { R['idb'] = 'IndexedDB not available.'; }
+});
+
+// 5 persistent storage
+$('b-persist').addEventListener('click', async () => {
+  try {
+    if (!navigator.storage || !navigator.storage.persist) { set('r-persist', 'Lasting storage is not available here.', 'bad'); return; }
+    const already = await navigator.storage.persisted(); const got = already || await navigator.storage.persist();
+    let est = ''; try { const e = await navigator.storage.estimate(); est = ` Quota about ${Math.round(e.quota / 1048576)} MB, used ${Math.round(e.usage / 1024)} KB.`; } catch (e) {}
+    set('r-persist', (got ? 'Granted.' : 'Not granted.') + est, got ? 'ok' : 'warn');
+  } catch (e) { set('r-persist', 'Error: ' + e.message, 'bad'); }
+});
+
+// 6 on-demand loading
+$('b-load').addEventListener('click', async () => {
+  const out = [];
+  try { const t0 = performance.now(); const r = await fetch('probe-data.json'); const j = await r.json(); out.push(`Data: ${j.records.length} records in ${Math.round(performance.now() - t0)} ms.`); }
+  catch (e) { out.push('Data: failed (' + e.message + ').'); }
+  await new Promise((res) => { const s = document.createElement('script'); s.src = 'probe.js';
+    s.onload = () => { out.push(window.__probeScript && window.__probeScript.ok ? 'Script: loaded.' : 'Script: loaded but did not run.'); res(); };
+    s.onerror = () => { out.push('Script: failed.'); res(); }; document.body.appendChild(s); });
+  try { await document.fonts.load('20px ProbeFont'); out.push(document.fonts.check('20px ProbeFont') ? 'Font: loaded.' : 'Font: not loaded.'); }
+  catch (e) { out.push('Font: failed (' + e.message + ').'); }
+  const allOk = out.every((x) => /loaded\.|records/.test(x) && !/not|failed/.test(x));
+  set('r-load', out.join(' '), allOk ? 'ok' : 'bad');
+});
+
+// 7 copy, share, download
+const res7 = [];
+const show7 = () => set('r-copy', res7.join(' '), res7.some((x) => /refused|not|failed/i.test(x)) ? 'warn' : 'ok');
+$('b-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('Host check copy test ' + stamp()); res7.push('Copy: worked.'); } catch (e) { res7.push('Copy: refused.'); } show7(); });
+$('b-share').addEventListener('click', async () => {
+  try { const f = new File(['host check export test'], 'export-test.txt', { type: 'text/plain' });
+    if (!navigator.canShare || !navigator.canShare({ files: [f] })) { res7.push('Share file: not supported.'); show7(); return; }
+    await navigator.share({ files: [f], title: 'Export test' }); res7.push('Share file: worked.'); }
+  catch (e) { res7.push('Share file: refused or cancelled (' + (e.name || e) + ').'); } show7(); });
+$('b-dl').addEventListener('click', () => {
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['host check download test'], { type: 'text/plain' }));
+    a.download = 'download-test.txt'; document.body.appendChild(a); a.click(); a.remove(); res7.push('Download: started (check whether a file appeared).'); }
+  catch (e) { res7.push('Download: failed.'); } show7(); });
+
+// 8 file and paste
+const res8 = {};
+const show8 = () => set('r-file', [res8.file, res8.paste].filter(Boolean).join(' ') || 'Not run yet.', res8.ok === false ? 'bad' : 'ok');
+$('f-in').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; res8.file = f ? `File chosen: ${f.name} (${Math.round(f.size / 1024)} KB).` : 'No file chosen.'; show8(); });
+$('b-big').addEventListener('click', () => { const line = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz-\n';
+  $('out').value = line.repeat(Math.ceil(102400 / line.length)).slice(0, 102400); res8.paste = 'Made 100 KB of text in the results box below. Copy it and paste it into the paste box.'; show8(); $('out').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+$('ta').addEventListener('input', () => { const n = $('ta').value.length; res8.paste = `Paste box holds ${Math.round(n / 1024)} KB (${n} characters)${n >= 102000 ? ': the full 100 KB arrived.' : '.'}`; show8(); });
+
+// 9 keypad
+$('b-kp').addEventListener('click', () => { $('kp').style.display = 'block'; R['keypad-size'] = `Keypad shown in a ${innerWidth}×${innerHeight} window.`; keep(); });
+$('kp-close').addEventListener('click', () => { $('kp').style.display = 'none'; $('b-kp').focus(); });
+
+// manual answers
+document.querySelectorAll('[data-manual]').forEach((b) => b.addEventListener('click', () => set('m-' + b.dataset.manual, 'Answer: ' + b.dataset.v + '.', /failed|covered|not offered/.test(b.dataset.v) ? 'bad' : 'ok')));
+
+// results
+$('b-clear').addEventListener('click', () => { R = {}; C = {}; try { store && store.removeItem(RKEY); } catch (e) {} location.reload(); });
+$('b-results').addEventListener('click', async () => {
+  const lines = [`HOST CHECK · ${$('where').textContent}`, `UA: ${ua}`];
+  const rows = [['1 Frame', 'r-frame'], ['2 Service worker', 'r-sw'], ['2 Offline reload', 'm-offline-reload'], ['3 Home Screen now', 'r-home'], ['3 Home Screen', 'm-home-screen'],
+    ['4 Saving', 'r-save'], ['4 IndexedDB', 'idb'], ['5 Lasting storage', 'r-persist'], ['6 On-demand files', 'r-load'], ['7 Copy/share/download', 'r-copy'], ['8 File and paste', 'r-file'], ['9 Keypad', 'm-keypad'], ['9 Keypad window', 'keypad-size']];
+  rows.forEach(([n, k]) => lines.push(`${n}: ${R[k] || ($(k) ? $(k).textContent : 'not run')}`));
+  const text = lines.join('\n'); $('out').value = text;
+  try { await navigator.clipboard.writeText(text); set('r-results', 'Copied. Paste it into the chat.', 'ok'); }
+  catch (e) { set('r-results', 'Copying was blocked. Select all the text in the box below and copy it by hand.', 'warn'); $('out').focus(); $('out').select(); }
+});
+}
+</script>
+</body>
+</html>
