@@ -199,6 +199,13 @@
    ]
   },
   {
+   "id": "A7/signed-fractions",
+   "topic": "A7",
+   "members": [
+    "A7.signed-fractions"
+   ]
+  },
+  {
    "id": "A8/powers",
    "topic": "A8",
    "members": [

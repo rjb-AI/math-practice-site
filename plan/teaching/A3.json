@@ -151,7 +151,9 @@
     {"nudge": "When the bottoms match, keep the bottom {n} and add only the tops.",
      "answer": "Keep the bottom {n}: {tops} = {s}, so {expr} = {right}."},
     {"nudge": "Work the tops left to right, even if it goes below zero: {tops}.",
-     "answer": "{tops} = {s}, so {expr} = {right}."}
+     "answer": "{tops} = {s}, so {expr} = {right}."},
+    {"nudge": "{expr} is a subtraction: take the second top away from the first. Don't add them.",
+     "answer": "Subtract the tops: {tops} = {s}, so {expr} = {right}."}
    ]
   },
   "A3.add-unlike": {

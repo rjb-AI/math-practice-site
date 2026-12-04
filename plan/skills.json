@@ -243,7 +243,8 @@
    "id": "A7",
    "name": "Negative numbers",
    "dependsOn": [
-    "A1"
+    "A1",
+    "A3"
    ],
    "calc": {
     "policy": "no-calc",
@@ -3050,6 +3051,21 @@
       "nudge": "Work the tops left to right, even if it goes below zero: {tops}.",
       "answer": "{tops} = {s}, so {expr} = {right}."
      }
+    },
+    {
+     "text": "adds the tops in a subtraction (5/7 − 2/7 → 7/7 = 1)",
+     "kind": "value",
+     "levels": [
+      2,
+      3,
+      4
+     ],
+     "routeTo": null,
+     "part": null,
+     "message": {
+      "nudge": "{expr} is a subtraction: take the second top away from the first. Don't add them.",
+      "answer": "Subtract the tops: {tops} = {s}, so {expr} = {right}."
+     }
     }
    ],
    "uses": [],
@@ -3275,22 +3291,15 @@
    ],
    "uses": [],
    "figure": null,
-   "notes": "gate: L4+ needs A7",
+   "notes": "One method at every level: carry or borrow one whole. Negative answers are drilled in topic A7 (signed fractions)",
    "shared": false,
    "ee": false,
-   "gates": [
-    {
-     "fromLevel": 4,
-     "needs": [
-      "A7"
-     ]
-    }
-   ],
+   "gates": [],
    "levelTable": [
     "+ or − with no carry or borrow; bottoms ≤ 6, one dividing the other; wholes ≤ 5",
     "+ with a carry, or − with a borrow (half each); bottoms ≤ 6; wholes ≤ 10",
     "Carry or borrow; bottoms ≤ 12 sharing no factor; wholes ≤ 20",
-    "Three terms, + and −; bottoms ≤ 12, wholes ≤ 9; answer may be negative; 8 in 10 need a carry or a borrow"
+    "Three terms, + and −; bottoms ≤ 12, wholes ≤ 9; answer always positive; the fraction parts total more than −1 and less than 2, so at most one carry or one borrow; 8 in 10 need one"
    ],
    "teaching": {
     "inputs": {
@@ -5135,6 +5144,72 @@
    "notes": "",
    "shared": false,
    "ee": false,
+   "gates": [],
+   "levelTable": null,
+   "teaching": null
+  },
+  {
+   "id": "A7.signed-fractions",
+   "topic": "A7",
+   "name": "Add and subtract signed fractions and mixed numbers",
+   "answer": "typeByLevel[L1–2 fraction(simplest) ; L3–4 mixed-number]",
+   "answerSpec": {
+    "typeByLevel": {
+     "1-2": {
+      "type": "fraction",
+      "simplest": true
+     },
+     "3-4": {
+      "type": "mixed-number"
+     }
+    }
+   },
+   "mistakes": [
+    {
+     "text": "Ignores a minus sign in front of a fraction (−1/4 + 3/4 → 1)",
+     "kind": "value",
+     "levels": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "routeTo": null,
+     "part": null,
+     "message": null
+    },
+    {
+     "text": "takes the smaller from the larger when the answer should be negative (1/4 − 3/4 → 1/2)",
+     "kind": "value",
+     "levels": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "routeTo": null,
+     "part": null,
+     "message": null
+    },
+    {
+     "text": "treats −2 ¾ as −2 + ¾ (−2 ¾ + 1 → −¼)",
+     "kind": "value",
+     "levels": [
+      3,
+      4
+     ],
+     "routeTo": "A3.mixed-to-improper",
+     "part": null,
+     "message": null
+    }
+   ],
+   "uses": [
+    "A3.add-unlike"
+   ],
+   "figure": null,
+   "notes": "uses A3.add-unlike. [EE] signed currents and phase angles",
+   "shared": false,
+   "ee": true,
    "gates": [],
    "levelTable": null,
    "teaching": null

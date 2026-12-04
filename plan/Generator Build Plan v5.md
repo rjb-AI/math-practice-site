@@ -1,4 +1,4 @@
-# Math Practice Site — Generator Build Plan, version 5
+# Math Practice Site — Generator Build Plan, version 5.1
 
 How the site is built: the problem generators, the answer checker, the learning engine, the screens, and how all of it is tested, reviewed, fixed and backed up.
 
@@ -21,7 +21,7 @@ The first working session does the **host check** (Batch 0, step 1). Each step h
 | 3 | Me | Publish it as a private artifact and send you the link | Link opens |
 | 4 | You | Open it **in Safari** and **inside the Claude app**; run every test; try Add to Home Screen; paste the results. **Next day**, reopen and paste again | Two pastes |
 | 5 | Me | Record results in `STATUS.md`; choose the fallback for every failed row | Every row has a result and a fallback |
-| 6 | You | Decide: backups to your GitHub (preferred) or git bundles; optional host you control ([13.2](#132-offline-use)); full, lean or middle path ([19](#19-agent-runs-cost-and-timeline)) | Answers in `STATUS.md` |
+| 6 | You | **Decided 5 Dec 2026:** backups to GitHub (`rjb-AI/math-practice-site`); self-host later (Netlify or similar, [13.2](#132-offline-use)); full team for Batch 0 and the pilot, then full, lean or middle per strand ([19](#19-agent-runs-cost-and-timeline)) | Recorded in `STATUS.md` |
 
 Then Batch 0 proper starts with the contract and design note ([17.2](#172-batch-0-the-engine)).
 
@@ -49,7 +49,7 @@ JavaScript (JS) runs in the browser, Node runs it outside one. Sizes are gzip-co
 
 ## 3. Sources of truth, and how data reaches the phone
 
-**Scope (Map §10):** 60 topics, **433 sub-skills**, **63 full problems**, 100 story templates, 31 figure types, 24 gated sub-skills. Nothing is copied by hand from the map into code.
+**Scope (Map §10):** 60 topics, **434 sub-skills**, **63 full problems** plus **review bundles** (about 50–100, written at each strand's spec stage, Map §3.1), 100 story templates, 31 figure types, 23 gated sub-skills. Nothing is copied by hand from the map into code.
 
 | File | Made by | Used for |
 |---|---|---|
@@ -236,10 +236,12 @@ Every matched mistake adds its routed sub-skill to **Fix-ups**, due now. It clea
 - Due after **1, 3, 7, 21, 60 days**, then every 120. Right first try: next interval. Wrong: a fix-up is added; if it clears the same day, the review goes back **one** interval, otherwise to 1 day. Two failed reviews in a row drop one status step.
 - **Placed** sub-skills get first reviews spread over **days 7–30**.
 - **Daily cap** 15 (a setting, 5–40); overflow waits, oldest first.
-- **Implicit review:** a full-problem step right first try counts as its sub-skill's due review if the step's level is at least the review level.
+- **Implicit review (strict credit):** a full-problem or review-bundle step counts as its sub-skill's due review only if it was right first try, **in step-by-step mode**, at or above the review level. A wrong step counts as that sub-skill's failed review; steps after it that were never reached earn nothing. Final-answer-only mode earns no review credit.
+- **Review bundles first:** when two or more due sub-skills share a review bundle (Map §3.1), Review and Quick mix serve the bundle that clears the most due items, so one problem does the work of several.
+- **Drilling is never limited:** the cap and throttle only shape what Home *suggests*; every drill, at every level, stays open and endless.
 - **New-learning throttle:** if reviews were left waiting at the end of yesterday, **Next to learn** suggests at most **1** new sub-skill today; if more than the cap are waiting, Home puts **Review** first ("Reviews first: 40 waiting") and Next to learn suggests none. It stays tappable: locks only advise.
 
-**Simulated** (`scratch-bp5/backlog.py`, 200 days): at 3 new a day and 90% of reviews right, v4's rules left up to **94 waiting** (203 at 80%; 252 at 4 a day); v5's rules at most **7** (13 at 80%; 15 at 4 a day). The cost: all 433 learned around **day 173 instead of 144**. The pile is bounded because nothing new enters while more than a day's cap waits.
+**Simulated** (`work/backlog.py`, 200 days): at 3 new a day and 90% of reviews right, v4's rules left up to **94 waiting** (203 at 80%; 252 at 4 a day); v5's rules at most **7** (13 at 80%; 15 at 4 a day). The cost: all 433 learned around **day 173 instead of 144**. The pile is bounded because nothing new enters while more than a day's cap waits. **v5.1:** review bundles let one problem clear several due items, which should win back most of that delay; `work/backlog.py` is re-run with bundles at the first strand's spec stage, once real bundle sizes exist, and the result goes to the user.
 
 ### 7.6 Sessions
 
@@ -461,7 +463,7 @@ After each key a polite live region says the box and its content ("Top of fracti
 
 ### 13.2 Offline use
 
-With a service worker (a background script that serves files offline), the site reopens offline. **Without one, an open session keeps working but the site can't reopen offline**; offline then means the single-file download, if proven on your iPhone. Expect none in the Claude app's viewer. A host you control (for example GitHub Pages) is optional, your decision.
+With a service worker (a background script that serves files offline), the site reopens offline. **Without one, an open session keeps working but the site can't reopen offline**; offline then means the single-file download, if proven on your iPhone. Expect none in the Claude app's viewer. **Decided (5 Dec 2026): the user will self-host later (Netlify or similar).** So the build stays host-neutral: plain static files, relative paths only, no artifact-only features, and a service worker that registers on any host that serves HTTPS. On the user's own domain the service worker makes the site reopen offline.
 
 ### 13.3 "Report problem"
 
@@ -622,13 +624,13 @@ The pilot builds **A1, A2, A3**: **29 sub-skills, 12 families, 6 full problems**
 |---|---|---|---|---|---|
 | **0** | Host check, then the engine | — | — | — | Everything depends on it |
 | **Pilot** | A1, A2, A3 (+ unpublished probe) | 29 | 12 | 6 | Proves the pipeline and every answer type |
-| **1** | A4–A10, **F56** | 60 | 22 | 8 | F56 needs only A1 and must precede C32 |
+| **1** | A4–A10, **F56** | 61 | 23 | 8 | F56 needs only A1 and must precede C32 |
 | **2** | B11–B22 | 75 | 31 | 12 | Needs A |
 | **3** | D37–D45 | 52 | 18 | 9 | **Before C**: C25.area-under is gated on D38 at every level |
 | **4** | C23–C36 | 103 | 36 | 14 | Needs B, F56, D38 |
 | **5** | E46–E55 | 73 | 27 | 10 | Needs D (D40, D43) and C (C33) |
 | **6** | F57–F60 | 41 | 15 | 4 | F60 calculator functions here |
-| **Total** | 60 topics | **433** | **161** | **63** | |
+| **Total** | 60 topics | **434** | **162** | **63** | |
 
 Unbuilt topics are absent from the site.
 
@@ -639,6 +641,8 @@ Unbuilt topics are absent from the site.
 **Capacity of one cold run** (estimates): builder about 15–25 sub-skills with their full problems, templates and plug-ins; spec writer about 35; spec reviewer + oracle writer about 45; reviewer about 40. **After the pilot**, later builder and spec-writer runs = planned runs × (20 ÷ measured sub-skills per run); new totals go to you before Batch 1.
 
 **Full team:** every role is a separate agent. **Lean:** I write specs, build and fix in this chat; the independent checks stay (oracle writer, reviewers, SymPy pair writer, design attack, triage); reviewers sample 1 problem per level. **Middle path:** lean for D and F. A **session** is one sitting with me (a few hours).
+
+**Chosen (5 Dec 2026):** full team for Batch 0 and the pilot (about 17 runs typical). After the pilot, measured runs per sub-skill go to the user with full, lean and middle totals for each remaining strand, including the review bundles (Map §3.1), which add work to every strand's spec and build stages; the user picks per strand.
 
 | Batch | Full: runs typical / most | Lean: runs | Sessions: full / lean |
 |---|---|---|---|
@@ -683,9 +687,10 @@ Unchanged from v4. **Batch 0 is the likeliest place to need 2–3 extra runs** (
 
 **First step:** the host check ([Start here](#start-here)).
 
-**Open questions for you** (none blocks Batch 0):
+**Decided by the user (5 December 2026)**
 
-1. **Mistake coverage (from the map).** Four A3 levels give a mistake message to only 48–71% of wrong answers (A3.compare L1, A3.multiply L1, A3.add-mixed L1, A3.add-like L2); the rest get the method card, then the solution. Accept, or allow a fourth mistake where one fits?
-2. **Two methods in A3.add-mixed (from the map).** Level 4 (three terms, may be negative) works wholes and fraction parts separately; Levels 1–3 borrow first. Keep both, or keep negatives out of A3 and leave them to A7?
-3. **Review throttle.** It keeps reviews manageable but moves a 3-a-day learner's finish for all 433 sub-skills from about day 144 to about day 173. Accept, or prefer a bigger daily cap (more reviews a day, no slowdown)?
-4. **Path and hosting** (as before): full, lean or middle path; GitHub or bundles; a host you control.
+1. **Mistake coverage:** accepted; a subtraction mistake added to A3.add-like (L2 now 100%).
+2. **Mixed numbers:** one method (carry or borrow) with positive answers; negative fractions in the new A7.signed-fractions drill.
+3. **Review pace:** keep the cap and throttle as advice, add review bundles with strict credit (7.5), and never limit drilling.
+4. **Staffing:** full team for Batch 0 and the pilot (about 17 runs); after the pilot's measured costs, full, lean or middle per strand.
+5. **Backups and hosting:** GitHub (`rjb-AI/math-practice-site`); self-host later on Netlify or similar (13.2).

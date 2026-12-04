@@ -256,3 +256,8 @@ Guesses 2, 3, 4, 7–11 and 17 were resolved by Topic Map v5.
 | D3-6 worded answers as stacked full-width buttons | Applied as one row of equal-width buttons whose labels may wrap, so two answers cost one row; verified at 28 px on 375 × 550 |
 | T3-6 (a) pace guard only | Strengthened: a throttle (1 new a day with any backlog, none above the cap) as well as Review first, because the guard alone only halves the pile; (b) applied as "one step back if the fix-up clears the same day" |
 | P3-3 "inside its 40 KB budget" | Applied as generators **plus** data under 40 KB per topic, so data growth can't hide |
+
+## v5.1 (5 December 2026): the user's five decisions
+- **Topic map:** A3.add-like gains a subtraction mistake (L2 coverage 71% → 100%); A3.add-mixed keeps one method (carry or borrow one whole) with positive answers at every level, L4 limited to at most one carry or borrow (coverage 88%), and drops its A7 gate; new sub-skill **A7.signed-fractions** (434 sub-skills; A7 now depends on A3); new family A7/signed-fractions (162 families); **review bundles** rule in §3.1; `check_topic_map.py` reports review coverage (148 of 434 today). Open questions replaced by the decisions.
+- **Build plan:** strict review credit (step mode only), bundles served first in Review and Quick mix, drilling never limited; staffing chosen (full team for Batch 0 and the pilot, then per strand); self-hosting later on Netlify or similar, so the build stays host-neutral; batch totals updated; `work/backlog.py` copied in and to be re-run with bundles.
+- **Dry run re-run:** 60,000 problems, 0 unfilled, 0 degenerate, 0 revealing nudges; oracle agrees on all answers and 99,655 mistake values.

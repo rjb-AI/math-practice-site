@@ -1,4 +1,4 @@
-"""Checks and counts for the Stage 1 Topic Map (v5). Usage:
+"""Checks and counts for the Stage 1 Topic Map (v5.1). Usage:
     python3 check_topic_map.py "Stage 1 Topic Map v5.md" [skills.json]
 Reads the map and teaching/<topic>.json beside it; prints totals and check results; writes skills.json
 (structured: parsed answer specs, mistakes, uses, figures, calc policy, full-problem steps, teaching text).
@@ -386,4 +386,8 @@ if len(sys.argv) > 2:
         fullProblems=[dict(id=f, topic=r['topic'], question=r['question'], text=r['text'], steps=steps[f], answer=r['answer'], levels=fp_levels.get(f)) for f, r in fps.items()])
     json.dump(js, open(sys.argv[2], 'w'), ensure_ascii=False, indent=1)
 open('/tmp/totals.md', 'w').write('\n'.join(tot))
+# Review-bundle coverage (v5.1): sub-skills that appear as a step in at least one full problem or review bundle
+_covered = {st['subskill'] for f in fps for st in steps.get(f, [])}
+print(f"Review coverage: {len(_covered & set(rows))} of {len(rows)} sub-skills appear as a step in a full problem or review bundle "
+      f"(target 100% once bundles are written; reported only for now)")
 sys.exit(1 if fails else 0)

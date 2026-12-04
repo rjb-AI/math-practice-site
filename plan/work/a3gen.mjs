@@ -284,6 +284,7 @@ B['A3.add-like'] = {
     if (inp.ops.every((o) => o === '+')) mistakes.push({ index: 0, key: key(F(s, b * tops.length)) });
     if (L === 4) { let run = tops[0], hit = false; inp.ops.forEach((o, i) => { run = o === '+' ? run + tops[i + 1] : run - tops[i + 1]; if (run < 0) { run = -run; hit = true; } });
       if (hit) mistakes.push({ index: 1, key: key(F(run, b)) }); }
+    if (L >= 2 && inp.ops.includes('-')) mistakes.push({ index: 2, key: key(F(tops.reduce((a, t) => a + t, 0), b)) });
     const raw = `${s < 0 ? MINUS : ''}${Math.abs(s)}/${b}`;
     return { right: key(v), rightText: ftxt(v), mistakes,
       slots: { expr: exprText(inp.terms, inp.ops), n: b, tops: sumText(tops, inp.ops), s: signed(s, true), raw, simp: raw !== ftxt(v) ? `${raw} = ${ftxt(v)}` : '' } };
@@ -346,7 +347,7 @@ B['A3.add-mixed'] = {
         return L === 1 ? i.Fv.compare(0) > 0 : i.Fv.compare(0) < 0; });
     }
     return pick(r, (q) => ({ terms: [0, 1, 2].map(() => mx(q, int(q, 1, 9), int(q, 2, 12))), ops: [choose(q, ['+', '-']), choose(q, ['+', '-'])] }),
-      (x) => { const i = info(x); return x.ops.includes('-') && !i.Fv.equals(0) && !i.v.equals(0) && i.v.d !== 1n; });
+      (x) => { const i = info(x); return x.ops.includes('-') && !i.Fv.equals(0) && i.v.compare(0) > 0 && i.v.d !== 1n && i.Fv.compare(-1) > 0 && i.Fv.compare(2) < 0 && i.W.compare(1) >= 0; });
   },
   build(L, inp) {
     const ps = inp.terms.map(parts); const l = lcmA(ps.map((p) => p.d));
@@ -370,7 +371,8 @@ B['A3.add-mixed'] = {
       if (L <= 3 && Fv.compare(1) >= 0) carry = `${Ft} = ${mtxt(Fv)}, and ${ftxt(W)} + ${mtxt(Fv)} = ${mtxt(v)}`;
     }
     borrow = two && inp.ops[0] === '-' ? bw || `${show(inp.terms[0])} = ${ps[0].w - 1} ${overL(F(ps[0].n, ps[0].d).add(1), l)}` : `1 = ${l}/${l}`;
-    if (L === 4) { combine = Fv.compare(0) < 0 ? `${ftxt(W)} ${MINUS} ${overL(Fv.abs(), l)} = ${mtxt(v)}` : `${ftxt(W)} + ${Ft} = ${mtxt(v)}`;
+    if (L === 4) { combine = Fv.compare(0) < 0 ? `borrow 1 whole: ${ftxt(W.sub(F(1)))} + ${l}/${l} ${MINUS} ${overL(Fv.abs(), l)} = ${mtxt(v)}`
+        : Fv.compare(1) >= 0 ? `carry 1: ${Ft} = ${mtxt(Fv)}, and ${ftxt(W)} + ${mtxt(Fv)} = ${mtxt(v)}` : `${ftxt(W)} + ${Ft} = ${mtxt(v)}`;
       wl = `${sumText(ps.map((p) => p.w), inp.ops)} = ${ftxt(W)}`; fl = `${fover} = ${Ft}`; }
     return { right: key(v), rightText: mtxt(v), mistakes,
       slots: { expr: exprText(inp.terms, inp.ops), wl, fl, fover, F: Ft, W: ftxt(W), Fm: mtxt(Fv), borrow, carry, bw, fdiff, combine } };

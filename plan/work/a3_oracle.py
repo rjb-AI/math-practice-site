@@ -95,6 +95,7 @@ def solve(sid, L, i):
                 run = run + t if o == '+' else run - t
                 if run < 0: run, hit = -run, True
             if hit: m[1] = k(R(run, b))
+        if L >= 2 and '-' in i['ops']: m[2] = k(R(sum(tops), b))
     elif sid == 'A3.add-unlike':
         vs = [q(t) for t in i['terms']]; right = k(lr(vs, i['ops'])); Lc = lcm_all([x.q for x in vs])
         tops = comb([x.p for x in vs], i['ops']); bots = comb([x.q for x in vs], i['ops'])
