@@ -1,0 +1,258 @@
+{
+ "topic": "A3",
+ "scope": "full",
+ "whereUsed": "Parallel resistors, impedance, gear and turns ratios, and every algebraic fraction later (B20, C34).",
+ "subskills": {
+  "A3.equivalent": {
+   "inputs": {"chain": "list of text"},
+   "slots": {"q": "the chain as asked, blanks as _", "scale": "how each known number was scaled from the given fraction (\"4 × 5 = 20\")", "full": "the chain with the blanks filled"},
+   "answerSlots": ["full"],
+   "question": {"1-2": "Find the missing number: {q}", "3-4": "Find the missing numbers: {q}"},
+   "method": ["Find what the known bottom (or top) was multiplied or divided by.", "Do the same to the other number."],
+   "example": {"level": 1, "inputs": {"chain": ["3/4", "_/20"]}},
+   "solution": ["{q}", "{scale}", "**{full}**"],
+   "messages": [
+    {"nudge": "Adding the same number to top and bottom changes the size. Scale both by the same number: {scale}.",
+     "answer": "Scale top and bottom by the same number: {full}."},
+    {"nudge": "Top and bottom must change together: {scale}. Do the same to the other number.",
+     "answer": "Top and bottom change together: {full}."}
+   ]
+  },
+  "A3.simplify": {
+   "inputs": {"f": "fraction"},
+   "slots": {"f": "the fraction as given", "a": "size of the top", "b": "bottom", "h": "highest common factor of a and b", "divd": "a ÷ h and b ÷ h, worked"},
+   "answerSlots": ["divd"],
+   "question": "Simplify {f}.",
+   "method": ["Find the highest common factor (HCF) of top and bottom.", "Divide both by it."],
+   "example": {"level": 2, "inputs": {"f": "18/24"}},
+   "solution": ["{f}", "The HCF of {a} and {b} is {h}", "{divd}", "Answer: **{right}**"],
+   "messages": [
+    {"nudge": "Right value, but it simplifies further. The HCF of {a} and {b} is {h}.",
+     "answer": "The HCF of {a} and {b} is {h}, so {f} = {right}."},
+    {"nudge": "Divide the top and the bottom by the same number. The HCF of {a} and {b} is {h}.",
+     "answer": "Divide both by {h}: {f} = {right}."}
+   ]
+  },
+  "A3.improper-to-mixed": {
+   "inputs": {"f": "fraction"},
+   "slots": {"f": "the fraction as given", "a": "size of the top", "b": "bottom", "w": "whole part of the size (a ÷ b)", "r": "remainder", "rf": "r/b when it simplifies, else empty", "rs": "r/b simplified, else empty"},
+   "answerSlots": [],
+   "question": "Write {f} as a mixed number.",
+   "method": ["Divide the top by the bottom.", "The answer is the whole part; the remainder goes over the same bottom. Simplify it.", "Negative? Work with the size, then put the sign back."],
+   "example": {"level": 1, "inputs": {"f": "17/5"}},
+   "solution": ["{f}", "{a} ÷ {b} = {w} remainder {r}", "?Simplify: {rf} = {rs}", "Answer: **{right}**"],
+   "messages": [
+    {"nudge": "You swapped them. {a} ÷ {b} = {w} remainder {r}: the whole part is {w}, and the remainder goes on top.",
+     "answer": "{a} ÷ {b} = {w} remainder {r}, so {f} = {right}."},
+    {"nudge": "The bottom stays {b}. Work out {a} ÷ {b}: the whole part, then the remainder over {b}.",
+     "answer": "The bottom stays {b}: {a} ÷ {b} = {w} remainder {r}, so {f} = {right}."},
+    {"nudge": "Right value. Now simplify the fraction part: {rf} has a common factor.",
+     "answer": "Simplify the fraction part: {rf} = {rs}, so {f} = {right}."}
+   ]
+  },
+  "A3.mixed-to-improper": {
+   "inputs": {"x": "mixed"},
+   "slots": {"x": "the mixed number as given", "size": "x without its sign", "w": "whole part (size)", "n": "top of the fraction part", "d": "bottom", "t": "w × d", "tn": "t + n", "neg": "\"Work with the size: \" + size when x is negative, else empty"},
+   "answerSlots": [],
+   "question": "Write {x} as an improper fraction.",
+   "method": ["Multiply the whole number by the bottom.", "Add the top, and put the result over the same bottom.", "Negative? Work with the size, then put the sign back."],
+   "example": {"level": 1, "inputs": {"x": "2 3/4"}},
+   "solution": ["{x}", "?{neg}", "{w} × {d} = {t}", "{t} + {n} = {tn}", "Answer: **{right}**"],
+   "messages": [
+    {"nudge": "Each whole is {d} parts, so multiply first: {w} × {d} = {t}. Then add the top.",
+     "answer": "{w} × {d} = {t}, then {t} + {n} = {tn}, so {x} = {right}."},
+    {"nudge": "You left out the top. After {w} × {d} = {t}, add the {n} as well.",
+     "answer": "{w} × {d} = {t}, and {t} + {n} = {tn}, so the answer is {right}."},
+    {"nudge": "The minus sign belongs to the whole number and the fraction. Work with {size}, then put the sign back.",
+     "answer": "{x} means −({size}), and {size} = {tn}/{d}, so {x} = {right}."}
+   ]
+  },
+  "A3.reciprocal": {
+   "inputs": {"x": "text"},
+   "slots": {"x": "the given number as shown", "f": "x as one fraction", "one": "\"x = f\" when x is not already a fraction, else \"x is already one fraction\"", "fopt": "f when it differs from x, else empty"},
+   "answerSlots": [],
+   "question": "Find the reciprocal of {x}.",
+   "method": ["Write the number as one fraction (5 = 5/1; 2 1/3 = 7/3).", "Swap top and bottom. Keep the sign."],
+   "example": {"level": 2, "inputs": {"x": "3/7"}},
+   "solution": ["{x}", "?As one fraction: {fopt}", "Swap top and bottom: **{right}**"],
+   "messages": [
+    {"nudge": "Make it one fraction first: {x} = {f}. Then swap the top and bottom.",
+     "answer": "{x} = {f}, so the reciprocal is {right}."},
+    {"nudge": "A reciprocal keeps the sign; it is not the negative. {one}. Swap top and bottom.",
+     "answer": "Keep the sign and swap top and bottom: {x} → {right}."}
+   ]
+  },
+  "A3.common-denom": {
+   "inputs": {"fractions": "list of fraction"},
+   "slots": {"list": "the fractions, as a list", "bottoms": "the bottoms, joined with and", "big": "the largest bottom", "multiples": "multiples of big up to the answer", "check": "the other bottoms divide the answer, in words"},
+   "answerSlots": ["multiples", "check"],
+   "question": "Find the lowest common denominator of {list}.",
+   "method": ["Count up in multiples of the largest bottom.", "Stop at the first one that every other bottom divides into."],
+   "example": {"level": 2, "inputs": {"fractions": ["1/4", "2/5"]}},
+   "solution": ["Bottoms {bottoms}", "Multiples of {big}: {multiples}", "{check}, so the LCD is **{right}**"],
+   "messages": [
+    {"nudge": "{wrong} works, but it isn't the lowest. Count in {big}s and stop at the first number every bottom divides into.",
+     "answer": "Count in {big}s: {multiples}. The first one every bottom divides into is {right}."},
+    {"nudge": "{wrong} divides into the bottoms. You need a number the bottoms all divide into. Count in {big}s.",
+     "answer": "You need the smallest number every bottom divides into. Count in {big}s: {multiples}. It is {right}."}
+   ]
+  },
+  "A3.compare": {
+   "inputs": {"f1": "fraction or mixed", "f2": "fraction or mixed"},
+   "slots": {"f1": "first number", "f2": "second number", "n": "common bottom", "conv": "each number whose bottom changes, rewritten over n", "over": "both numbers over n", "s1": "size of f1", "s2": "size of f2"},
+   "answerSlots": [],
+   "question": "Choose <, = or >: {f1} ? {f2}",
+   "method": ["Rewrite both over a common bottom (mixed numbers as fractions first).", "The bigger top is the bigger number."],
+   "example": {"level": 2, "inputs": {"f1": "2/3", "f2": "3/5"}},
+   "solution": ["{f1} and {f2}", "Over {n}: {over}", "**{f1} {right} {f2}**"],
+   "messages": [
+    {"nudge": "A bigger bottom means smaller pieces. Use a common bottom: {conv}.",
+     "answer": "Over {n}: {over}, so {f1} {right} {f2}."},
+    {"nudge": "Tops only decide when the bottoms match. Use a common bottom: {conv}. Then compare the tops.",
+     "answer": "Over {n}: {over}. Compare the tops: {f1} {right} {f2}."},
+    {"nudge": "With minus signs, the bigger size is the smaller number. Compare the sizes {s1} and {s2}, then flip.",
+     "answer": "Over {n}: {over}. With minus signs the order flips, so {f1} {right} {f2}."}
+   ],
+   "combined": [
+    {"mistakes": [1, 2], "nudge": "Neither the bottoms alone nor the tops alone decide. Use a common bottom: {conv}.",
+     "answer": "Over {n}: {over}, so {f1} {right} {f2}."}
+   ]
+  },
+  "A3.order": {
+   "inputs": {"fractions": "list of fraction or mixed"},
+   "slots": {"given": "the numbers as given", "n": "common bottom", "rewritten": "the numbers over n, in the given order"},
+   "answerSlots": [],
+   "question": "Put these in order, smallest first: {given}",
+   "method": ["Rewrite all of them over one common bottom.", "Order by the tops, smallest first.", "Write the original numbers in that order."],
+   "example": {"level": 2, "inputs": {"fractions": ["1/2", "2/5", "3/4"]}},
+   "solution": ["{given}", "Over {n}: {rewritten}", "**{right}**"],
+   "messages": [
+    {"nudge": "A smaller bottom doesn't mean a smaller fraction. Over {n}: {rewritten}. Now order by the tops.",
+     "answer": "Over {n}: {rewritten}. By the tops, smallest first: {right}."},
+    {"nudge": "Tops only decide when the bottoms match. Over {n}: {rewritten}. Now order by the tops.",
+     "answer": "Over {n}: {rewritten}. Ordered by these tops: {right}."},
+    {"nudge": "{wrong} runs largest first. Turn it round so it starts with the smallest.",
+     "answer": "Smallest first is {right}."}
+   ],
+   "combined": [
+    {"mistakes": [1, 2], "nudge": "Neither the bottoms nor the tops alone give the order. Over {n}: {rewritten}. Now order by the tops.",
+     "answer": "Over {n}: {rewritten}. By the tops, smallest first: {right}."}
+   ]
+  },
+  "A3.add-like": {
+   "inputs": {"terms": "list of fraction", "ops": "list of op"},
+   "slots": {"expr": "the sum as asked", "n": "the shared bottom", "tops": "the tops with the signs, as a sum", "s": "value of tops", "raw": "s/n", "simp": "raw = answer when it simplifies, else empty"},
+   "answerSlots": ["simp"],
+   "question": "Work out {expr}. Give your answer in its simplest form.",
+   "method": ["Add or subtract the tops, left to right.", "Keep the bottom.", "Simplify."],
+   "example": {"level": 1, "inputs": {"terms": ["1/5", "2/5"], "ops": ["+"]}},
+   "solution": ["{expr}", "Tops: {tops} = {s}; keep the {n}: {raw}", "?Simplify: {simp}", "Answer: **{right}**"],
+   "messages": [
+    {"nudge": "When the bottoms match, keep the bottom {n} and add only the tops.",
+     "answer": "Keep the bottom {n}: {tops} = {s}, so {expr} = {right}."},
+    {"nudge": "Work the tops left to right, even if it goes below zero: {tops}.",
+     "answer": "{tops} = {s}, so {expr} = {right}."}
+   ]
+  },
+  "A3.add-unlike": {
+   "inputs": {"terms": "list of fraction", "ops": "list of op"},
+   "slots": {"expr": "the sum as asked", "L": "lowest common denominator", "conv": "each term whose bottom changes, rewritten over L", "over": "the sum with every term over L", "raw": "the result over L", "simp": "raw = answer when it simplifies, else empty"},
+   "answerSlots": ["simp"],
+   "question": "Work out {expr}. Give your answer in its simplest form.",
+   "method": ["Find the lowest common denominator (LCD).", "Change each fraction to that bottom.", "Add or subtract the tops, keep the bottom, simplify."],
+   "example": {"level": 2, "inputs": {"terms": ["1/2", "1/3"], "ops": ["+"]}},
+   "solution": ["{expr}", "The LCD is {L}: {over} = {raw}", "?Simplify: {simp}", "Answer: **{right}**"],
+   "messages": [
+    {"nudge": "You can't add or subtract the bottoms. Make them the same first: {expr} = {over}. Now work out the tops.",
+     "answer": "Make the bottoms the same: {expr} = {over}, so the answer is {right}."},
+    {"nudge": "When you change a bottom, change its top too: {conv}. Now work out the new tops.",
+     "answer": "Change the tops too: {conv}. Then {over} = {right}."}
+   ]
+  },
+  "A3.add-mixed": {
+   "inputs": {"terms": "list of mixed", "ops": "list of op"},
+   "slots": {"expr": "the sum as asked", "wl": "the wholes worked (\"1 + 2 = 3\")", "fl": "the fraction parts worked over a common bottom, simplified if needed", "fover": "the fraction parts over a common bottom, not yet worked", "F": "the fraction parts' result over the common bottom", "W": "the wholes' result", "Fm": "F as a mixed number", "borrow": "the borrow, worked", "carry": "the carry, worked, else empty", "bw": "the borrow line, else empty", "fdiff": "the fraction parts' calculation", "combine": "W and F joined, worked"},
+   "answerSlots": ["carry", "combine"],
+   "question": "Work out {expr}. Give your answer as a mixed number.",
+   "method": ["Add or subtract the wholes, then the fraction parts over a common bottom.", "Fractions 1 or more: carry 1 to the wholes. Below zero: borrow 1 whole first.", "Simplify the fraction part."],
+   "example": {"level": 2, "inputs": {"terms": ["1 3/4", "2 1/2"], "ops": ["+"]}},
+   "solution": {"1-3": ["{expr}", "?Borrow 1 whole: {bw}", "Wholes: {wl}; fractions: {fl}", "?Carry 1: {carry}", "Answer: **{right}**"],
+                "4": ["{expr}", "Wholes: {wl}; fractions: {fl}", "Together: {combine}", "Answer: **{right}**"]},
+   "messages": [
+    {"nudge": "The fraction parts make {F}, which is 1 or more. Carry its whole part into the wholes.",
+     "answer": "{F} = {Fm}. Carry it: {W} + {Fm} = {right}."},
+    {"nudge": "{fdiff} is less than zero, so borrow 1 whole first: {borrow}.",
+     "answer": "Borrow 1 whole ({borrow}), then subtract: {right}."},
+    {"nudge": "Work the fraction parts over a common bottom, not top with top and bottom with bottom: {fover}.",
+     "answer": "Over a common bottom: {fl}. The answer is {right}."}
+   ]
+  },
+  "A3.multiply": {
+   "inputs": {"terms": "list of fraction or mixed or int"},
+   "slots": {"expr": "the product as asked", "w": "the whole-number factor", "imp": "every factor as a fraction, multiplied", "tops": "the tops multiplied", "bots": "the bottoms multiplied", "raw": "the product unsimplified", "simp": "raw = answer when it simplifies, else empty", "impopt": "imp when it differs from expr, else empty", "give": "the form asked"},
+   "answerSlots": ["simp"],
+   "question": "Work out {expr}. {give}",
+   "method": ["Write whole and mixed numbers as fractions.", "Multiply the tops and the bottoms (cancel first if you can).", "Simplify."],
+   "example": {"level": 2, "inputs": {"terms": ["3", "2/5"]}},
+   "solution": ["{expr}", "?As fractions: {impopt}", "Multiply tops and bottoms: {tops} over {bots} = {raw}", "?Simplify: {simp}", "Answer: **{right}**"],
+   "messages": [
+    {"nudge": "Write {w} as {w}/1, so only the top is multiplied: {imp}.",
+     "answer": "{imp} = {right}."},
+    {"nudge": "Change mixed numbers to fractions first: {imp}. Then multiply tops and bottoms.",
+     "answer": "As fractions: {imp} = {right}."},
+    {"nudge": "Multiply the bottoms too, even when they match: tops {tops}, bottoms {bots}.",
+     "answer": "Tops {tops}, bottoms {bots}: the answer is {right}."}
+   ]
+  },
+  "A3.divide": {
+   "inputs": {"terms": "list of fraction or mixed or int", "ops": "list of op"},
+   "slots": {"expr": "the calculation as asked", "imp": "every number as a fraction, before flipping", "impopt": "imp when it differs from expr, else empty", "flip": "the divisor flipped and ÷ changed to ×", "raw": "the product unsimplified", "simp": "raw = answer when it simplifies, else empty"},
+   "answerSlots": ["simp"],
+   "question": "Work out {expr}. Give your answer in its simplest form.",
+   "method": ["Keep the first fraction.", "Change ÷ to ×.", "Flip the fraction you divide by, then multiply."],
+   "example": {"level": 2, "inputs": {"terms": ["2/3", "4/5"], "ops": ["/"]}},
+   "solution": ["{expr}", "?As fractions: {impopt}", "Flip and multiply: {flip} = {raw}", "?Simplify: {simp}", "Answer: **{right}**"],
+   "messages": [
+    {"nudge": "Keep the first fraction and flip only the one you divide by: {flip}.",
+     "answer": "Flip the second fraction, not the first: {flip} = {right}."},
+    {"nudge": "Dividing means multiplying by the flipped fraction: {flip}. Now multiply.",
+     "answer": "Don't multiply straight across. Flip, then multiply: {flip} = {right}."},
+    {"nudge": "You flipped both. Keep the first as it is and flip only the one you divide by: {flip}.",
+     "answer": "Flip only the second: {flip} = {right}."}
+   ]
+  },
+  "A3.of-amount": {
+   "inputs": {"frac": "fraction", "amount": "int", "reverse": "bool"},
+   "slots": {"frac": "the fraction", "amt": "the amount", "n": "top of the fraction", "d": "bottom of the fraction", "one": "amt ÷ d (forward) or amt ÷ n (reverse)", "times": "one × n worked, else empty"},
+   "answerSlots": ["times"],
+   "question": {"1-3": "Work out {frac} of {amt}.", "4": "{frac} of a number is {amt}. Find the number."},
+   "method": ["Divide the amount by the bottom.", "Multiply by the top.", "Reverse (3/5 of a number is 24): divide by the top, then multiply by the bottom."],
+   "example": {"level": 2, "inputs": {"frac": "3/5", "amount": 40, "reverse": false}},
+   "solution": {"1-3": ["{frac} of {amt}", "One part: {amt} ÷ {d} = {one}", "?{times}", "Answer: **{right}**"],
+                "4": ["{frac} of the number is {amt}", "One part: {amt} ÷ {n} = {one}", "{one} × {d} = **{right}**"]},
+   "messages": [
+    {"nudge": "Divide by the bottom first, then multiply by the top. Start with {amt} ÷ {d}.",
+     "answer": "{amt} ÷ {d} = {one}, and {one} × {n} = {right}."},
+    {"nudge": "That's one part: {amt} ÷ {d} = {one}. You need {n} parts.",
+     "answer": "One part is {one}, so {n} parts make {one} × {n} = {right}."},
+    {"nudge": "{amt} is already {frac} of the number. Work back: divide by {n}, then multiply by {d}.",
+     "answer": "Work back: {amt} ÷ {n} = {one}, and {one} × {d} = {right}."}
+   ]
+  },
+  "A3.express-as-fraction": {
+   "inputs": {"part": "quantity", "whole": "quantity", "fact": "text"},
+   "slots": {"pq": "the part as asked", "wq": "the whole as asked", "fact": "the conversion fact (empty at Level 1)", "pu": "the part in the common unit (number)", "wu": "the whole in the common unit (number)", "frac": "pu/wu, then = answer if it simplifies", "simp": "pu/wu = answer when it simplifies, else empty"},
+   "answerSlots": ["frac", "simp"],
+   "question": {"1": "Write {pq} as a fraction of {wq}.", "2-4": "Write {pq} as a fraction of {wq}. Use {fact}."},
+   "method": ["Put both amounts in the same unit.", "Write the part over the whole.", "Simplify."],
+   "example": {"level": 2, "inputs": {"part": "15 min", "whole": "1 h", "fact": "1 h = 60 min"}},
+   "solution": ["{pq} as a fraction of {wq}", "?{fact}", "Part over whole: {pu}/{wu}", "?Simplify: {simp}", "Answer: **{right}**"],
+   "messages": [
+    {"nudge": "Change to the same unit first: {fact}. Then write the part over the whole.",
+     "answer": "{fact}, so it is {frac}."},
+    {"nudge": "The part goes on top and the whole underneath: {pu} over {wu}.",
+     "answer": "Part over whole: {frac}."}
+   ]
+  }
+ }
+}

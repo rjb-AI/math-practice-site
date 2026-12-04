@@ -1,0 +1,1404 @@
+{
+ "note": "Planned generator families (Build Plan v3, section 4). One module each; every member keeps its own sub-skill ID, drill, levels, mistakes, snapshots and review row. Spec stage may split a family (budget up to about 190 modules).",
+ "families": [
+  {
+   "id": "A1/digits",
+   "topic": "A1",
+   "members": [
+    "A1.place-value",
+    "A1.round-whole"
+   ]
+  },
+  {
+   "id": "A1/column",
+   "topic": "A1",
+   "members": [
+    "A1.add",
+    "A1.subtract",
+    "A1.times-tables",
+    "A1.long-mult"
+   ]
+  },
+  {
+   "id": "A1/long-div",
+   "topic": "A1",
+   "members": [
+    "A1.long-div"
+   ]
+  },
+  {
+   "id": "A1/order-ops",
+   "topic": "A1",
+   "members": [
+    "A1.order-ops"
+   ]
+  },
+  {
+   "id": "A2/divisors",
+   "topic": "A2",
+   "members": [
+    "A2.divisibility",
+    "A2.prime-test",
+    "A2.list-factors"
+   ]
+  },
+  {
+   "id": "A2/factorisation",
+   "topic": "A2",
+   "members": [
+    "A2.prime-factorise",
+    "A2.hcf",
+    "A2.lcm"
+   ]
+  },
+  {
+   "id": "A3/equivalence",
+   "topic": "A3",
+   "members": [
+    "A3.equivalent",
+    "A3.simplify",
+    "A3.common-denom"
+   ]
+  },
+  {
+   "id": "A3/convert",
+   "topic": "A3",
+   "members": [
+    "A3.improper-to-mixed",
+    "A3.mixed-to-improper",
+    "A3.reciprocal"
+   ]
+  },
+  {
+   "id": "A3/ordering",
+   "topic": "A3",
+   "members": [
+    "A3.compare",
+    "A3.order"
+   ]
+  },
+  {
+   "id": "A3/add",
+   "topic": "A3",
+   "members": [
+    "A3.add-like",
+    "A3.add-unlike",
+    "A3.add-mixed"
+   ]
+  },
+  {
+   "id": "A3/mult-div",
+   "topic": "A3",
+   "members": [
+    "A3.multiply",
+    "A3.divide"
+   ]
+  },
+  {
+   "id": "A3/of-quantity",
+   "topic": "A3",
+   "members": [
+    "A3.of-amount",
+    "A3.express-as-fraction"
+   ]
+  },
+  {
+   "id": "A4/digits",
+   "topic": "A4",
+   "members": [
+    "A4.place-value",
+    "A4.round-dp"
+   ]
+  },
+  {
+   "id": "A4/order",
+   "topic": "A4",
+   "members": [
+    "A4.order"
+   ]
+  },
+  {
+   "id": "A4/convert",
+   "topic": "A4",
+   "members": [
+    "A4.frac-to-dec",
+    "A4.frac-to-recurring",
+    "A4.dec-to-frac",
+    "A4.recurring-to-frac"
+   ]
+  },
+  {
+   "id": "A4/ops",
+   "topic": "A4",
+   "members": [
+    "A4.add-sub",
+    "A4.multiply",
+    "A4.divide"
+   ]
+  },
+  {
+   "id": "A5/convert",
+   "topic": "A5",
+   "members": [
+    "A5.convert"
+   ]
+  },
+  {
+   "id": "A5/percent",
+   "topic": "A5",
+   "members": [
+    "A5.percent-of",
+    "A5.as-percent",
+    "A5.multiplier",
+    "A5.percent-change",
+    "A5.reverse",
+    "A5.percent-error"
+   ]
+  },
+  {
+   "id": "A5/interest",
+   "topic": "A5",
+   "members": [
+    "A5.simple-interest",
+    "A5.repeated-change"
+   ]
+  },
+  {
+   "id": "A6/ratio",
+   "topic": "A6",
+   "members": [
+    "A6.simplify-ratio",
+    "A6.ratio-fraction",
+    "A6.share"
+   ]
+  },
+  {
+   "id": "A6/proportion",
+   "topic": "A6",
+   "members": [
+    "A6.unit-rate",
+    "A6.proportion",
+    "A6.scale",
+    "A6.direct-inverse"
+   ]
+  },
+  {
+   "id": "A7/number-line",
+   "topic": "A7",
+   "members": [
+    "A7.number-line"
+   ]
+  },
+  {
+   "id": "A7/signed",
+   "topic": "A7",
+   "members": [
+    "A7.add-sub",
+    "A7.mult-div",
+    "A7.abs"
+   ]
+  },
+  {
+   "id": "A8/powers",
+   "topic": "A8",
+   "members": [
+    "A8.powers",
+    "A8.neg-base",
+    "A8.index-laws",
+    "A8.zero-neg-index",
+    "A8.roots"
+   ]
+  },
+  {
+   "id": "A8/surd",
+   "topic": "A8",
+   "members": [
+    "A8.surd-simplify"
+   ]
+  },
+  {
+   "id": "A8/standard-form",
+   "topic": "A8",
+   "members": [
+    "A8.standard-form",
+    "A8.standard-form-calc"
+   ]
+  },
+  {
+   "id": "A8/accuracy",
+   "topic": "A8",
+   "members": [
+    "A8.sig-figs",
+    "A8.estimate",
+    "A8.bounds",
+    "A8.tolerance"
+   ]
+  },
+  {
+   "id": "A9/units",
+   "topic": "A9",
+   "members": [
+    "A9.metric",
+    "A9.area-units",
+    "A9.volume-units",
+    "A9.si-prefix",
+    "A9.eng-notation"
+   ]
+  },
+  {
+   "id": "A9/time",
+   "topic": "A9",
+   "members": [
+    "A9.time"
+   ]
+  },
+  {
+   "id": "A9/compound",
+   "topic": "A9",
+   "members": [
+    "A9.compound-measures"
+   ]
+  },
+  {
+   "id": "A9/unit-analysis",
+   "topic": "A9",
+   "members": [
+    "A9.unit-analysis"
+   ]
+  },
+  {
+   "id": "A10/bases",
+   "topic": "A10",
+   "members": [
+    "A10.bin-to-dec",
+    "A10.dec-to-bin",
+    "A10.hex-dec",
+    "A10.bin-hex"
+   ]
+  },
+  {
+   "id": "A10/bin-add",
+   "topic": "A10",
+   "members": [
+    "A10.bin-add"
+   ]
+  },
+  {
+   "id": "B11/words",
+   "topic": "B11",
+   "members": [
+    "B11.notation",
+    "B11.write-expr"
+   ]
+  },
+  {
+   "id": "B11/linear-expr",
+   "topic": "B11",
+   "members": [
+    "B11.collect",
+    "B11.expand-single",
+    "B11.common-factor"
+   ]
+  },
+  {
+   "id": "B11/substitute",
+   "topic": "B11",
+   "members": [
+    "B11.substitute"
+   ]
+  },
+  {
+   "id": "B11/show-that",
+   "topic": "B11",
+   "members": [
+    "B11.show-that"
+   ]
+  },
+  {
+   "id": "B12/solve",
+   "topic": "B12",
+   "members": [
+    "B12.one-step",
+    "B12.two-step",
+    "B12.both-sides",
+    "B12.brackets",
+    "B12.fractions"
+   ]
+  },
+  {
+   "id": "B12/form-solve",
+   "topic": "B12",
+   "members": [
+    "B12.form-solve"
+   ]
+  },
+  {
+   "id": "B12/rearrange",
+   "topic": "B12",
+   "members": [
+    "B12.rearrange"
+   ]
+  },
+  {
+   "id": "B13/inequality",
+   "topic": "B13",
+   "members": [
+    "B13.solve",
+    "B13.flip",
+    "B13.double",
+    "B13.notation",
+    "B13.integers"
+   ]
+  },
+  {
+   "id": "B13/number-line",
+   "topic": "B13",
+   "members": [
+    "B13.number-line"
+   ]
+  },
+  {
+   "id": "B14/gradient",
+   "topic": "B14",
+   "members": [
+    "B14.gradient-2pts",
+    "B14.gradient-graph",
+    "B14.rate",
+    "B14.parallel-perp"
+   ]
+  },
+  {
+   "id": "B14/line-eq",
+   "topic": "B14",
+   "members": [
+    "B14.m-and-c",
+    "B14.point-gradient",
+    "B14.two-points",
+    "B14.intercepts"
+   ]
+  },
+  {
+   "id": "B14/plot",
+   "topic": "B14",
+   "members": [
+    "B14.plot-line"
+   ]
+  },
+  {
+   "id": "B15/system2",
+   "topic": "B15",
+   "members": [
+    "B15.substitution",
+    "B15.elimination",
+    "B15.graphical",
+    "B15.special",
+    "B15.form"
+   ]
+  },
+  {
+   "id": "B15/system3",
+   "topic": "B15",
+   "members": [
+    "B15.three-unknowns"
+   ]
+  },
+  {
+   "id": "B16/expand",
+   "topic": "B16",
+   "members": [
+    "B16.add-sub",
+    "B16.double-brackets",
+    "B16.special-products",
+    "B16.triple-brackets"
+   ]
+  },
+  {
+   "id": "B16/divide",
+   "topic": "B16",
+   "members": [
+    "B16.long-division"
+   ]
+  },
+  {
+   "id": "B17/from-roots",
+   "topic": "B17",
+   "members": [
+    "B17.quad-a1",
+    "B17.quad-a",
+    "B17.dots",
+    "B17.perfect-square",
+    "B17.grouping",
+    "B17.fully"
+   ]
+  },
+  {
+   "id": "B17/cubes",
+   "topic": "B17",
+   "members": [
+    "B17.cubes"
+   ]
+  },
+  {
+   "id": "B18/solve",
+   "topic": "B18",
+   "members": [
+    "B18.factor-solve",
+    "B18.sqrt-method",
+    "B18.formula",
+    "B18.discriminant",
+    "B18.form-solve"
+   ]
+  },
+  {
+   "id": "B18/vertex",
+   "topic": "B18",
+   "members": [
+    "B18.complete-square",
+    "B18.turning-point"
+   ]
+  },
+  {
+   "id": "B18/sketch",
+   "topic": "B18",
+   "members": [
+    "B18.sketch"
+   ]
+  },
+  {
+   "id": "B19/quad-ineq",
+   "topic": "B19",
+   "members": [
+    "B19.quad-ineq",
+    "B19.quad-ineq-graph"
+   ]
+  },
+  {
+   "id": "B19/intersect",
+   "topic": "B19",
+   "members": [
+    "B19.line-quadratic",
+    "B19.line-circle",
+    "B19.tangency"
+   ]
+  },
+  {
+   "id": "B20/rational-expr",
+   "topic": "B20",
+   "members": [
+    "B20.simplify",
+    "B20.mult-div",
+    "B20.add-sub"
+   ]
+  },
+  {
+   "id": "B20/solve",
+   "topic": "B20",
+   "members": [
+    "B20.solve"
+   ]
+  },
+  {
+   "id": "B20/resistors",
+   "topic": "B20",
+   "members": [
+    "B20.parallel-resistors"
+   ]
+  },
+  {
+   "id": "B21/frac-index",
+   "topic": "B21",
+   "members": [
+    "B21.frac-index"
+   ]
+  },
+  {
+   "id": "B21/surd-arith",
+   "topic": "B21",
+   "members": [
+    "B21.surd-add",
+    "B21.surd-mult",
+    "B21.rationalise",
+    "B21.rationalise-conj"
+   ]
+  },
+  {
+   "id": "B21/radical-eq",
+   "topic": "B21",
+   "members": [
+    "B21.radical-eq"
+   ]
+  },
+  {
+   "id": "B22/modulus",
+   "topic": "B22",
+   "members": [
+    "B22.mod-eq",
+    "B22.mod-less",
+    "B22.mod-greater"
+   ]
+  },
+  {
+   "id": "B22/graph",
+   "topic": "B22",
+   "members": [
+    "B22.mod-graph"
+   ]
+  },
+  {
+   "id": "C23/function-algebra",
+   "topic": "C23",
+   "members": [
+    "C23.evaluate",
+    "C23.composite",
+    "C23.inverse",
+    "C23.solve-f"
+   ]
+  },
+  {
+   "id": "C23/domain-range",
+   "topic": "C23",
+   "members": [
+    "C23.domain",
+    "C23.range"
+   ]
+  },
+  {
+   "id": "C23/graph-read",
+   "topic": "C23",
+   "members": [
+    "C23.read-graph",
+    "C23.chord-tangent"
+   ]
+  },
+  {
+   "id": "C23/shapes",
+   "topic": "C23",
+   "members": [
+    "C23.graph-shapes"
+   ]
+  },
+  {
+   "id": "C24/point-image",
+   "topic": "C24",
+   "members": [
+    "C24.shift-up",
+    "C24.shift-side",
+    "C24.stretch-up",
+    "C24.stretch-side",
+    "C24.reflect",
+    "C24.combined"
+   ]
+  },
+  {
+   "id": "C24/write-eq",
+   "topic": "C24",
+   "members": [
+    "C24.write-eq"
+   ]
+  },
+  {
+   "id": "C25/piecewise",
+   "topic": "C25",
+   "members": [
+    "C25.piecewise-eval",
+    "C25.piecewise-graph"
+   ]
+  },
+  {
+   "id": "C25/signals",
+   "topic": "C25",
+   "members": [
+    "C25.unit-step",
+    "C25.ramp",
+    "C25.area-under"
+   ]
+  },
+  {
+   "id": "C25/properties",
+   "topic": "C25",
+   "members": [
+    "C25.even-odd",
+    "C25.period",
+    "C25.modulus-graph"
+   ]
+  },
+  {
+   "id": "C26/exponential",
+   "topic": "C26",
+   "members": [
+    "C26.evaluate",
+    "C26.growth-decay",
+    "C26.model",
+    "C26.e-continuous"
+   ]
+  },
+  {
+   "id": "C26/graph",
+   "topic": "C26",
+   "members": [
+    "C26.graph"
+   ]
+  },
+  {
+   "id": "C27/log-algebra",
+   "topic": "C27",
+   "members": [
+    "C27.convert",
+    "C27.evaluate",
+    "C27.laws",
+    "C27.change-base"
+   ]
+  },
+  {
+   "id": "C27/log-solve",
+   "topic": "C27",
+   "members": [
+    "C27.ln",
+    "C27.solve-exp",
+    "C27.solve-log",
+    "C27.doubling"
+   ]
+  },
+  {
+   "id": "C27/log-graphs",
+   "topic": "C27",
+   "members": [
+    "C27.log-scale",
+    "C27.log-linear"
+   ]
+  },
+  {
+   "id": "C28/rc-rl",
+   "topic": "C28",
+   "members": [
+    "C28.tau",
+    "C28.charge",
+    "C28.discharge",
+    "C28.n-tau",
+    "C28.find-t"
+   ]
+  },
+  {
+   "id": "C28/decibels",
+   "topic": "C28",
+   "members": [
+    "C28.db-power",
+    "C28.db-voltage",
+    "C28.db-inverse"
+   ]
+  },
+  {
+   "id": "C29/factor-thm",
+   "topic": "C29",
+   "members": [
+    "C29.remainder",
+    "C29.factor-thm",
+    "C29.factor-cubic",
+    "C29.rational-root"
+   ]
+  },
+  {
+   "id": "C29/shape",
+   "topic": "C29",
+   "members": [
+    "C29.end-behaviour",
+    "C29.multiplicity",
+    "C29.sketch"
+   ]
+  },
+  {
+   "id": "C30/features",
+   "topic": "C30",
+   "members": [
+    "C30.vertical",
+    "C30.horizontal",
+    "C30.slant",
+    "C30.holes",
+    "C30.intercepts"
+   ]
+  },
+  {
+   "id": "C30/match",
+   "topic": "C30",
+   "members": [
+    "C30.match-graph"
+   ]
+  },
+  {
+   "id": "C31/ap-gp",
+   "topic": "C31",
+   "members": [
+    "C31.arith-term",
+    "C31.arith-sum",
+    "C31.geo-term",
+    "C31.geo-sum",
+    "C31.sum-infinity"
+   ]
+  },
+  {
+   "id": "C31/quad-seq",
+   "topic": "C31",
+   "members": [
+    "C31.quad-seq"
+   ]
+  },
+  {
+   "id": "C31/sigma",
+   "topic": "C31",
+   "members": [
+    "C31.sigma-eval",
+    "C31.sigma-fill"
+   ]
+  },
+  {
+   "id": "C31/recurrence",
+   "topic": "C31",
+   "members": [
+    "C31.recur-iterate",
+    "C31.recur-limit",
+    "C31.recur-closed"
+   ]
+  },
+  {
+   "id": "C32/integer-n",
+   "topic": "C32",
+   "members": [
+    "C32.pascal",
+    "C32.expand",
+    "C32.term"
+   ]
+  },
+  {
+   "id": "C32/rational-n",
+   "topic": "C32",
+   "members": [
+    "C32.rational-n",
+    "C32.approx"
+   ]
+  },
+  {
+   "id": "C33/arithmetic",
+   "topic": "C33",
+   "members": [
+    "C33.powers-j",
+    "C33.add-sub",
+    "C33.multiply",
+    "C33.conjugate",
+    "C33.divide",
+    "C33.equate"
+   ]
+  },
+  {
+   "id": "C33/quad-roots",
+   "topic": "C33",
+   "members": [
+    "C33.quad-roots"
+   ]
+  },
+  {
+   "id": "C33/argand",
+   "topic": "C33",
+   "members": [
+    "C33.argand"
+   ]
+  },
+  {
+   "id": "C34/partial",
+   "topic": "C34",
+   "members": [
+    "C34.distinct",
+    "C34.repeated",
+    "C34.quadratic",
+    "C34.improper"
+   ]
+  },
+  {
+   "id": "C35/arithmetic",
+   "topic": "C35",
+   "members": [
+    "C35.add-scalar",
+    "C35.size",
+    "C35.multiply",
+    "C35.identity",
+    "C35.transform"
+   ]
+  },
+  {
+   "id": "C35/det-inverse",
+   "topic": "C35",
+   "members": [
+    "C35.det2",
+    "C35.det3",
+    "C35.inverse2",
+    "C35.solve-inverse",
+    "C35.cramer"
+   ]
+  },
+  {
+   "id": "C35/row-reduce",
+   "topic": "C35",
+   "members": [
+    "C35.row-reduce"
+   ]
+  },
+  {
+   "id": "C36/bracketing",
+   "topic": "C36",
+   "members": [
+    "C36.sign-change",
+    "C36.bisection"
+   ]
+  },
+  {
+   "id": "C36/iteration",
+   "topic": "C36",
+   "members": [
+    "C36.iteration"
+   ]
+  },
+  {
+   "id": "C36/interpolation",
+   "topic": "C36",
+   "members": [
+    "C36.interpolation"
+   ]
+  },
+  {
+   "id": "D37/types",
+   "topic": "D37",
+   "members": [
+    "D37.types"
+   ]
+  },
+  {
+   "id": "D37/angle-facts",
+   "topic": "D37",
+   "members": [
+    "D37.angle-facts",
+    "D37.parallel",
+    "D37.triangle"
+   ]
+  },
+  {
+   "id": "D37/polygons",
+   "topic": "D37",
+   "members": [
+    "D37.polygon-interior",
+    "D37.polygon-exterior"
+   ]
+  },
+  {
+   "id": "D38/polygon-area",
+   "topic": "D38",
+   "members": [
+    "D38.rect-tri",
+    "D38.para-trap",
+    "D38.perimeter",
+    "D38.composite"
+   ]
+  },
+  {
+   "id": "D38/circle",
+   "topic": "D38",
+   "members": [
+    "D38.circumference",
+    "D38.circle-area",
+    "D38.cross-section"
+   ]
+  },
+  {
+   "id": "D38/resistance",
+   "topic": "D38",
+   "members": [
+    "D38.resistance"
+   ]
+  },
+  {
+   "id": "D39/solids",
+   "topic": "D39",
+   "members": [
+    "D39.vol-prism",
+    "D39.sa-prism",
+    "D39.vol-cone-pyramid",
+    "D39.sa-cone-pyramid",
+    "D39.vol-sphere",
+    "D39.sa-sphere"
+   ]
+  },
+  {
+   "id": "D40/pythagoras",
+   "topic": "D40",
+   "members": [
+    "D40.hypotenuse",
+    "D40.leg",
+    "D40.is-right"
+   ]
+  },
+  {
+   "id": "D40/3d",
+   "topic": "D40",
+   "members": [
+    "D40.3d"
+   ]
+  },
+  {
+   "id": "D41/points",
+   "topic": "D41",
+   "members": [
+    "D41.distance",
+    "D41.midpoint",
+    "D41.perp-bisector"
+   ]
+  },
+  {
+   "id": "D41/circle",
+   "topic": "D41",
+   "members": [
+    "D41.circle-eq",
+    "D41.centre-radius",
+    "D41.tangent"
+   ]
+  },
+  {
+   "id": "D42/similar",
+   "topic": "D42",
+   "members": [
+    "D42.scale-factor",
+    "D42.similar-triangles",
+    "D42.area-volume-sf",
+    "D42.length-from-ratio"
+   ]
+  },
+  {
+   "id": "D42/congruence",
+   "topic": "D42",
+   "members": [
+    "D42.congruence"
+   ]
+  },
+  {
+   "id": "D43/radians",
+   "topic": "D43",
+   "members": [
+    "D43.deg-rad",
+    "D43.arc-length",
+    "D43.sector-area",
+    "D43.reverse"
+   ]
+  },
+  {
+   "id": "D44/theorems",
+   "topic": "D44",
+   "members": [
+    "D44.centre",
+    "D44.semicircle",
+    "D44.same-segment",
+    "D44.cyclic-quad",
+    "D44.tangent",
+    "D44.alt-segment"
+   ]
+  },
+  {
+   "id": "D44/which",
+   "topic": "D44",
+   "members": [
+    "D44.which-theorem"
+   ]
+  },
+  {
+   "id": "D45/point-image",
+   "topic": "D45",
+   "members": [
+    "D45.translate",
+    "D45.reflect",
+    "D45.rotate-origin",
+    "D45.rotate-point",
+    "D45.enlarge"
+   ]
+  },
+  {
+   "id": "D45/describe",
+   "topic": "D45",
+   "members": [
+    "D45.describe"
+   ]
+  },
+  {
+   "id": "E46/sohcahtoa",
+   "topic": "E46",
+   "members": [
+    "E46.choose-ratio",
+    "E46.missing-side",
+    "E46.missing-angle",
+    "E46.elevation"
+   ]
+  },
+  {
+   "id": "E46/bearings",
+   "topic": "E46",
+   "members": [
+    "E46.bearings",
+    "E46.bearing-distance"
+   ]
+  },
+  {
+   "id": "E46/power",
+   "topic": "E46",
+   "members": [
+    "E46.power-triangle",
+    "E46.pf-correction"
+   ]
+  },
+  {
+   "id": "E47/exact",
+   "topic": "E47",
+   "members": [
+    "E47.exact",
+    "E47.any-angle",
+    "E47.reciprocal",
+    "E47.reference",
+    "E47.cast"
+   ]
+  },
+  {
+   "id": "E47/small-angle",
+   "topic": "E47",
+   "members": [
+    "E47.small-angle"
+   ]
+  },
+  {
+   "id": "E47/graphs",
+   "topic": "E47",
+   "members": [
+    "E47.graphs"
+   ]
+  },
+  {
+   "id": "E48/inverse",
+   "topic": "E48",
+   "members": [
+    "E48.principal",
+    "E48.second-angle",
+    "E48.atan2"
+   ]
+  },
+  {
+   "id": "E48/from-ratio",
+   "topic": "E48",
+   "members": [
+    "E48.from-ratio"
+   ]
+  },
+  {
+   "id": "E49/params",
+   "topic": "E49",
+   "members": [
+    "E49.read-eq",
+    "E49.peak-rms",
+    "E49.period-freq",
+    "E49.instant",
+    "E49.write-eq"
+   ]
+  },
+  {
+   "id": "E49/phase",
+   "topic": "E49",
+   "members": [
+    "E49.phase-shift",
+    "E49.phase-diff"
+   ]
+  },
+  {
+   "id": "E49/graph",
+   "topic": "E49",
+   "members": [
+    "E49.read-graph",
+    "E49.sketch"
+   ]
+  },
+  {
+   "id": "E50/from-ratios",
+   "topic": "E50",
+   "members": [
+    "E50.pythagorean",
+    "E50.compound-given",
+    "E50.double"
+   ]
+  },
+  {
+   "id": "E50/exact-forms",
+   "topic": "E50",
+   "members": [
+    "E50.compound-exact",
+    "E50.product-sum",
+    "E50.which"
+   ]
+  },
+  {
+   "id": "E51/harmonic",
+   "topic": "E51",
+   "members": [
+    "E51.find-r",
+    "E51.find-alpha",
+    "E51.write",
+    "E51.max-min",
+    "E51.add-waves"
+   ]
+  },
+  {
+   "id": "E51/solve",
+   "topic": "E51",
+   "members": [
+    "E51.solve"
+   ]
+  },
+  {
+   "id": "E52/solve",
+   "topic": "E52",
+   "members": [
+    "E52.basic",
+    "E52.multiple",
+    "E52.quadratic",
+    "E52.identity-sub",
+    "E52.radians"
+   ]
+  },
+  {
+   "id": "E52/general",
+   "topic": "E52",
+   "members": [
+    "E52.general"
+   ]
+  },
+  {
+   "id": "E53/triangle",
+   "topic": "E53",
+   "members": [
+    "E53.sine-side",
+    "E53.sine-angle",
+    "E53.cosine-side",
+    "E53.cosine-angle",
+    "E53.area",
+    "E53.choose-rule"
+   ]
+  },
+  {
+   "id": "E53/ambiguous",
+   "topic": "E53",
+   "members": [
+    "E53.ambiguous"
+   ]
+  },
+  {
+   "id": "E53/bearings",
+   "topic": "E53",
+   "members": [
+    "E53.bearings"
+   ]
+  },
+  {
+   "id": "E54/arithmetic",
+   "topic": "E54",
+   "members": [
+    "E54.components",
+    "E54.size-direction",
+    "E54.add-sub",
+    "E54.unit",
+    "E54.size-3d"
+   ]
+  },
+  {
+   "id": "E54/dot",
+   "topic": "E54",
+   "members": [
+    "E54.dot",
+    "E54.angle-between"
+   ]
+  },
+  {
+   "id": "E54/diagram",
+   "topic": "E54",
+   "members": [
+    "E54.add-diagram"
+   ]
+  },
+  {
+   "id": "E54/line",
+   "topic": "E54",
+   "members": [
+    "E54.line"
+   ]
+  },
+  {
+   "id": "E55/convert",
+   "topic": "E55",
+   "members": [
+    "E55.modulus",
+    "E55.argument",
+    "E55.rect-to-polar",
+    "E55.polar-to-rect",
+    "E55.euler"
+   ]
+  },
+  {
+   "id": "E55/polar-arith",
+   "topic": "E55",
+   "members": [
+    "E55.mult-div",
+    "E55.de-moivre",
+    "E55.roots-unity"
+   ]
+  },
+  {
+   "id": "E55/phasors",
+   "topic": "E55",
+   "members": [
+    "E55.phasor-add",
+    "E55.phasor-diagram"
+   ]
+  },
+  {
+   "id": "F56/counting",
+   "topic": "F56",
+   "members": [
+    "F56.product-rule",
+    "F56.factorial",
+    "F56.permutations",
+    "F56.combinations",
+    "F56.repeats"
+   ]
+  },
+  {
+   "id": "F57/averages",
+   "topic": "F57",
+   "members": [
+    "F57.mean",
+    "F57.median",
+    "F57.mode-range",
+    "F57.freq-mean",
+    "F57.grouped-mean",
+    "F57.classes",
+    "F57.weighted-mean"
+   ]
+  },
+  {
+   "id": "F57/sd",
+   "topic": "F57",
+   "members": [
+    "F57.sd"
+   ]
+  },
+  {
+   "id": "F57/quartiles",
+   "topic": "F57",
+   "members": [
+    "F57.quartiles",
+    "F57.outliers"
+   ]
+  },
+  {
+   "id": "F57/compare",
+   "topic": "F57",
+   "members": [
+    "F57.compare"
+   ]
+  },
+  {
+   "id": "F58/charts",
+   "topic": "F58",
+   "members": [
+    "F58.bar",
+    "F58.pie",
+    "F58.two-way"
+   ]
+  },
+  {
+   "id": "F58/histogram",
+   "topic": "F58",
+   "members": [
+    "F58.histogram"
+   ]
+  },
+  {
+   "id": "F58/cumulative",
+   "topic": "F58",
+   "members": [
+    "F58.cum-freq",
+    "F58.box-plot"
+   ]
+  },
+  {
+   "id": "F58/bivariate",
+   "topic": "F58",
+   "members": [
+    "F58.scatter",
+    "F58.best-fit",
+    "F58.regression"
+   ]
+  },
+  {
+   "id": "F58/sampling",
+   "topic": "F58",
+   "members": [
+    "F58.sampling"
+   ]
+  },
+  {
+   "id": "F59/basic",
+   "topic": "F59",
+   "members": [
+    "F59.single",
+    "F59.complement",
+    "F59.sample-space",
+    "F59.relative-freq"
+   ]
+  },
+  {
+   "id": "F59/rules",
+   "topic": "F59",
+   "members": [
+    "F59.venn",
+    "F59.or-rule",
+    "F59.and-rule",
+    "F59.conditional",
+    "F59.excl-vs-indep"
+   ]
+  },
+  {
+   "id": "F59/tree",
+   "topic": "F59",
+   "members": [
+    "F59.tree"
+   ]
+  },
+  {
+   "id": "F60/discrete",
+   "topic": "F60",
+   "members": [
+    "F60.discrete-table",
+    "F60.expected"
+   ]
+  },
+  {
+   "id": "F60/binomial",
+   "topic": "F60",
+   "members": [
+    "F60.binomial-when",
+    "F60.binomial-exact",
+    "F60.binomial-cumul",
+    "F60.binomial-mean-var"
+   ]
+  },
+  {
+   "id": "F60/normal",
+   "topic": "F60",
+   "members": [
+    "F60.z-score",
+    "F60.normal-prob",
+    "F60.normal-inverse",
+    "F60.normal-rule"
+   ]
+  }
+ ]
+}

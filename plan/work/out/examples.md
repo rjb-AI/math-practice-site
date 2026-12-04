@@ -1,0 +1,30 @@
+- **A3.equivalent** (L1, {"chain":["3/4","_/20"]}): 3/4 = _/20 / 4 × 5 = 20 / **3/4 = 15/20**
+  - seed 0, L2: Find the missing number: 1/8 = 4/_ → 1/8 = 4/_ / 1 × 4 = 4 / **1/8 = 4/32**
+- **A3.simplify** (L2, {"f":"18/24"}): 18/24 / The HCF of 18 and 24 is 6 / 18 ÷ 6 = 3 and 24 ÷ 6 = 4 / Answer: **3/4**
+  - seed 0, L2: Simplify 7/70. → 7/70 / The HCF of 7 and 70 is 7 / 7 ÷ 7 = 1 and 70 ÷ 7 = 10 / Answer: **1/10**
+- **A3.improper-to-mixed** (L1, {"f":"17/5"}): 17/5 / 17 ÷ 5 = 3 remainder 2 / Answer: **3 2/5**
+  - seed 0, L2: Write 70/12 as a mixed number. → 70/12 / 70 ÷ 12 = 5 remainder 10 / Simplify: 10/12 = 5/6 / Answer: **5 5/6**
+- **A3.mixed-to-improper** (L1, {"x":"2 3/4"}): 2 3/4 / 2 × 4 = 8 / 8 + 3 = 11 / Answer: **11/4**
+  - seed 0, L2: Write 8 1/6 as an improper fraction. → 8 1/6 / 8 × 6 = 48 / 48 + 1 = 49 / Answer: **49/6**
+- **A3.reciprocal** (L2, {"x":"3/7"}): 3/7 / Swap top and bottom: **7/3**
+  - seed 0, L2: Find the reciprocal of 7/9. → 7/9 / Swap top and bottom: **9/7**
+- **A3.common-denom** (L2, {"fractions":["1/4","2/5"]}): Bottoms 4 and 5 / Multiples of 5: 5, 10, 15, 20 / 4 divides 20, so the LCD is **20**
+  - seed 0, L2: Find the lowest common denominator of 1/6 and 1/8. → Bottoms 6 and 8 / Multiples of 8: 8, 16, 24 / 6 divides 24, so the LCD is **24**
+- **A3.compare** (L2, {"f1":"2/3","f2":"3/5"}): 2/3 and 3/5 / Over 15: 10/15 and 9/15 / **2/3 > 3/5**
+  - seed 0, L2: Choose <, = or >: 7/8 ? 3/4 → 7/8 and 3/4 / Over 8: 7/8 and 6/8 / **7/8 > 3/4**
+- **A3.order** (L2, {"fractions":["1/2","2/5","3/4"]}): 1/2, 2/5, 3/4 / Over 20: 10/20, 8/20, 15/20 / **2/5, 1/2, 3/4**
+  - seed 0, L2: Put these in order, smallest first: 3/7, 1/6, 3/4 → 3/7, 1/6, 3/4 / Over 84: 36/84, 14/84, 63/84 / **1/6, 3/7, 3/4**
+- **A3.add-like** (L1, {"terms":["1/5","2/5"],"ops":["+"]}): 1/5 + 2/5 / Tops: 1 + 2 = 3; keep the 5: 3/5 / Answer: **3/5**
+  - seed 0, L2: Work out 3/5 + 3/5. Give your answer in its simplest form. → 3/5 + 3/5 / Tops: 3 + 3 = 6; keep the 5: 6/5 / Answer: **6/5**
+- **A3.add-unlike** (L2, {"terms":["1/2","1/3"],"ops":["+"]}): 1/2 + 1/3 / The LCD is 6: 3/6 + 2/6 = 5/6 / Answer: **5/6**
+  - seed 0, L2: Work out 1/2 + 2/3. Give your answer in its simplest form. → 1/2 + 2/3 / The LCD is 6: 3/6 + 4/6 = 7/6 / Answer: **7/6**
+- **A3.add-mixed** (L2, {"terms":["1 3/4","2 1/2"],"ops":["+"]}): 1 3/4 + 2 1/2 / Wholes: 1 + 2 = 3; fractions: 3/4 + 2/4 = 5/4 / Carry 1: 5/4 = 1 1/4, and 3 + 1 1/4 = 4 1/4 / Answer: **4 1/4**
+  - seed 0, L2: Work out 4 3/4 + 4 5/6. Give your answer as a mixed number. → 4 3/4 + 4 5/6 / Wholes: 4 + 4 = 8; fractions: 9/12 + 10/12 = 19/12 / Carry 1: 19/12 = 1 7/12, and 8 + 1 7/12 = 9 7/12 / Answer: **9 7/12**
+- **A3.multiply** (L2, {"terms":["3","2/5"]}): 3 × 2/5 / As fractions: 3/1 × 2/5 / Multiply tops and bottoms: 3 × 2 over 1 × 5 = 6/5 / Answer: **6/5**
+  - seed 0, L2: Work out 7 × 1/2. Give your answer in its simplest form. → 7 × 1/2 / As fractions: 7/1 × 1/2 / Multiply tops and bottoms: 7 × 1 over 1 × 2 = 7/2 / Answer: **7/2**
+- **A3.divide** (L2, {"terms":["2/3","4/5"],"ops":["/"]}): 2/3 ÷ 4/5 / Flip and multiply: 2/3 × 5/4 = 10/12 / Simplify: 10/12 = 5/6 / Answer: **5/6**
+  - seed 0, L2: Work out 3/4 ÷ 4/3. Give your answer in its simplest form. → 3/4 ÷ 4/3 / Flip and multiply: 3/4 × 3/4 = 9/16 / Answer: **9/16**
+- **A3.of-amount** (L2, {"frac":"3/5","amount":40,"reverse":false}): 3/5 of 40 / One part: 40 ÷ 5 = 8 / 8 × 3 = 24 / Answer: **24**
+  - seed 0, L2: Work out 3/10 of 21. → 3/10 of 21 / One part: 21 ÷ 10 = 21/10 / 21/10 × 3 = 63/10 / Answer: **63/10**
+- **A3.express-as-fraction** (L2, {"part":"15 min","whole":"1 h","fact":"1 h = 60 min"}): 15 min as a fraction of 1 h / 1 h = 60 min / Part over whole: 15/60 / Simplify: 15/60 = 1/4 / Answer: **1/4**
+  - seed 0, L2: Write 466 g as a fraction of 1 kg. Use 1 kg = 1000 g. → 466 g as a fraction of 1 kg / 1 kg = 1000 g / Part over whole: 466/1000 / Simplify: 466/1000 = 233/500 / Answer: **233/500**
