@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Answer input demo (dev page)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="./input.css">
+<style>
+  html, body { background: #121212; color: #FFFFFF; margin: 0; }
+  html { font-size: 20px; }
+  body { font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; line-height: 1.5; }
+  main { padding: 8px 16px 0; }
+  h1 { font-size: 1.2rem; margin: 4px 0 8px; }
+  h2 { font-size: 1rem; margin: 0 0 4px; color: #5AB0FF; }
+  a { color: #5AB0FF; }
+  details.jump { margin: 0 0 12px; font-size: 1rem; }
+  details.jump summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; }
+  details.jump ul { margin: 0; padding-left: 1.2em; columns: 2; }
+  details.jump li { min-height: 32px; }
+  section { border-top: 1px solid #FFFFFF; padding: 12px 0 16px; }
+  .q { font-size: 1rem; margin: 0 0 8px; }
+  .out { font-size: 0.8rem; margin: 8px 0 0; font-family: "DejaVu Sans Mono", monospace; word-break: break-all; }
+  body.all { padding-bottom: calc(320px + env(safe-area-inset-bottom)); }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module">
+import { mountInput } from './index.js';
+
+// Sample specs: resolved answer specs as the app would pass them (spec.js resolveSpec + answer.params).
+const SAMPLES = [
+  ['integer', 'Integer', 'What is 7 × 8 − 60?', { type: 'integer' }],
+  ['decimal', 'Decimal with a unit', 'Find the length to 2 decimal places.', { type: 'decimal', dp: 2, unit: 'cm' }],
+  ['fraction', 'Fraction', 'Work out 1/2 + 1/3. Give your answer in simplest form.', { type: 'fraction', simplest: true }],
+  ['mixed', 'Mixed number', 'Work out 2 3/4 + 1 5/6 as a mixed number.', { type: 'mixed-number' }],
+  ['choice', 'Choice', 'Which sign goes between 3/4 and 5/7?', { type: 'choice', single: true, options: ['<', '=', '>'] }],
+  ['choice-multi', 'Choice (several)', 'Which are prime?', { type: 'choice', multi: true, options: ['21', '23', '27', '29'] }],
+  ['list', 'List (add another)', 'Solve 6x² − x − 2 = 0.', { type: 'list', unordered: true, items: { type: 'fraction', any: true }, special: ['no solution'] }],
+  ['list-labels', 'List with labels', 'Find the quartiles and the IQR.', { type: 'list', ordered: true, count: 'shown', items: { type: 'decimal', exact: true }, labels: ['Q1', 'Q3', 'IQR'] }],
+  ['expression', 'Expression', 'Expand (2x − 1)(x + 3) and simplify.', { type: 'expression', expanded: true }],
+  ['expression-vir', 'Expression with V I R', 'Rearrange V = IR for R.', { type: 'expression', simplified: true, vars: ['V', 'I', 'R'] }],
+  ['angle', 'Angle (degrees)', 'Find angle x to 1 dp.', { type: 'angle', deg: true, dp: 1 }],
+  ['angle-rad', 'Angle (radians)', 'Give the angle in radians to 3 sf.', { type: 'angle', rad: true, sf: 3 }],
+  ['complex-rect', 'Complex, rectangular', 'Work out (2 + 3j)(1 − j).', { type: 'complex', rect: true }],
+  ['complex-polar', 'Complex, polar', 'Write 3 + 4j in polar form.', { type: 'complex', polar: true, deg: true, sf: 3 }],
+  ['complex-any', 'Complex, either form', 'Write the impedance.', { type: 'complex', exact: true }],
+  ['interval', 'Interval', 'Solve 3x − 2 > 5. Interval notation.', { type: 'interval', special: ['no solution', 'all real numbers'] }],
+  ['point', 'Point', 'Where do the lines meet?', { type: 'point' }],
+  ['vector', 'Vector', 'Find a + b.', { type: 'vector', sf: 3 }],
+  ['tpl-factor', 'Template (expr)', 'Factorise 2x² + 5x − 3.', { type: 'template', kind: 'expr', pattern: '(_x + _)(_x − _)' }],
+  ['tpl-sci', 'Template (power box)', 'Write 34 000 in standard form.', { type: 'template', kind: 'expr', pattern: '_ × 10^_' }],
+  ['tpl-forms', 'Template (pick a form)', 'Describe the transformation.', { type: 'template', kind: 'boxes', pattern: ['vector (_, _)', '_° {clockwise / anticlockwise} about (_, _)'] }],
+  ['tpl-prefix', 'Template (prefix)', 'Write 0.0047 A with a prefix.', { type: 'template', kind: 'prefix', pattern: '_ [prefix]' }],
+  ['tpl-log', 'Template (log)', 'Write 2³ = 8 as a log.', { type: 'template', kind: 'boxes', pattern: 'log_(_) _ = _' }],
+  ['tpl-hex', 'Template (hex digits)', 'Write 300 in hexadecimal.', { type: 'template', kind: 'digits', base: 16, pattern: { form: 'digits', size: 'fit' } }],
+  ['tpl-matrix', 'Template (matrix)', 'Find AB.', { type: 'template', kind: 'matrix', pattern: { form: 'matrix', size: '2×2' } }],
+  ['parts', 'Parts', 'f(x) = x³ − 2x − 4. Is (x − 2) a factor?', { parts: [{ label: 'f(2)', spec: { type: 'integer' } }, { label: null, spec: { type: 'choice', single: true, options: ['factor', 'not a factor'] } }] }],
+  ['graph-fallback', 'Graph input (typed fallback)', 'Give the vertex and one more point.', { type: 'graph-input', fallback: { parts: [{ label: 'vertex', spec: { type: 'point' } }, { label: 'another point', spec: { type: 'point' } }] } }],
+];
+
+const P = new URLSearchParams(location.search);
+const only = P.get('only');
+const main = document.getElementById('main');
+const mounts = {};
+const list = only ? SAMPLES.filter((s) => s[0] === only) : SAMPLES;
+if (!only) {
+  document.body.classList.add('all');
+  main.innerHTML = `<h1>Answer input demo</h1>
+  <details class="jump"><summary>Jump to a type (${SAMPLES.length})</summary><ul>${SAMPLES.map(([id, name]) => `<li><a href="#s-${id}">${name}</a></li>`).join('')}</ul></details>`;
+}
+for (const [id, name, q, spec] of list) {
+  const sec = document.createElement('section');
+  sec.id = 's-' + id;
+  sec.innerHTML = `<h2>${name}</h2><p class="q">${q}</p><div class="mount"></div><p class="out" aria-live="off">value: null</p>`;
+  main.append(sec);
+  const out = sec.querySelector('.out');
+  mounts[id] = mountInput(sec.querySelector('.mount'), spec, {
+    spacer: !!only,
+    onChange: (v) => { out.textContent = 'value: ' + JSON.stringify(v); },
+    onSubmit: (v) => { out.textContent = 'submitted: ' + JSON.stringify(v); },
+  });
+}
+window.__mounts = mounts;
+if (only) mounts[only].focus();
+</script>
+</body>
+</html>

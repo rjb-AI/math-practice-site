@@ -1,0 +1,117 @@
+/* Answer boxes and the bottom keypad (Build Plan v5 §9, §10). Keypad sizes are px: text size never scales it. */
+html, body { background: #121212; color: #FFFFFF; }
+
+.mi-root { font-size: 1.1rem; }
+.mi-area { display: block; }
+.mi-row, .mi-inline, .mi-tline { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mi-tline { display: flex; margin: 0 0 6px; row-gap: 6px; }
+.mi-txt { white-space: pre; }
+.mi-unit { font-size: 1rem; }
+
+/* a box: a custom textbox (never a native input, so the phone keyboard never opens) */
+.mi-box {
+  min-width: 72px; min-height: 52px; border: 2px solid #FFFFFF; border-radius: 6px; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; cursor: text;
+  background: #121212; color: #FFFFFF; user-select: none; -webkit-user-select: none; outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mi-box.mi-active { border-color: #5AB0FF; box-shadow: 0 0 0 2px #5AB0FF; }
+.mi-box:focus-visible { outline: 3px solid #FFE066; outline-offset: 2px; }
+.mi-box.mi-active:focus-visible { outline: none; } /* the blue ring already marks it */
+.mi-box.mi-alg { min-width: 120px; }
+.mi-box.mi-expr { min-width: 240px; max-width: 100%; }
+.mi-box.mi-wide { min-width: 200px; }
+.mi-box .katex { font-size: 1em; color: #FFFFFF; }
+.mi-box .katex-display { margin: 0; }
+/* cursor and open slots inside KaTeX output */
+.mi-box .mi-cur { display: inline-block; border-left: 2px solid #5AB0FF; margin: 0 -1px; height: 1.1em; vertical-align: -0.2em; }
+.mi-box:not(.mi-active) .mi-cur { display: none; }
+.mi-box .mi-slot { display: inline-block; outline: 1px dashed #FFFFFF; outline-offset: 1px; min-width: 0.6em; }
+
+/* stacked fraction (fraction pad) */
+.mi-fracwrap { gap: 6px; }
+.mi-sign { font-size: 1.2em; min-width: 0.5em; text-align: right; }
+.mi-sign:empty { display: none; }
+.mi-frac { display: inline-flex; flex-direction: column; align-items: stretch; gap: 3px; }
+.mi-frac .mi-box { min-height: 44px; min-width: 64px; }
+.mi-bar-line { display: block; border-top: 2px solid #FFFFFF; }
+
+/* template super/subscript boxes */
+.mi-box.mi-sup, .mi-box.mi-sub { min-width: 48px; min-height: 44px; font-size: 0.85em; }
+.mi-supwrap { align-self: flex-start; }
+.mi-subwrap { align-self: flex-end; }
+
+/* vector (column) and matrix */
+.mi-vector, .mi-matrix {
+  display: inline-grid; gap: 4px; padding: 2px 8px; border-left: 2px solid #FFFFFF; border-right: 2px solid #FFFFFF;
+  border-radius: 12px;
+}
+
+/* lists, parts, intervals */
+.mi-items { display: flex; flex-direction: column; gap: 6px; }
+.mi-item { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mi-itemlabel { font-size: 1rem; min-width: 1.5em; }
+.mi-pieces { display: flex; flex-direction: column; gap: 6px; }
+.mi-part { margin: 0 0 10px; }
+.mi-partlabel { font-size: 1rem; margin: 0 0 4px; }
+.mi-complex { display: flex; flex-direction: column; gap: 6px; }
+
+/* buttons in the answer area: 48-px targets */
+.mi-root button { font-family: inherit; color: #FFFFFF; -webkit-tap-highlight-color: transparent; }
+.mi-root button:focus-visible { outline: 3px solid #FFE066; outline-offset: 2px; }
+.mi-brk {
+  min-width: 48px; min-height: 52px; font-size: 1.3rem; background: #2A2A2A; border: 2px solid #FFFFFF; border-radius: 6px;
+}
+.mi-add, .mi-small {
+  min-height: 48px; font-size: 1rem; background: #2A2A2A; border: 1px solid #FFFFFF; border-radius: 8px; padding: 0 12px; margin: 6px 0 0;
+}
+.mi-small { min-width: 48px; margin: 0; padding: 0; }
+.mi-choices { display: flex; flex-direction: column; gap: 6px; }
+.mi-choice, .mi-word {
+  display: block; width: 100%; min-height: 48px; font-size: 1rem; background: #2A2A2A; border: 2px solid #FFFFFF;
+  border-radius: 8px; padding: 6px 10px; line-height: 1.25; text-align: center;
+}
+.mi-on { background: #0A4A8A !important; border-color: #5AB0FF !important; box-shadow: 0 0 0 2px #5AB0FF; }
+.mi-on::before { content: "✓ "; }
+.mi-forms { display: flex; gap: 6px; margin: 0 0 6px; }
+.mi-forms .mi-choice { flex: 1 1 0; width: auto; }
+.mi-words { display: flex; gap: 6px; margin: 8px 0 0; }
+.mi-words .mi-word { flex: 1 1 0; width: auto; padding: 0 8px; }
+.mi-worded .mi-box { opacity: 1; border-style: dashed; }
+.mi-togglegrp { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.mi-toggle {
+  min-height: 48px; min-width: 48px; font-size: 1rem; background: #2A2A2A; border: 1px solid #FFFFFF; border-radius: 8px; padding: 0 8px;
+}
+.mi-toggle.mi-chip { border-radius: 24px; min-width: 44px; padding: 0 6px; }
+.mi-toggle.mi-on::before { content: ""; }
+.mi-note { font-size: 1rem; }
+.mi-inline-check { display: block; width: 100%; min-height: 48px; margin: 8px 0 0; font-size: 1rem; font-weight: 700; background: #0A4A8A; border: 2px solid #FFFFFF; border-radius: 8px; }
+
+.mi-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mi-shake .mi-area { animation: mi-shake 0.25s; }
+@keyframes mi-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* ---- keypad: fixed bottom (the only fixed element). strip 44 + 5 rows × 48 + 4 gaps × 4 = 300, + 1-px border ---- */
+.mi-pad, .mi-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #1E1E1E; border-top: 1px solid #FFFFFF;
+  padding: 0 8px env(safe-area-inset-bottom) 8px; box-sizing: border-box; font-size: 22px; line-height: 1.2;
+}
+.mi-pad[hidden], .mi-bar[hidden] { display: none; }
+.mi-strip { height: 44px; display: flex; align-items: center; gap: 4px; overflow: hidden; white-space: nowrap; }
+.mi-skey {
+  min-width: 44px; height: 44px; font-size: 20px; background: #2E2E2E; border: 1px solid #FFFFFF; border-radius: 8px; padding: 0 8px;
+}
+.mi-grid { display: grid; gap: 4px; }
+.mi-key {
+  height: 48px; min-width: 0; background: #2E2E2E; border: 1px solid #FFFFFF; border-radius: 6px; font-size: 22px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; padding: 0;
+  touch-action: manipulation;
+}
+.mi-key.mi-fn { font-size: 19px; }
+.mi-key.mi-layer { background: #3A3A3A; }
+.mi-key:active, .mi-skey:active { background: #4A4A4A; }
+.mi-check { background: #0A4A8A !important; font-weight: 700; }
+.mi-bar { display: flex; gap: 8px; align-items: center; height: auto; padding-top: 0; }
+.mi-bar .mi-key { flex: 1 1 0; }
+.mi-spacer { height: 0; }
+@media (prefers-reduced-motion: reduce) { .mi-shake .mi-area { animation: none; } }

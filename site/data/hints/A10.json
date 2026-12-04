@@ -1,0 +1,7 @@
+{
+  "A10.bin-to-dec": "Place values from the right are 1, 2, 4, 8, 16…; add those under each 1.",
+  "A10.dec-to-bin": "Divide by 2 again and again; read the remainders from the last to the first.",
+  "A10.hex-dec": "A=10 … F=15; place values 1, 16, 256. To hex, divide by 16 and read remainders up.",
+  "A10.bin-hex": "Group bits in fours from the right; each group is one hex digit.",
+  "A10.bin-add": "Add from the right: 1 + 1 = 10 (write 0, carry 1); 1 + 1 + 1 = 11."
+}

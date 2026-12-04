@@ -1,0 +1,3652 @@
+[
+ {
+  "form": "expanded",
+  "expected": "4*x^2 + 6*x - 18",
+  "input": "4x^2 + 6x - 18",
+  "tag": "same",
+  "expectedText": "4*x^2 + 6*x - 18",
+  "inputText": "4*x^2 + 6*x - 18",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "4*x^2 + 6*x - 18",
+  "input": "-18 + 6*x + 4*x^2",
+  "tag": "reordered",
+  "expectedText": "4*x^2 + 6*x - 18",
+  "inputText": " - 18 + 6*x + 4*x^2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "4*x^2 + 6*x - 18",
+  "input": "(2x - 3)(2x + 6)",
+  "tag": "factored",
+  "expectedText": "4*x^2 + 6*x - 18",
+  "inputText": "(2*x - 3)*(2*x + 6)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "4*x^2 + 6*x - 18",
+  "input": "4*x^2 + 6*x - 18 + 2*x - 2*x",
+  "tag": "uncollected",
+  "expectedText": "4*x^2 + 6*x - 18",
+  "inputText": "4*x^2 + 6*x - 18 + 2*x - 2*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "4*x^2 + 6*x - 18",
+  "input": "4*x^2 + 7*x - 18",
+  "tag": "coef+1",
+  "expectedText": "4*x^2 + 6*x - 18",
+  "inputText": "4*x^2 + 7*x - 18",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^2 + 2*x + 20",
+  "input": "-4x^2 + 2x + 20",
+  "tag": "same",
+  "expectedText": " - 4*x^2 + 2*x + 20",
+  "inputText": " - 4*x^2 + 2*x + 20",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^2 + 2*x + 20",
+  "input": "20 + 2*x - 4*x^2",
+  "tag": "reordered",
+  "expectedText": " - 4*x^2 + 2*x + 20",
+  "inputText": "20 + 2*x - 4*x^2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^2 + 2*x + 20",
+  "input": "(-2x + 5)(2x + 4)",
+  "tag": "factored",
+  "expectedText": " - 4*x^2 + 2*x + 20",
+  "inputText": "( - 2*x + 5)*(2*x + 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^2 + 2*x + 20",
+  "input": "-4*x^2 + 2*x + 20 + -2*x - -2*x",
+  "tag": "uncollected",
+  "expectedText": " - 4*x^2 + 2*x + 20",
+  "inputText": " - 4*x^2 + 2*x + 20 +  - 2*x -  - 2*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^2 + 2*x + 20",
+  "input": "-4*x^2 + 3*x + 20",
+  "tag": "coef+1",
+  "expectedText": " - 4*x^2 + 2*x + 20",
+  "inputText": " - 4*x^2 + 3*x + 20",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^3 + 14*x^2 + 14*x - 60",
+  "input": "(-2x + 5)(2x + 4)(x - 3)",
+  "tag": "triple-factored",
+  "expectedText": " - 4*x^3 + 14*x^2 + 14*x - 60",
+  "inputText": "( - 2*x + 5)*(2*x + 4)*(x - 3)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^3 + 14*x^2 + 14*x - 60",
+  "input": "-4*x^3 + 14*x^2 + 14*x - 60",
+  "tag": "triple-same",
+  "expectedText": " - 4*x^3 + 14*x^2 + 14*x - 60",
+  "inputText": " - 4*x^3 + 14*x^2 + 14*x - 60",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 + 10*x - 12",
+  "input": "-2x^2 + 10x - 12",
+  "tag": "same",
+  "expectedText": " - 2*x^2 + 10*x - 12",
+  "inputText": " - 2*x^2 + 10*x - 12",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 + 10*x - 12",
+  "input": "-12 + 10*x - 2*x^2",
+  "tag": "reordered",
+  "expectedText": " - 2*x^2 + 10*x - 12",
+  "inputText": " - 12 + 10*x - 2*x^2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 + 10*x - 12",
+  "input": "(x - 3)(-2x + 4)",
+  "tag": "factored",
+  "expectedText": " - 2*x^2 + 10*x - 12",
+  "inputText": "(x - 3)*( - 2*x + 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 + 10*x - 12",
+  "input": "-2*x^2 + 10*x - 12 + 1*x - 1*x",
+  "tag": "uncollected",
+  "expectedText": " - 2*x^2 + 10*x - 12",
+  "inputText": " - 2*x^2 + 10*x - 12 + 1*x - 1*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 + 10*x - 12",
+  "input": "-2*x^2 + 11*x - 12",
+  "tag": "coef+1",
+  "expectedText": " - 2*x^2 + 10*x - 12",
+  "inputText": " - 2*x^2 + 11*x - 12",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "3*x^2 + 6*x - 9",
+  "input": "3x^2 + 6x - 9",
+  "tag": "same",
+  "expectedText": "3*x^2 + 6*x - 9",
+  "inputText": "3*x^2 + 6*x - 9",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "3*x^2 + 6*x - 9",
+  "input": "6*x - 9 + 3*x^2",
+  "tag": "reordered",
+  "expectedText": "3*x^2 + 6*x - 9",
+  "inputText": "6*x - 9 + 3*x^2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "3*x^2 + 6*x - 9",
+  "input": "(-3x + 3)(-x - 3)",
+  "tag": "factored",
+  "expectedText": "3*x^2 + 6*x - 9",
+  "inputText": "( - 3*x + 3)*( - x - 3)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "3*x^2 + 6*x - 9",
+  "input": "3*x^2 + 6*x - 9 + -3*x - -3*x",
+  "tag": "uncollected",
+  "expectedText": "3*x^2 + 6*x - 9",
+  "inputText": "3*x^2 + 6*x - 9 +  - 3*x -  - 3*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "3*x^2 + 6*x - 9",
+  "input": "3*x^2 + 7*x - 9",
+  "tag": "coef+1",
+  "expectedText": "3*x^2 + 6*x - 9",
+  "inputText": "3*x^2 + 7*x - 9",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "3*x^3 + 3*x^2 - 15*x + 9",
+  "input": "(-3x + 3)(-x - 3)(x - 1)",
+  "tag": "triple-factored",
+  "expectedText": "3*x^3 + 3*x^2 - 15*x + 9",
+  "inputText": "( - 3*x + 3)*( - x - 3)*(x - 1)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "3*x^3 + 3*x^2 - 15*x + 9",
+  "input": "3*x^3 + 3*x^2 - 15*x + 9",
+  "tag": "triple-same",
+  "expectedText": "3*x^3 + 3*x^2 - 15*x + 9",
+  "inputText": "3*x^3 + 3*x^2 - 15*x + 9",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^2 + 2*x + 8",
+  "input": "-6x^2 + 2x + 8",
+  "tag": "same",
+  "expectedText": " - 6*x^2 + 2*x + 8",
+  "inputText": " - 6*x^2 + 2*x + 8",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^2 + 2*x + 8",
+  "input": "2*x + 8 - 6*x^2",
+  "tag": "reordered",
+  "expectedText": " - 6*x^2 + 2*x + 8",
+  "inputText": "2*x + 8 - 6*x^2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^2 + 2*x + 8",
+  "input": "(3x - 4)(-2x - 2)",
+  "tag": "factored",
+  "expectedText": " - 6*x^2 + 2*x + 8",
+  "inputText": "(3*x - 4)*( - 2*x - 2)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^2 + 2*x + 8",
+  "input": "-6*x^2 + 2*x + 8 + 3*x - 3*x",
+  "tag": "uncollected",
+  "expectedText": " - 6*x^2 + 2*x + 8",
+  "inputText": " - 6*x^2 + 2*x + 8 + 3*x - 3*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^2 + 2*x + 8",
+  "input": "-6*x^2 + 3*x + 8",
+  "tag": "coef+1",
+  "expectedText": " - 6*x^2 + 2*x + 8",
+  "inputText": " - 6*x^2 + 3*x + 8",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "9*x^2 - 16",
+  "input": "9x^2 - 16",
+  "tag": "same",
+  "expectedText": "9*x^2 - 16",
+  "inputText": "9*x^2 - 16",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "9*x^2 - 16",
+  "input": "9*x^2 - 16",
+  "tag": "reordered",
+  "expectedText": "9*x^2 - 16",
+  "inputText": "9*x^2 - 16",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "9*x^2 - 16",
+  "input": "(3x - 4)(3x + 4)",
+  "tag": "factored",
+  "expectedText": "9*x^2 - 16",
+  "inputText": "(3*x - 4)*(3*x + 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "9*x^2 - 16",
+  "input": "9*x^2 - 16 + 3*x - 3*x",
+  "tag": "uncollected",
+  "expectedText": "9*x^2 - 16",
+  "inputText": "9*x^2 - 16 + 3*x - 3*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "9*x^2 - 16",
+  "input": "9*x^2 + x - 16",
+  "tag": "coef+1",
+  "expectedText": "9*x^2 - 16",
+  "inputText": "9*x^2 + x - 16",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "9*x^3 + 27*x^2 - 16*x - 48",
+  "input": "(3x - 4)(3x + 4)(x + 3)",
+  "tag": "triple-factored",
+  "expectedText": "9*x^3 + 27*x^2 - 16*x - 48",
+  "inputText": "(3*x - 4)*(3*x + 4)*(x + 3)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "9*x^3 + 27*x^2 - 16*x - 48",
+  "input": "9*x^3 + 27*x^2 - 16*x - 48",
+  "tag": "triple-same",
+  "expectedText": "9*x^3 + 27*x^2 - 16*x - 48",
+  "inputText": "9*x^3 + 27*x^2 - 16*x - 48",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 - 15*x + 25",
+  "input": "2x^2 - 15x + 25",
+  "tag": "same",
+  "expectedText": "2*x^2 - 15*x + 25",
+  "inputText": "2*x^2 - 15*x + 25",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 - 15*x + 25",
+  "input": "25 - 15*x + 2*x^2",
+  "tag": "reordered",
+  "expectedText": "2*x^2 - 15*x + 25",
+  "inputText": "25 - 15*x + 2*x^2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 - 15*x + 25",
+  "input": "(2x - 5)(x - 5)",
+  "tag": "factored",
+  "expectedText": "2*x^2 - 15*x + 25",
+  "inputText": "(2*x - 5)*(x - 5)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 - 15*x + 25",
+  "input": "2*x^2 - 15*x + 25 + 2*x - 2*x",
+  "tag": "uncollected",
+  "expectedText": "2*x^2 - 15*x + 25",
+  "inputText": "2*x^2 - 15*x + 25 + 2*x - 2*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 - 15*x + 25",
+  "input": "2*x^2 - 14*x + 25",
+  "tag": "coef+1",
+  "expectedText": "2*x^2 - 15*x + 25",
+  "inputText": "2*x^2 - 14*x + 25",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^2 - 7*x + 2",
+  "input": "-4x^2 - 7x + 2",
+  "tag": "same",
+  "expectedText": " - 4*x^2 - 7*x + 2",
+  "inputText": " - 4*x^2 - 7*x + 2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^2 - 7*x + 2",
+  "input": "-4*x^2 - 7*x + 2",
+  "tag": "reordered",
+  "expectedText": " - 4*x^2 - 7*x + 2",
+  "inputText": " - 4*x^2 - 7*x + 2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^2 - 7*x + 2",
+  "input": "(-x - 2)(4x - 1)",
+  "tag": "factored",
+  "expectedText": " - 4*x^2 - 7*x + 2",
+  "inputText": "( - x - 2)*(4*x - 1)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^2 - 7*x + 2",
+  "input": "-4*x^2 - 7*x + 2 + -1*x - -1*x",
+  "tag": "uncollected",
+  "expectedText": " - 4*x^2 - 7*x + 2",
+  "inputText": " - 4*x^2 - 7*x + 2 +  - 1*x -  - 1*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^2 - 7*x + 2",
+  "input": "-4*x^2 - 6*x + 2",
+  "tag": "coef+1",
+  "expectedText": " - 4*x^2 - 7*x + 2",
+  "inputText": " - 4*x^2 - 6*x + 2",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^3 + 5*x^2 + 23*x - 6",
+  "input": "(-x - 2)(4x - 1)(x - 3)",
+  "tag": "triple-factored",
+  "expectedText": " - 4*x^3 + 5*x^2 + 23*x - 6",
+  "inputText": "( - x - 2)*(4*x - 1)*(x - 3)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-4*x^3 + 5*x^2 + 23*x - 6",
+  "input": "-4*x^3 + 5*x^2 + 23*x - 6",
+  "tag": "triple-same",
+  "expectedText": " - 4*x^3 + 5*x^2 + 23*x - 6",
+  "inputText": " - 4*x^3 + 5*x^2 + 23*x - 6",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 + 18",
+  "input": "-2x^2 + 18",
+  "tag": "same",
+  "expectedText": " - 2*x^2 + 18",
+  "inputText": " - 2*x^2 + 18",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 + 18",
+  "input": "-2*x^2 + 18",
+  "tag": "reordered",
+  "expectedText": " - 2*x^2 + 18",
+  "inputText": " - 2*x^2 + 18",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 + 18",
+  "input": "(2x - 6)(-x - 3)",
+  "tag": "factored",
+  "expectedText": " - 2*x^2 + 18",
+  "inputText": "(2*x - 6)*( - x - 3)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 + 18",
+  "input": "-2*x^2 + 18 + 2*x - 2*x",
+  "tag": "uncollected",
+  "expectedText": " - 2*x^2 + 18",
+  "inputText": " - 2*x^2 + 18 + 2*x - 2*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 + 18",
+  "input": "-2*x^2 + x + 18",
+  "tag": "coef+1",
+  "expectedText": " - 2*x^2 + 18",
+  "inputText": " - 2*x^2 + x + 18",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 - 6*x + 20",
+  "input": "-2x^2 - 6x + 20",
+  "tag": "same",
+  "expectedText": " - 2*x^2 - 6*x + 20",
+  "inputText": " - 2*x^2 - 6*x + 20",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 - 6*x + 20",
+  "input": "20 - 6*x - 2*x^2",
+  "tag": "reordered",
+  "expectedText": " - 2*x^2 - 6*x + 20",
+  "inputText": "20 - 6*x - 2*x^2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 - 6*x + 20",
+  "input": "(-2x + 4)(x + 5)",
+  "tag": "factored",
+  "expectedText": " - 2*x^2 - 6*x + 20",
+  "inputText": "( - 2*x + 4)*(x + 5)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 - 6*x + 20",
+  "input": "-2*x^2 - 6*x + 20 + -2*x - -2*x",
+  "tag": "uncollected",
+  "expectedText": " - 2*x^2 - 6*x + 20",
+  "inputText": " - 2*x^2 - 6*x + 20 +  - 2*x -  - 2*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^2 - 6*x + 20",
+  "input": "-2*x^2 - 5*x + 20",
+  "tag": "coef+1",
+  "expectedText": " - 2*x^2 - 6*x + 20",
+  "inputText": " - 2*x^2 - 5*x + 20",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^3 + 2*x^2 + 44*x - 80",
+  "input": "(-2x + 4)(x + 5)(x - 4)",
+  "tag": "triple-factored",
+  "expectedText": " - 2*x^3 + 2*x^2 + 44*x - 80",
+  "inputText": "( - 2*x + 4)*(x + 5)*(x - 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-2*x^3 + 2*x^2 + 44*x - 80",
+  "input": "-2*x^3 + 2*x^2 + 44*x - 80",
+  "tag": "triple-same",
+  "expectedText": " - 2*x^3 + 2*x^2 + 44*x - 80",
+  "inputText": " - 2*x^3 + 2*x^2 + 44*x - 80",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "x^2 + x - 2",
+  "input": "x^2 + x - 2",
+  "tag": "same",
+  "expectedText": "x^2 + x - 2",
+  "inputText": "x^2 + x - 2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "x^2 + x - 2",
+  "input": "x^2 + x - 2",
+  "tag": "reordered",
+  "expectedText": "x^2 + x - 2",
+  "inputText": "x^2 + x - 2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "x^2 + x - 2",
+  "input": "(x - 1)(x + 2)",
+  "tag": "factored",
+  "expectedText": "x^2 + x - 2",
+  "inputText": "(x - 1)*(x + 2)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "x^2 + x - 2",
+  "input": "x^2 + x - 2 + 1*x - 1*x",
+  "tag": "uncollected",
+  "expectedText": "x^2 + x - 2",
+  "inputText": "x^2 + x - 2 + 1*x - 1*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "x^2 + x - 2",
+  "input": "x^2 + 2*x - 2",
+  "tag": "coef+1",
+  "expectedText": "x^2 + x - 2",
+  "inputText": "x^2 + 2*x - 2",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "4*x^2 + 16*x - 20",
+  "input": "4x^2 + 16x - 20",
+  "tag": "same",
+  "expectedText": "4*x^2 + 16*x - 20",
+  "inputText": "4*x^2 + 16*x - 20",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "4*x^2 + 16*x - 20",
+  "input": "-20 + 16*x + 4*x^2",
+  "tag": "reordered",
+  "expectedText": "4*x^2 + 16*x - 20",
+  "inputText": " - 20 + 16*x + 4*x^2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "4*x^2 + 16*x - 20",
+  "input": "(4x - 4)(x + 5)",
+  "tag": "factored",
+  "expectedText": "4*x^2 + 16*x - 20",
+  "inputText": "(4*x - 4)*(x + 5)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "4*x^2 + 16*x - 20",
+  "input": "4*x^2 + 16*x - 20 + 4*x - 4*x",
+  "tag": "uncollected",
+  "expectedText": "4*x^2 + 16*x - 20",
+  "inputText": "4*x^2 + 16*x - 20 + 4*x - 4*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "4*x^2 + 16*x - 20",
+  "input": "4*x^2 + 17*x - 20",
+  "tag": "coef+1",
+  "expectedText": "4*x^2 + 16*x - 20",
+  "inputText": "4*x^2 + 17*x - 20",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "4*x^3 + 20*x^2 - 4*x - 20",
+  "input": "(4x - 4)(x + 5)(x + 1)",
+  "tag": "triple-factored",
+  "expectedText": "4*x^3 + 20*x^2 - 4*x - 20",
+  "inputText": "(4*x - 4)*(x + 5)*(x + 1)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "4*x^3 + 20*x^2 - 4*x - 20",
+  "input": "4*x^3 + 20*x^2 - 4*x - 20",
+  "tag": "triple-same",
+  "expectedText": "4*x^3 + 20*x^2 - 4*x - 20",
+  "inputText": "4*x^3 + 20*x^2 - 4*x - 20",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-3*x^2 + 10*x + 8",
+  "input": "-3x^2 + 10x + 8",
+  "tag": "same",
+  "expectedText": " - 3*x^2 + 10*x + 8",
+  "inputText": " - 3*x^2 + 10*x + 8",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-3*x^2 + 10*x + 8",
+  "input": "8 - 3*x^2 + 10*x",
+  "tag": "reordered",
+  "expectedText": " - 3*x^2 + 10*x + 8",
+  "inputText": "8 - 3*x^2 + 10*x",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-3*x^2 + 10*x + 8",
+  "input": "(3x + 2)(-x + 4)",
+  "tag": "factored",
+  "expectedText": " - 3*x^2 + 10*x + 8",
+  "inputText": "(3*x + 2)*( - x + 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-3*x^2 + 10*x + 8",
+  "input": "-3*x^2 + 10*x + 8 + 3*x - 3*x",
+  "tag": "uncollected",
+  "expectedText": " - 3*x^2 + 10*x + 8",
+  "inputText": " - 3*x^2 + 10*x + 8 + 3*x - 3*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "-3*x^2 + 10*x + 8",
+  "input": "-3*x^2 + 11*x + 8",
+  "tag": "coef+1",
+  "expectedText": " - 3*x^2 + 10*x + 8",
+  "inputText": " - 3*x^2 + 11*x + 8",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 + 11*x + 15",
+  "input": "2x^2 + 11x + 15",
+  "tag": "same",
+  "expectedText": "2*x^2 + 11*x + 15",
+  "inputText": "2*x^2 + 11*x + 15",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 + 11*x + 15",
+  "input": "2*x^2 + 11*x + 15",
+  "tag": "reordered",
+  "expectedText": "2*x^2 + 11*x + 15",
+  "inputText": "2*x^2 + 11*x + 15",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 + 11*x + 15",
+  "input": "(2x + 5)(x + 3)",
+  "tag": "factored",
+  "expectedText": "2*x^2 + 11*x + 15",
+  "inputText": "(2*x + 5)*(x + 3)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 + 11*x + 15",
+  "input": "2*x^2 + 11*x + 15 + 2*x - 2*x",
+  "tag": "uncollected",
+  "expectedText": "2*x^2 + 11*x + 15",
+  "inputText": "2*x^2 + 11*x + 15 + 2*x - 2*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 + 11*x + 15",
+  "input": "2*x^2 + 12*x + 15",
+  "tag": "coef+1",
+  "expectedText": "2*x^2 + 11*x + 15",
+  "inputText": "2*x^2 + 12*x + 15",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^3 + 17*x^2 + 48*x + 45",
+  "input": "(2x + 5)(x + 3)(x + 3)",
+  "tag": "triple-factored",
+  "expectedText": "2*x^3 + 17*x^2 + 48*x + 45",
+  "inputText": "(2*x + 5)*(x + 3)*(x + 3)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^3 + 17*x^2 + 48*x + 45",
+  "input": "2*x^3 + 17*x^2 + 48*x + 45",
+  "tag": "triple-same",
+  "expectedText": "2*x^3 + 17*x^2 + 48*x + 45",
+  "inputText": "2*x^3 + 17*x^2 + 48*x + 45",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 - 14*x + 20",
+  "input": "2x^2 - 14x + 20",
+  "tag": "same",
+  "expectedText": "2*x^2 - 14*x + 20",
+  "inputText": "2*x^2 - 14*x + 20",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 - 14*x + 20",
+  "input": "2*x^2 - 14*x + 20",
+  "tag": "reordered",
+  "expectedText": "2*x^2 - 14*x + 20",
+  "inputText": "2*x^2 - 14*x + 20",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 - 14*x + 20",
+  "input": "(-x + 5)(-2x + 4)",
+  "tag": "factored",
+  "expectedText": "2*x^2 - 14*x + 20",
+  "inputText": "( - x + 5)*( - 2*x + 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 - 14*x + 20",
+  "input": "2*x^2 - 14*x + 20 + -1*x - -1*x",
+  "tag": "uncollected",
+  "expectedText": "2*x^2 - 14*x + 20",
+  "inputText": "2*x^2 - 14*x + 20 +  - 1*x -  - 1*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "2*x^2 - 14*x + 20",
+  "input": "2*x^2 - 13*x + 20",
+  "tag": "coef+1",
+  "expectedText": "2*x^2 - 14*x + 20",
+  "inputText": "2*x^2 - 13*x + 20",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^2 - 16*x - 8",
+  "input": "-6x^2 - 16x - 8",
+  "tag": "same",
+  "expectedText": " - 6*x^2 - 16*x - 8",
+  "inputText": " - 6*x^2 - 16*x - 8",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^2 - 16*x - 8",
+  "input": "-8 - 16*x - 6*x^2",
+  "tag": "reordered",
+  "expectedText": " - 6*x^2 - 16*x - 8",
+  "inputText": " - 8 - 16*x - 6*x^2",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^2 - 16*x - 8",
+  "input": "(-3x - 2)(2x + 4)",
+  "tag": "factored",
+  "expectedText": " - 6*x^2 - 16*x - 8",
+  "inputText": "( - 3*x - 2)*(2*x + 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^2 - 16*x - 8",
+  "input": "-6*x^2 - 16*x - 8 + -3*x - -3*x",
+  "tag": "uncollected",
+  "expectedText": " - 6*x^2 - 16*x - 8",
+  "inputText": " - 6*x^2 - 16*x - 8 +  - 3*x -  - 3*x",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^2 - 16*x - 8",
+  "input": "-6*x^2 - 15*x - 8",
+  "tag": "coef+1",
+  "expectedText": " - 6*x^2 - 16*x - 8",
+  "inputText": " - 6*x^2 - 15*x - 8",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^3 - 22*x^2 - 24*x - 8",
+  "input": "(-3x - 2)(2x + 4)(x + 1)",
+  "tag": "triple-factored",
+  "expectedText": " - 6*x^3 - 22*x^2 - 24*x - 8",
+  "inputText": "( - 3*x - 2)*(2*x + 4)*(x + 1)",
+  "verdict": "right-value",
+  "note": "Right value. Now expand the brackets."
+ },
+ {
+  "form": "expanded",
+  "expected": "-6*x^3 - 22*x^2 - 24*x - 8",
+  "input": "-6*x^3 - 22*x^2 - 24*x - 8",
+  "tag": "triple-same",
+  "expectedText": " - 6*x^3 - 22*x^2 - 24*x - 8",
+  "inputText": " - 6*x^3 - 22*x^2 - 24*x - 8",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(3x - 4)*(x - 4)",
+  "input": "(3x - 4)*(x - 4)",
+  "tag": "same",
+  "expectedText": "(3*x - 4)*(x - 4)",
+  "inputText": "(3*x - 4)*(x - 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(3x - 4)*(x - 4)",
+  "input": "(x - 4)(3x - 4)",
+  "tag": "swapped",
+  "expectedText": "(3*x - 4)*(x - 4)",
+  "inputText": "(x - 4)*(3*x - 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(3x - 4)*(x - 4)",
+  "input": "3*x^2 - 16*x + 16",
+  "tag": "expanded",
+  "expectedText": "(3*x - 4)*(x - 4)",
+  "inputText": "3*x^2 - 16*x + 16",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "(3x - 4)*(x - 4)",
+  "input": "(3x - 4)(x - 3)",
+  "tag": "wrong",
+  "expectedText": "(3*x - 4)*(x - 4)",
+  "inputText": "(3*x - 4)*(x - 3)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x + 3)*(3x + 4)",
+  "input": "2*(2x + 3)*(3x + 4)",
+  "tag": "same",
+  "expectedText": "2*(2*x + 3)*(3*x + 4)",
+  "inputText": "2*(2*x + 3)*(3*x + 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x + 3)*(3x + 4)",
+  "input": "2(3x + 4)(2x + 3)",
+  "tag": "swapped",
+  "expectedText": "2*(2*x + 3)*(3*x + 4)",
+  "inputText": "2*(3*x + 4)*(2*x + 3)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x + 3)*(3x + 4)",
+  "input": "12*x^2 + 34*x + 24",
+  "tag": "expanded",
+  "expectedText": "2*(2*x + 3)*(3*x + 4)",
+  "inputText": "12*x^2 + 34*x + 24",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x + 3)*(3x + 4)",
+  "input": "(4x + 6)(3x + 4)",
+  "tag": "factor-inside",
+  "expectedText": "2*(2*x + 3)*(3*x + 4)",
+  "inputText": "(4*x + 6)*(3*x + 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x + 3)*(3x + 4)",
+  "input": "2(6*x^2 + 17*x + 12)",
+  "tag": "common-only",
+  "expectedText": "2*(2*x + 3)*(3*x + 4)",
+  "inputText": "2*(6*x^2 + 17*x + 12)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x + 3)*(3x + 4)",
+  "input": "2(2x + 3)(3x + 5)",
+  "tag": "wrong",
+  "expectedText": "2*(2*x + 3)*(3*x + 4)",
+  "inputText": "2*(2*x + 3)*(3*x + 5)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 3)*(3x + 4)",
+  "input": "3*(2x + 3)*(3x + 4)",
+  "tag": "same",
+  "expectedText": "3*(2*x + 3)*(3*x + 4)",
+  "inputText": "3*(2*x + 3)*(3*x + 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 3)*(3x + 4)",
+  "input": "3(3x + 4)(2x + 3)",
+  "tag": "swapped",
+  "expectedText": "3*(2*x + 3)*(3*x + 4)",
+  "inputText": "3*(3*x + 4)*(2*x + 3)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 3)*(3x + 4)",
+  "input": "18*x^2 + 51*x + 36",
+  "tag": "expanded",
+  "expectedText": "3*(2*x + 3)*(3*x + 4)",
+  "inputText": "18*x^2 + 51*x + 36",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 3)*(3x + 4)",
+  "input": "(6x + 9)(3x + 4)",
+  "tag": "factor-inside",
+  "expectedText": "3*(2*x + 3)*(3*x + 4)",
+  "inputText": "(6*x + 9)*(3*x + 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 3)*(3x + 4)",
+  "input": "3(6*x^2 + 17*x + 12)",
+  "tag": "common-only",
+  "expectedText": "3*(2*x + 3)*(3*x + 4)",
+  "inputText": "3*(6*x^2 + 17*x + 12)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 3)*(3x + 4)",
+  "input": "3(2x + 3)(3x + 5)",
+  "tag": "wrong",
+  "expectedText": "3*(2*x + 3)*(3*x + 4)",
+  "inputText": "3*(2*x + 3)*(3*x + 5)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(x + 1)*(x + 3)",
+  "input": "5*(x + 1)*(x + 3)",
+  "tag": "same",
+  "expectedText": "5*(x + 1)*(x + 3)",
+  "inputText": "5*(x + 1)*(x + 3)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(x + 1)*(x + 3)",
+  "input": "5(x + 3)(x + 1)",
+  "tag": "swapped",
+  "expectedText": "5*(x + 1)*(x + 3)",
+  "inputText": "5*(x + 3)*(x + 1)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(x + 1)*(x + 3)",
+  "input": "5*x^2 + 20*x + 15",
+  "tag": "expanded",
+  "expectedText": "5*(x + 1)*(x + 3)",
+  "inputText": "5*x^2 + 20*x + 15",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(x + 1)*(x + 3)",
+  "input": "(5x + 5)(x + 3)",
+  "tag": "factor-inside",
+  "expectedText": "5*(x + 1)*(x + 3)",
+  "inputText": "(5*x + 5)*(x + 3)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(x + 1)*(x + 3)",
+  "input": "5(x^2 + 4*x + 3)",
+  "tag": "common-only",
+  "expectedText": "5*(x + 1)*(x + 3)",
+  "inputText": "5*(x^2 + 4*x + 3)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(x + 1)*(x + 3)",
+  "input": "5(x + 1)(x + 4)",
+  "tag": "wrong",
+  "expectedText": "5*(x + 1)*(x + 3)",
+  "inputText": "5*(x + 1)*(x + 4)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(2x - 3)*(3x - 2)",
+  "input": "(2x - 3)*(3x - 2)",
+  "tag": "same",
+  "expectedText": "(2*x - 3)*(3*x - 2)",
+  "inputText": "(2*x - 3)*(3*x - 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(2x - 3)*(3x - 2)",
+  "input": "(3x - 2)(2x - 3)",
+  "tag": "swapped",
+  "expectedText": "(2*x - 3)*(3*x - 2)",
+  "inputText": "(3*x - 2)*(2*x - 3)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(2x - 3)*(3x - 2)",
+  "input": "6*x^2 - 13*x + 6",
+  "tag": "expanded",
+  "expectedText": "(2*x - 3)*(3*x - 2)",
+  "inputText": "6*x^2 - 13*x + 6",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "(2x - 3)*(3x - 2)",
+  "input": "(2x - 3)(3x - 1)",
+  "tag": "wrong",
+  "expectedText": "(2*x - 3)*(3*x - 2)",
+  "inputText": "(2*x - 3)*(3*x - 1)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 5)*(x - 6)",
+  "input": "2*(2x - 5)*(x - 6)",
+  "tag": "same",
+  "expectedText": "2*(2*x - 5)*(x - 6)",
+  "inputText": "2*(2*x - 5)*(x - 6)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 5)*(x - 6)",
+  "input": "2(x - 6)(2x - 5)",
+  "tag": "swapped",
+  "expectedText": "2*(2*x - 5)*(x - 6)",
+  "inputText": "2*(x - 6)*(2*x - 5)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 5)*(x - 6)",
+  "input": "4*x^2 - 34*x + 60",
+  "tag": "expanded",
+  "expectedText": "2*(2*x - 5)*(x - 6)",
+  "inputText": "4*x^2 - 34*x + 60",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 5)*(x - 6)",
+  "input": "(4x - 10)(x - 6)",
+  "tag": "factor-inside",
+  "expectedText": "2*(2*x - 5)*(x - 6)",
+  "inputText": "(4*x - 10)*(x - 6)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 5)*(x - 6)",
+  "input": "2(2*x^2 - 17*x + 30)",
+  "tag": "common-only",
+  "expectedText": "2*(2*x - 5)*(x - 6)",
+  "inputText": "2*(2*x^2 - 17*x + 30)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 5)*(x - 6)",
+  "input": "2(2x - 5)(x - 5)",
+  "tag": "wrong",
+  "expectedText": "2*(2*x - 5)*(x - 6)",
+  "inputText": "2*(2*x - 5)*(x - 5)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 7)*(3x + 5)",
+  "input": "3*(2x + 7)*(3x + 5)",
+  "tag": "same",
+  "expectedText": "3*(2*x + 7)*(3*x + 5)",
+  "inputText": "3*(2*x + 7)*(3*x + 5)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 7)*(3x + 5)",
+  "input": "3(3x + 5)(2x + 7)",
+  "tag": "swapped",
+  "expectedText": "3*(2*x + 7)*(3*x + 5)",
+  "inputText": "3*(3*x + 5)*(2*x + 7)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 7)*(3x + 5)",
+  "input": "18*x^2 + 93*x + 105",
+  "tag": "expanded",
+  "expectedText": "3*(2*x + 7)*(3*x + 5)",
+  "inputText": "18*x^2 + 93*x + 105",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 7)*(3x + 5)",
+  "input": "(6x + 21)(3x + 5)",
+  "tag": "factor-inside",
+  "expectedText": "3*(2*x + 7)*(3*x + 5)",
+  "inputText": "(6*x + 21)*(3*x + 5)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 7)*(3x + 5)",
+  "input": "3(6*x^2 + 31*x + 35)",
+  "tag": "common-only",
+  "expectedText": "3*(2*x + 7)*(3*x + 5)",
+  "inputText": "3*(6*x^2 + 31*x + 35)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(2x + 7)*(3x + 5)",
+  "input": "3(2x + 7)(3x + 6)",
+  "tag": "wrong",
+  "expectedText": "3*(2*x + 7)*(3*x + 5)",
+  "inputText": "3*(2*x + 7)*(3*x + 6)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x - 5)",
+  "input": "5*(3x - 4)*(2x - 5)",
+  "tag": "same",
+  "expectedText": "5*(3*x - 4)*(2*x - 5)",
+  "inputText": "5*(3*x - 4)*(2*x - 5)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x - 5)",
+  "input": "5(2x - 5)(3x - 4)",
+  "tag": "swapped",
+  "expectedText": "5*(3*x - 4)*(2*x - 5)",
+  "inputText": "5*(2*x - 5)*(3*x - 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x - 5)",
+  "input": "30*x^2 - 115*x + 100",
+  "tag": "expanded",
+  "expectedText": "5*(3*x - 4)*(2*x - 5)",
+  "inputText": "30*x^2 - 115*x + 100",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x - 5)",
+  "input": "(15x - 20)(2x - 5)",
+  "tag": "factor-inside",
+  "expectedText": "5*(3*x - 4)*(2*x - 5)",
+  "inputText": "(15*x - 20)*(2*x - 5)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x - 5)",
+  "input": "5(6*x^2 - 23*x + 20)",
+  "tag": "common-only",
+  "expectedText": "5*(3*x - 4)*(2*x - 5)",
+  "inputText": "5*(6*x^2 - 23*x + 20)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x - 5)",
+  "input": "5(3x - 4)(2x - 4)",
+  "tag": "wrong",
+  "expectedText": "5*(3*x - 4)*(2*x - 5)",
+  "inputText": "5*(3*x - 4)*(2*x - 4)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(3x - 2)*(x + 2)",
+  "input": "(3x - 2)*(x + 2)",
+  "tag": "same",
+  "expectedText": "(3*x - 2)*(x + 2)",
+  "inputText": "(3*x - 2)*(x + 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(3x - 2)*(x + 2)",
+  "input": "(x + 2)(3x - 2)",
+  "tag": "swapped",
+  "expectedText": "(3*x - 2)*(x + 2)",
+  "inputText": "(x + 2)*(3*x - 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(3x - 2)*(x + 2)",
+  "input": "3*x^2 + 4*x - 4",
+  "tag": "expanded",
+  "expectedText": "(3*x - 2)*(x + 2)",
+  "inputText": "3*x^2 + 4*x - 4",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "(3x - 2)*(x + 2)",
+  "input": "(3x - 2)(x + 3)",
+  "tag": "wrong",
+  "expectedText": "(3*x - 2)*(x + 2)",
+  "inputText": "(3*x - 2)*(x + 3)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 7)*(x - 6)",
+  "input": "2*(2x - 7)*(x - 6)",
+  "tag": "same",
+  "expectedText": "2*(2*x - 7)*(x - 6)",
+  "inputText": "2*(2*x - 7)*(x - 6)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 7)*(x - 6)",
+  "input": "2(x - 6)(2x - 7)",
+  "tag": "swapped",
+  "expectedText": "2*(2*x - 7)*(x - 6)",
+  "inputText": "2*(x - 6)*(2*x - 7)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 7)*(x - 6)",
+  "input": "4*x^2 - 38*x + 84",
+  "tag": "expanded",
+  "expectedText": "2*(2*x - 7)*(x - 6)",
+  "inputText": "4*x^2 - 38*x + 84",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 7)*(x - 6)",
+  "input": "(4x - 14)(x - 6)",
+  "tag": "factor-inside",
+  "expectedText": "2*(2*x - 7)*(x - 6)",
+  "inputText": "(4*x - 14)*(x - 6)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 7)*(x - 6)",
+  "input": "2(2*x^2 - 19*x + 42)",
+  "tag": "common-only",
+  "expectedText": "2*(2*x - 7)*(x - 6)",
+  "inputText": "2*(2*x^2 - 19*x + 42)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(2x - 7)*(x - 6)",
+  "input": "2(2x - 7)(x - 5)",
+  "tag": "wrong",
+  "expectedText": "2*(2*x - 7)*(x - 6)",
+  "inputText": "2*(2*x - 7)*(x - 5)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(x + 4)*(3x + 4)",
+  "input": "3*(x + 4)*(3x + 4)",
+  "tag": "same",
+  "expectedText": "3*(x + 4)*(3*x + 4)",
+  "inputText": "3*(x + 4)*(3*x + 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(x + 4)*(3x + 4)",
+  "input": "3(3x + 4)(x + 4)",
+  "tag": "swapped",
+  "expectedText": "3*(x + 4)*(3*x + 4)",
+  "inputText": "3*(3*x + 4)*(x + 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(x + 4)*(3x + 4)",
+  "input": "9*x^2 + 48*x + 48",
+  "tag": "expanded",
+  "expectedText": "3*(x + 4)*(3*x + 4)",
+  "inputText": "9*x^2 + 48*x + 48",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(x + 4)*(3x + 4)",
+  "input": "(3x + 12)(3x + 4)",
+  "tag": "factor-inside",
+  "expectedText": "3*(x + 4)*(3*x + 4)",
+  "inputText": "(3*x + 12)*(3*x + 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(x + 4)*(3x + 4)",
+  "input": "3(3*x^2 + 16*x + 16)",
+  "tag": "common-only",
+  "expectedText": "3*(x + 4)*(3*x + 4)",
+  "inputText": "3*(3*x^2 + 16*x + 16)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(x + 4)*(3x + 4)",
+  "input": "3(x + 4)(3x + 5)",
+  "tag": "wrong",
+  "expectedText": "3*(x + 4)*(3*x + 4)",
+  "inputText": "3*(x + 4)*(3*x + 5)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(2x - 5)*(2x + 7)",
+  "input": "5*(2x - 5)*(2x + 7)",
+  "tag": "same",
+  "expectedText": "5*(2*x - 5)*(2*x + 7)",
+  "inputText": "5*(2*x - 5)*(2*x + 7)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(2x - 5)*(2x + 7)",
+  "input": "5(2x + 7)(2x - 5)",
+  "tag": "swapped",
+  "expectedText": "5*(2*x - 5)*(2*x + 7)",
+  "inputText": "5*(2*x + 7)*(2*x - 5)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(2x - 5)*(2x + 7)",
+  "input": "20*x^2 + 20*x - 175",
+  "tag": "expanded",
+  "expectedText": "5*(2*x - 5)*(2*x + 7)",
+  "inputText": "20*x^2 + 20*x - 175",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(2x - 5)*(2x + 7)",
+  "input": "(10x - 25)(2x + 7)",
+  "tag": "factor-inside",
+  "expectedText": "5*(2*x - 5)*(2*x + 7)",
+  "inputText": "(10*x - 25)*(2*x + 7)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(2x - 5)*(2x + 7)",
+  "input": "5(4*x^2 + 4*x - 35)",
+  "tag": "common-only",
+  "expectedText": "5*(2*x - 5)*(2*x + 7)",
+  "inputText": "5*(4*x^2 + 4*x - 35)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(2x - 5)*(2x + 7)",
+  "input": "5(2x - 5)(2x + 8)",
+  "tag": "wrong",
+  "expectedText": "5*(2*x - 5)*(2*x + 7)",
+  "inputText": "5*(2*x - 5)*(2*x + 8)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(x - 6)*(3x - 2)",
+  "input": "(x - 6)*(3x - 2)",
+  "tag": "same",
+  "expectedText": "(x - 6)*(3*x - 2)",
+  "inputText": "(x - 6)*(3*x - 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(x - 6)*(3x - 2)",
+  "input": "(3x - 2)(x - 6)",
+  "tag": "swapped",
+  "expectedText": "(x - 6)*(3*x - 2)",
+  "inputText": "(3*x - 2)*(x - 6)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(x - 6)*(3x - 2)",
+  "input": "3*x^2 - 20*x + 12",
+  "tag": "expanded",
+  "expectedText": "(x - 6)*(3*x - 2)",
+  "inputText": "3*x^2 - 20*x + 12",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "(x - 6)*(3x - 2)",
+  "input": "(x - 6)(3x - 1)",
+  "tag": "wrong",
+  "expectedText": "(x - 6)*(3*x - 2)",
+  "inputText": "(x - 6)*(3*x - 1)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(3x - 4)*(x + 1)",
+  "input": "2*(3x - 4)*(x + 1)",
+  "tag": "same",
+  "expectedText": "2*(3*x - 4)*(x + 1)",
+  "inputText": "2*(3*x - 4)*(x + 1)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(3x - 4)*(x + 1)",
+  "input": "2(x + 1)(3x - 4)",
+  "tag": "swapped",
+  "expectedText": "2*(3*x - 4)*(x + 1)",
+  "inputText": "2*(x + 1)*(3*x - 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(3x - 4)*(x + 1)",
+  "input": "6*x^2 - 2*x - 8",
+  "tag": "expanded",
+  "expectedText": "2*(3*x - 4)*(x + 1)",
+  "inputText": "6*x^2 - 2*x - 8",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(3x - 4)*(x + 1)",
+  "input": "(6x - 8)(x + 1)",
+  "tag": "factor-inside",
+  "expectedText": "2*(3*x - 4)*(x + 1)",
+  "inputText": "(6*x - 8)*(x + 1)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(3x - 4)*(x + 1)",
+  "input": "2(3*x^2 - x - 4)",
+  "tag": "common-only",
+  "expectedText": "2*(3*x - 4)*(x + 1)",
+  "inputText": "2*(3*x^2 - x - 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(3x - 4)*(x + 1)",
+  "input": "2(3x - 4)(x + 2)",
+  "tag": "wrong",
+  "expectedText": "2*(3*x - 4)*(x + 1)",
+  "inputText": "2*(3*x - 4)*(x + 2)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(3x - 4)*(3x - 4)",
+  "input": "3*(3x - 4)*(3x - 4)",
+  "tag": "same",
+  "expectedText": "3*(3*x - 4)*(3*x - 4)",
+  "inputText": "3*(3*x - 4)*(3*x - 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(3x - 4)*(3x - 4)",
+  "input": "3(3x - 4)(3x - 4)",
+  "tag": "swapped",
+  "expectedText": "3*(3*x - 4)*(3*x - 4)",
+  "inputText": "3*(3*x - 4)*(3*x - 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(3x - 4)*(3x - 4)",
+  "input": "27*x^2 - 72*x + 48",
+  "tag": "expanded",
+  "expectedText": "3*(3*x - 4)*(3*x - 4)",
+  "inputText": "27*x^2 - 72*x + 48",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(3x - 4)*(3x - 4)",
+  "input": "(9x - 12)(3x - 4)",
+  "tag": "factor-inside",
+  "expectedText": "3*(3*x - 4)*(3*x - 4)",
+  "inputText": "(9*x - 12)*(3*x - 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(3x - 4)*(3x - 4)",
+  "input": "3(9*x^2 - 24*x + 16)",
+  "tag": "common-only",
+  "expectedText": "3*(3*x - 4)*(3*x - 4)",
+  "inputText": "3*(9*x^2 - 24*x + 16)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(3x - 4)*(3x - 4)",
+  "input": "3(3x - 4)(3x - 3)",
+  "tag": "wrong",
+  "expectedText": "3*(3*x - 4)*(3*x - 4)",
+  "inputText": "3*(3*x - 4)*(3*x - 3)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x + 3)",
+  "input": "5*(3x - 4)*(2x + 3)",
+  "tag": "same",
+  "expectedText": "5*(3*x - 4)*(2*x + 3)",
+  "inputText": "5*(3*x - 4)*(2*x + 3)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x + 3)",
+  "input": "5(2x + 3)(3x - 4)",
+  "tag": "swapped",
+  "expectedText": "5*(3*x - 4)*(2*x + 3)",
+  "inputText": "5*(2*x + 3)*(3*x - 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x + 3)",
+  "input": "30*x^2 + 5*x - 60",
+  "tag": "expanded",
+  "expectedText": "5*(3*x - 4)*(2*x + 3)",
+  "inputText": "30*x^2 + 5*x - 60",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x + 3)",
+  "input": "(15x - 20)(2x + 3)",
+  "tag": "factor-inside",
+  "expectedText": "5*(3*x - 4)*(2*x + 3)",
+  "inputText": "(15*x - 20)*(2*x + 3)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x + 3)",
+  "input": "5(6*x^2 + x - 12)",
+  "tag": "common-only",
+  "expectedText": "5*(3*x - 4)*(2*x + 3)",
+  "inputText": "5*(6*x^2 + x - 12)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "5*(3x - 4)*(2x + 3)",
+  "input": "5(3x - 4)(2x + 4)",
+  "tag": "wrong",
+  "expectedText": "5*(3*x - 4)*(2*x + 3)",
+  "inputText": "5*(3*x - 4)*(2*x + 4)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(x - 5)*(x + 5)",
+  "input": "(x^2 - 25)",
+  "tag": "dots-left",
+  "expectedText": "(x - 5)*(x + 5)",
+  "inputText": "(x^2 - 25)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "(x - 5)*(x + 5)",
+  "input": "(x+5)(x-5)",
+  "tag": "dots-done",
+  "expectedText": "(x - 5)*(x + 5)",
+  "inputText": "(x + 5)*(x - 5)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 5)",
+  "input": "x(x+5)",
+  "tag": "x-out",
+  "expectedText": "x*(x + 5)",
+  "inputText": "x*(x + 5)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 5)",
+  "input": "x^2+5x",
+  "tag": "x-not-out",
+  "expectedText": "x*(x + 5)",
+  "inputText": "x^2 + 5*x",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "x^2 + 25",
+  "input": "x^2+25",
+  "tag": "irreducible",
+  "expectedText": "x^2 + 25",
+  "inputText": "x^2 + 25",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(x - 7)*(x + 7)",
+  "input": "2(x^2 - 49)",
+  "tag": "dots-left",
+  "expectedText": "2*(x - 7)*(x + 7)",
+  "inputText": "2*(x^2 - 49)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(x - 7)*(x + 7)",
+  "input": "2(x+7)(x-7)",
+  "tag": "dots-done",
+  "expectedText": "2*(x - 7)*(x + 7)",
+  "inputText": "2*(x + 7)*(x - 7)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 7)",
+  "input": "x(x+7)",
+  "tag": "x-out",
+  "expectedText": "x*(x + 7)",
+  "inputText": "x*(x + 7)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 7)",
+  "input": "x^2+7x",
+  "tag": "x-not-out",
+  "expectedText": "x*(x + 7)",
+  "inputText": "x^2 + 7*x",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "x^2 + 49",
+  "input": "x^2+49",
+  "tag": "irreducible",
+  "expectedText": "x^2 + 49",
+  "inputText": "x^2 + 49",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(x - 7)*(x + 7)",
+  "input": "3(x^2 - 49)",
+  "tag": "dots-left",
+  "expectedText": "3*(x - 7)*(x + 7)",
+  "inputText": "3*(x^2 - 49)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(x - 7)*(x + 7)",
+  "input": "3(x+7)(x-7)",
+  "tag": "dots-done",
+  "expectedText": "3*(x - 7)*(x + 7)",
+  "inputText": "3*(x + 7)*(x - 7)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 7)",
+  "input": "x(x+7)",
+  "tag": "x-out",
+  "expectedText": "x*(x + 7)",
+  "inputText": "x*(x + 7)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 7)",
+  "input": "x^2+7x",
+  "tag": "x-not-out",
+  "expectedText": "x*(x + 7)",
+  "inputText": "x^2 + 7*x",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "x^2 + 49",
+  "input": "x^2+49",
+  "tag": "irreducible",
+  "expectedText": "x^2 + 49",
+  "inputText": "x^2 + 49",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(x - 3)*(x + 3)",
+  "input": "(x^2 - 9)",
+  "tag": "dots-left",
+  "expectedText": "(x - 3)*(x + 3)",
+  "inputText": "(x^2 - 9)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "(x - 3)*(x + 3)",
+  "input": "(x+3)(x-3)",
+  "tag": "dots-done",
+  "expectedText": "(x - 3)*(x + 3)",
+  "inputText": "(x + 3)*(x - 3)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 3)",
+  "input": "x(x+3)",
+  "tag": "x-out",
+  "expectedText": "x*(x + 3)",
+  "inputText": "x*(x + 3)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 3)",
+  "input": "x^2+3x",
+  "tag": "x-not-out",
+  "expectedText": "x*(x + 3)",
+  "inputText": "x^2 + 3*x",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "x^2 + 9",
+  "input": "x^2+9",
+  "tag": "irreducible",
+  "expectedText": "x^2 + 9",
+  "inputText": "x^2 + 9",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(x - 2)*(x + 2)",
+  "input": "2(x^2 - 4)",
+  "tag": "dots-left",
+  "expectedText": "2*(x - 2)*(x + 2)",
+  "inputText": "2*(x^2 - 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(x - 2)*(x + 2)",
+  "input": "2(x+2)(x-2)",
+  "tag": "dots-done",
+  "expectedText": "2*(x - 2)*(x + 2)",
+  "inputText": "2*(x + 2)*(x - 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 2)",
+  "input": "x(x+2)",
+  "tag": "x-out",
+  "expectedText": "x*(x + 2)",
+  "inputText": "x*(x + 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 2)",
+  "input": "x^2+2x",
+  "tag": "x-not-out",
+  "expectedText": "x*(x + 2)",
+  "inputText": "x^2 + 2*x",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "x^2 + 4",
+  "input": "x^2+4",
+  "tag": "irreducible",
+  "expectedText": "x^2 + 4",
+  "inputText": "x^2 + 4",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "3*(x - 7)*(x + 7)",
+  "input": "3(x^2 - 49)",
+  "tag": "dots-left",
+  "expectedText": "3*(x - 7)*(x + 7)",
+  "inputText": "3*(x^2 - 49)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "3*(x - 7)*(x + 7)",
+  "input": "3(x+7)(x-7)",
+  "tag": "dots-done",
+  "expectedText": "3*(x - 7)*(x + 7)",
+  "inputText": "3*(x + 7)*(x - 7)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 7)",
+  "input": "x(x+7)",
+  "tag": "x-out",
+  "expectedText": "x*(x + 7)",
+  "inputText": "x*(x + 7)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 7)",
+  "input": "x^2+7x",
+  "tag": "x-not-out",
+  "expectedText": "x*(x + 7)",
+  "inputText": "x^2 + 7*x",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "x^2 + 49",
+  "input": "x^2+49",
+  "tag": "irreducible",
+  "expectedText": "x^2 + 49",
+  "inputText": "x^2 + 49",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "(x - 1)*(x + 1)",
+  "input": "(x^2 - 1)",
+  "tag": "dots-left",
+  "expectedText": "(x - 1)*(x + 1)",
+  "inputText": "(x^2 - 1)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "(x - 1)*(x + 1)",
+  "input": "(x+1)(x-1)",
+  "tag": "dots-done",
+  "expectedText": "(x - 1)*(x + 1)",
+  "inputText": "(x + 1)*(x - 1)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 1)",
+  "input": "x(x+1)",
+  "tag": "x-out",
+  "expectedText": "x*(x + 1)",
+  "inputText": "x*(x + 1)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 1)",
+  "input": "x^2+1x",
+  "tag": "x-not-out",
+  "expectedText": "x*(x + 1)",
+  "inputText": "x^2 + 1*x",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "x^2 + 1",
+  "input": "x^2+1",
+  "tag": "irreducible",
+  "expectedText": "x^2 + 1",
+  "inputText": "x^2 + 1",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "2*(x - 2)*(x + 2)",
+  "input": "2(x^2 - 4)",
+  "tag": "dots-left",
+  "expectedText": "2*(x - 2)*(x + 2)",
+  "inputText": "2*(x^2 - 4)",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "2*(x - 2)*(x + 2)",
+  "input": "2(x+2)(x-2)",
+  "tag": "dots-done",
+  "expectedText": "2*(x - 2)*(x + 2)",
+  "inputText": "2*(x + 2)*(x - 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 2)",
+  "input": "x(x+2)",
+  "tag": "x-out",
+  "expectedText": "x*(x + 2)",
+  "inputText": "x*(x + 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "factored",
+  "expected": "x*(x + 2)",
+  "input": "x^2+2x",
+  "tag": "x-not-out",
+  "expectedText": "x*(x + 2)",
+  "inputText": "x^2 + 2*x",
+  "verdict": "right-value",
+  "note": "Right value. Now factorise it fully."
+ },
+ {
+  "form": "factored",
+  "expected": "x^2 + 4",
+  "input": "x^2+4",
+  "tag": "irreducible",
+  "expectedText": "x^2 + 4",
+  "inputText": "x^2 + 4",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 3)/(x + 2)",
+  "input": "(x+ 3)/(x+ 2)",
+  "tag": "cancelled",
+  "expectedText": "(x + 3) / (x + 2)",
+  "inputText": "(x + 3) / (x + 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 3)/(x + 2)",
+  "input": "(x^2 + x - 6)/(x^2 - 4)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x + 3) / (x + 2)",
+  "inputText": "(x^2 + x - 6) / (x^2 - 4)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 3)/(x + 2)",
+  "input": "((x- 2)(x+ 3))/((x- 2)(x+ 2))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x + 3) / (x + 2)",
+  "inputText": "((x - 2)*(x + 3)) / ((x - 2)*(x + 2))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 3)/(x + 2)",
+  "input": "(x+ 3)/(x+ 3)",
+  "tag": "wrong",
+  "expectedText": "(x + 3) / (x + 2)",
+  "inputText": "(x + 3) / (x + 3)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 3)/(x + 2)",
+  "input": "1 + 1/(x+ 2)",
+  "tag": "not-single",
+  "expectedText": "(x + 3) / (x + 2)",
+  "inputText": "1 + 1 / (x + 2)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 2)/(x - 1)",
+  "input": "(x- 2)/(x- 1)",
+  "tag": "cancelled",
+  "expectedText": "(x - 2) / (x - 1)",
+  "inputText": "(x - 2) / (x - 1)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 2)/(x - 1)",
+  "input": "(x^2 - x - 2)/(x^2 - 1)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x - 2) / (x - 1)",
+  "inputText": "(x^2 - x - 2) / (x^2 - 1)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 2)/(x - 1)",
+  "input": "((x+ 1)(x- 2))/((x+ 1)(x- 1))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x - 2) / (x - 1)",
+  "inputText": "((x + 1)*(x - 2)) / ((x + 1)*(x - 1))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 2)/(x - 1)",
+  "input": "(x- 2)/(x+ 0)",
+  "tag": "wrong",
+  "expectedText": "(x - 2) / (x - 1)",
+  "inputText": "(x - 2) / (x + 0)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 2)/(x - 1)",
+  "input": "1 + -1/(x- 1)",
+  "tag": "not-single",
+  "expectedText": "(x - 2) / (x - 1)",
+  "inputText": "1 +  - 1 / (x - 1)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 1)/(x - 2)",
+  "input": "(x+ 1)/(x- 2)",
+  "tag": "cancelled",
+  "expectedText": "(x + 1) / (x - 2)",
+  "inputText": "(x + 1) / (x - 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 1)/(x - 2)",
+  "input": "(x^2 - 1)/(x^2 - 3*x + 2)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x + 1) / (x - 2)",
+  "inputText": "(x^2 - 1) / (x^2 - 3*x + 2)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 1)/(x - 2)",
+  "input": "((x- 1)(x+ 1))/((x- 1)(x- 2))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x + 1) / (x - 2)",
+  "inputText": "((x - 1)*(x + 1)) / ((x - 1)*(x - 2))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 1)/(x - 2)",
+  "input": "(x+ 1)/(x- 1)",
+  "tag": "wrong",
+  "expectedText": "(x + 1) / (x - 2)",
+  "inputText": "(x + 1) / (x - 1)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 1)/(x - 2)",
+  "input": "1 + 3/(x- 2)",
+  "tag": "not-single",
+  "expectedText": "(x + 1) / (x - 2)",
+  "inputText": "1 + 3 / (x - 2)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x + 1)",
+  "input": "(x+ 6)/(x+ 1)",
+  "tag": "cancelled",
+  "expectedText": "(x + 6) / (x + 1)",
+  "inputText": "(x + 6) / (x + 1)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x + 1)",
+  "input": "(x^2 + 12*x + 36)/(x^2 + 7*x + 6)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x + 6) / (x + 1)",
+  "inputText": "(x^2 + 12*x + 36) / (x^2 + 7*x + 6)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x + 1)",
+  "input": "((x+ 6)(x+ 6))/((x+ 6)(x+ 1))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x + 6) / (x + 1)",
+  "inputText": "((x + 6)*(x + 6)) / ((x + 6)*(x + 1))",
+  "verdict": "right-value",
+  "note": "Right value. Now simplify it."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x + 1)",
+  "input": "(x+ 6)/(x+ 2)",
+  "tag": "wrong",
+  "expectedText": "(x + 6) / (x + 1)",
+  "inputText": "(x + 6) / (x + 2)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x + 1)",
+  "input": "1 + 5/(x+ 1)",
+  "tag": "not-single",
+  "expectedText": "(x + 6) / (x + 1)",
+  "inputText": "1 + 5 / (x + 1)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 5)/(x - 3)",
+  "input": "(x+ 5)/(x- 3)",
+  "tag": "cancelled",
+  "expectedText": "(x + 5) / (x - 3)",
+  "inputText": "(x + 5) / (x - 3)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 5)/(x - 3)",
+  "input": "(x^2 + 4*x - 5)/(x^2 - 4*x + 3)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x + 5) / (x - 3)",
+  "inputText": "(x^2 + 4*x - 5) / (x^2 - 4*x + 3)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 5)/(x - 3)",
+  "input": "((x- 1)(x+ 5))/((x- 1)(x- 3))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x + 5) / (x - 3)",
+  "inputText": "((x - 1)*(x + 5)) / ((x - 1)*(x - 3))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 5)/(x - 3)",
+  "input": "(x+ 5)/(x- 2)",
+  "tag": "wrong",
+  "expectedText": "(x + 5) / (x - 3)",
+  "inputText": "(x + 5) / (x - 2)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 5)/(x - 3)",
+  "input": "1 + 8/(x- 3)",
+  "tag": "not-single",
+  "expectedText": "(x + 5) / (x - 3)",
+  "inputText": "1 + 8 / (x - 3)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 1)/(x + 7)",
+  "input": "(x- 1)/(x+ 7)",
+  "tag": "cancelled",
+  "expectedText": "(x - 1) / (x + 7)",
+  "inputText": "(x - 1) / (x + 7)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 1)/(x + 7)",
+  "input": "(x^2 - 7*x + 6)/(x^2 + x - 42)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x - 1) / (x + 7)",
+  "inputText": "(x^2 - 7*x + 6) / (x^2 + x - 42)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 1)/(x + 7)",
+  "input": "((x- 6)(x- 1))/((x- 6)(x+ 7))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x - 1) / (x + 7)",
+  "inputText": "((x - 6)*(x - 1)) / ((x - 6)*(x + 7))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 1)/(x + 7)",
+  "input": "(x- 1)/(x+ 8)",
+  "tag": "wrong",
+  "expectedText": "(x - 1) / (x + 7)",
+  "inputText": "(x - 1) / (x + 8)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 1)/(x + 7)",
+  "input": "1 + -8/(x+ 7)",
+  "tag": "not-single",
+  "expectedText": "(x - 1) / (x + 7)",
+  "inputText": "1 +  - 8 / (x + 7)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x - 6)",
+  "input": "(x+ 6)/(x- 6)",
+  "tag": "cancelled",
+  "expectedText": "(x + 6) / (x - 6)",
+  "inputText": "(x + 6) / (x - 6)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x - 6)",
+  "input": "(x^2 + 12*x + 36)/(x^2 - 36)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x + 6) / (x - 6)",
+  "inputText": "(x^2 + 12*x + 36) / (x^2 - 36)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x - 6)",
+  "input": "((x+ 6)(x+ 6))/((x+ 6)(x- 6))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x + 6) / (x - 6)",
+  "inputText": "((x + 6)*(x + 6)) / ((x + 6)*(x - 6))",
+  "verdict": "right-value",
+  "note": "Right value. Now simplify it."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x - 6)",
+  "input": "(x+ 6)/(x- 5)",
+  "tag": "wrong",
+  "expectedText": "(x + 6) / (x - 6)",
+  "inputText": "(x + 6) / (x - 5)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x - 6)",
+  "input": "1 + 12/(x- 6)",
+  "tag": "not-single",
+  "expectedText": "(x + 6) / (x - 6)",
+  "inputText": "1 + 12 / (x - 6)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 2)/(x - 4)",
+  "input": "(x- 2)/(x- 4)",
+  "tag": "cancelled",
+  "expectedText": "(x - 2) / (x - 4)",
+  "inputText": "(x - 2) / (x - 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 2)/(x - 4)",
+  "input": "(x^2 - 3*x + 2)/(x^2 - 5*x + 4)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x - 2) / (x - 4)",
+  "inputText": "(x^2 - 3*x + 2) / (x^2 - 5*x + 4)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 2)/(x - 4)",
+  "input": "((x- 1)(x- 2))/((x- 1)(x- 4))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x - 2) / (x - 4)",
+  "inputText": "((x - 1)*(x - 2)) / ((x - 1)*(x - 4))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 2)/(x - 4)",
+  "input": "(x- 2)/(x- 3)",
+  "tag": "wrong",
+  "expectedText": "(x - 2) / (x - 4)",
+  "inputText": "(x - 2) / (x - 3)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 2)/(x - 4)",
+  "input": "1 + 2/(x- 4)",
+  "tag": "not-single",
+  "expectedText": "(x - 2) / (x - 4)",
+  "inputText": "1 + 2 / (x - 4)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 3)/(x + 6)",
+  "input": "(x- 3)/(x+ 6)",
+  "tag": "cancelled",
+  "expectedText": "(x - 3) / (x + 6)",
+  "inputText": "(x - 3) / (x + 6)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 3)/(x + 6)",
+  "input": "(x^2 + 2*x - 15)/(x^2 + 11*x + 30)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x - 3) / (x + 6)",
+  "inputText": "(x^2 + 2*x - 15) / (x^2 + 11*x + 30)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 3)/(x + 6)",
+  "input": "((x+ 5)(x- 3))/((x+ 5)(x+ 6))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x - 3) / (x + 6)",
+  "inputText": "((x + 5)*(x - 3)) / ((x + 5)*(x + 6))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 3)/(x + 6)",
+  "input": "(x- 3)/(x+ 7)",
+  "tag": "wrong",
+  "expectedText": "(x - 3) / (x + 6)",
+  "inputText": "(x - 3) / (x + 7)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 3)/(x + 6)",
+  "input": "1 + -9/(x+ 6)",
+  "tag": "not-single",
+  "expectedText": "(x - 3) / (x + 6)",
+  "inputText": "1 +  - 9 / (x + 6)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x + 4)",
+  "input": "(x+ 6)/(x+ 4)",
+  "tag": "cancelled",
+  "expectedText": "(x + 6) / (x + 4)",
+  "inputText": "(x + 6) / (x + 4)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x + 4)",
+  "input": "(x^2 + 9*x + 18)/(x^2 + 7*x + 12)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x + 6) / (x + 4)",
+  "inputText": "(x^2 + 9*x + 18) / (x^2 + 7*x + 12)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x + 4)",
+  "input": "((x+ 3)(x+ 6))/((x+ 3)(x+ 4))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x + 6) / (x + 4)",
+  "inputText": "((x + 3)*(x + 6)) / ((x + 3)*(x + 4))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x + 4)",
+  "input": "(x+ 6)/(x+ 5)",
+  "tag": "wrong",
+  "expectedText": "(x + 6) / (x + 4)",
+  "inputText": "(x + 6) / (x + 5)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 6)/(x + 4)",
+  "input": "1 + 2/(x+ 4)",
+  "tag": "not-single",
+  "expectedText": "(x + 6) / (x + 4)",
+  "inputText": "1 + 2 / (x + 4)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 5)/(x - 3)",
+  "input": "(x+ 5)/(x- 3)",
+  "tag": "cancelled",
+  "expectedText": "(x + 5) / (x - 3)",
+  "inputText": "(x + 5) / (x - 3)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 5)/(x - 3)",
+  "input": "(x^2 + 7*x + 10)/(x^2 - x - 6)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x + 5) / (x - 3)",
+  "inputText": "(x^2 + 7*x + 10) / (x^2 - x - 6)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 5)/(x - 3)",
+  "input": "((x+ 2)(x+ 5))/((x+ 2)(x- 3))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x + 5) / (x - 3)",
+  "inputText": "((x + 2)*(x + 5)) / ((x + 2)*(x - 3))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 5)/(x - 3)",
+  "input": "(x+ 5)/(x- 2)",
+  "tag": "wrong",
+  "expectedText": "(x + 5) / (x - 3)",
+  "inputText": "(x + 5) / (x - 2)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 5)/(x - 3)",
+  "input": "1 + 8/(x- 3)",
+  "tag": "not-single",
+  "expectedText": "(x + 5) / (x - 3)",
+  "inputText": "1 + 8 / (x - 3)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 1)/(x + 2)",
+  "input": "(x+ 1)/(x+ 2)",
+  "tag": "cancelled",
+  "expectedText": "(x + 1) / (x + 2)",
+  "inputText": "(x + 1) / (x + 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 1)/(x + 2)",
+  "input": "(x^2 + 5*x + 4)/(x^2 + 6*x + 8)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x + 1) / (x + 2)",
+  "inputText": "(x^2 + 5*x + 4) / (x^2 + 6*x + 8)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 1)/(x + 2)",
+  "input": "((x+ 4)(x+ 1))/((x+ 4)(x+ 2))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x + 1) / (x + 2)",
+  "inputText": "((x + 4)*(x + 1)) / ((x + 4)*(x + 2))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 1)/(x + 2)",
+  "input": "(x+ 1)/(x+ 3)",
+  "tag": "wrong",
+  "expectedText": "(x + 1) / (x + 2)",
+  "inputText": "(x + 1) / (x + 3)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x + 1)/(x + 2)",
+  "input": "1 + -1/(x+ 2)",
+  "tag": "not-single",
+  "expectedText": "(x + 1) / (x + 2)",
+  "inputText": "1 +  - 1 / (x + 2)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 5)/(x + 5)",
+  "input": "(x- 5)/(x+ 5)",
+  "tag": "cancelled",
+  "expectedText": "(x - 5) / (x + 5)",
+  "inputText": "(x - 5) / (x + 5)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 5)/(x + 5)",
+  "input": "(x^2 - 4*x - 5)/(x^2 + 6*x + 5)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x - 5) / (x + 5)",
+  "inputText": "(x^2 - 4*x - 5) / (x^2 + 6*x + 5)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 5)/(x + 5)",
+  "input": "((x+ 1)(x- 5))/((x+ 1)(x+ 5))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x - 5) / (x + 5)",
+  "inputText": "((x + 1)*(x - 5)) / ((x + 1)*(x + 5))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 5)/(x + 5)",
+  "input": "(x- 5)/(x+ 6)",
+  "tag": "wrong",
+  "expectedText": "(x - 5) / (x + 5)",
+  "inputText": "(x - 5) / (x + 6)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 5)/(x + 5)",
+  "input": "1 + -10/(x+ 5)",
+  "tag": "not-single",
+  "expectedText": "(x - 5) / (x + 5)",
+  "inputText": "1 +  - 10 / (x + 5)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 6)/(x + 2)",
+  "input": "(x- 6)/(x+ 2)",
+  "tag": "cancelled",
+  "expectedText": "(x - 6) / (x + 2)",
+  "inputText": "(x - 6) / (x + 2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 6)/(x + 2)",
+  "input": "(x^2 - 3*x - 18)/(x^2 + 5*x + 6)",
+  "tag": "uncancelled-expanded",
+  "expectedText": "(x - 6) / (x + 2)",
+  "inputText": "(x^2 - 3*x - 18) / (x^2 + 5*x + 6)",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 6)/(x + 2)",
+  "input": "((x+ 3)(x- 6))/((x+ 3)(x+ 2))",
+  "tag": "uncancelled-factored",
+  "expectedText": "(x - 6) / (x + 2)",
+  "inputText": "((x + 3)*(x - 6)) / ((x + 3)*(x + 2))",
+  "verdict": "right-value",
+  "note": "Right value. Cancel the common factor."
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 6)/(x + 2)",
+  "input": "(x- 6)/(x+ 3)",
+  "tag": "wrong",
+  "expectedText": "(x - 6) / (x + 2)",
+  "inputText": "(x - 6) / (x + 3)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "(x - 6)/(x + 2)",
+  "input": "1 + -8/(x+ 2)",
+  "tag": "not-single",
+  "expectedText": "(x - 6) / (x + 2)",
+  "inputText": "1 +  - 8 / (x + 2)",
+  "verdict": "right-value",
+  "note": "Right value. Write it as a single fraction."
+ },
+ {
+  "form": "simplified",
+  "expected": "2*x + 4",
+  "input": "-2x + 4x + 4",
+  "tag": "uncollected",
+  "expectedText": "2*x + 4",
+  "inputText": " - 2*x + 4*x + 4",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "simplified",
+  "expected": "2*x + 4",
+  "input": "2*x + 4",
+  "tag": "collected",
+  "expectedText": "2*x + 4",
+  "inputText": "2*x + 4",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "2*x + 4",
+  "input": "2*x + 5",
+  "tag": "wrong",
+  "expectedText": "2*x + 4",
+  "inputText": "2*x + 5",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "9*x - 6",
+  "input": "5x + 4x - 6",
+  "tag": "uncollected",
+  "expectedText": "9*x - 6",
+  "inputText": "5*x + 4*x - 6",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "simplified",
+  "expected": "9*x - 6",
+  "input": "9*x - 6",
+  "tag": "collected",
+  "expectedText": "9*x - 6",
+  "inputText": "9*x - 6",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "9*x - 6",
+  "input": "9*x - 5",
+  "tag": "wrong",
+  "expectedText": "9*x - 6",
+  "inputText": "9*x - 5",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "-7*x + 8",
+  "input": "-4x - 3x + 8",
+  "tag": "uncollected",
+  "expectedText": " - 7*x + 8",
+  "inputText": " - 4*x - 3*x + 8",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "simplified",
+  "expected": "-7*x + 8",
+  "input": "-7*x + 8",
+  "tag": "collected",
+  "expectedText": " - 7*x + 8",
+  "inputText": " - 7*x + 8",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "-7*x + 8",
+  "input": "-7*x + 9",
+  "tag": "wrong",
+  "expectedText": " - 7*x + 8",
+  "inputText": " - 7*x + 9",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "-3",
+  "input": "3x - 3x - 3",
+  "tag": "uncollected",
+  "expectedText": " - 3",
+  "inputText": "3*x - 3*x - 3",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "simplified",
+  "expected": "-3",
+  "input": "-3",
+  "tag": "collected",
+  "expectedText": " - 3",
+  "inputText": " - 3",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "-3",
+  "input": "-2",
+  "tag": "wrong",
+  "expectedText": " - 3",
+  "inputText": " - 2",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "7*x + 4",
+  "input": "4x + 3x + 4",
+  "tag": "uncollected",
+  "expectedText": "7*x + 4",
+  "inputText": "4*x + 3*x + 4",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "simplified",
+  "expected": "7*x + 4",
+  "input": "7*x + 4",
+  "tag": "collected",
+  "expectedText": "7*x + 4",
+  "inputText": "7*x + 4",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "7*x + 4",
+  "input": "7*x + 5",
+  "tag": "wrong",
+  "expectedText": "7*x + 4",
+  "inputText": "7*x + 5",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "-x + 6",
+  "input": "2x - 3x + 6",
+  "tag": "uncollected",
+  "expectedText": " - x + 6",
+  "inputText": "2*x - 3*x + 6",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "simplified",
+  "expected": "-x + 6",
+  "input": "-x + 6",
+  "tag": "collected",
+  "expectedText": " - x + 6",
+  "inputText": " - x + 6",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "-x + 6",
+  "input": "-x + 7",
+  "tag": "wrong",
+  "expectedText": " - x + 6",
+  "inputText": " - x + 7",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "7*x - 5",
+  "input": "4x + 3x - 5",
+  "tag": "uncollected",
+  "expectedText": "7*x - 5",
+  "inputText": "4*x + 3*x - 5",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "simplified",
+  "expected": "7*x - 5",
+  "input": "7*x - 5",
+  "tag": "collected",
+  "expectedText": "7*x - 5",
+  "inputText": "7*x - 5",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "7*x - 5",
+  "input": "7*x - 4",
+  "tag": "wrong",
+  "expectedText": "7*x - 5",
+  "inputText": "7*x - 4",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "-9*x - 5",
+  "input": "-4x - 5x - 5",
+  "tag": "uncollected",
+  "expectedText": " - 9*x - 5",
+  "inputText": " - 4*x - 5*x - 5",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "simplified",
+  "expected": "-9*x - 5",
+  "input": "-9*x - 5",
+  "tag": "collected",
+  "expectedText": " - 9*x - 5",
+  "inputText": " - 9*x - 5",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "-9*x - 5",
+  "input": "-9*x - 4",
+  "tag": "wrong",
+  "expectedText": " - 9*x - 5",
+  "inputText": " - 9*x - 4",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "-7*x - 3",
+  "input": "-2x - 5x - 3",
+  "tag": "uncollected",
+  "expectedText": " - 7*x - 3",
+  "inputText": " - 2*x - 5*x - 3",
+  "verdict": "right-value",
+  "note": "Right value. Now collect like terms."
+ },
+ {
+  "form": "simplified",
+  "expected": "-7*x - 3",
+  "input": "-7*x - 3",
+  "tag": "collected",
+  "expectedText": " - 7*x - 3",
+  "inputText": " - 7*x - 3",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "-7*x - 3",
+  "input": "-7*x - 2",
+  "tag": "wrong",
+  "expectedText": " - 7*x - 3",
+  "inputText": " - 7*x - 2",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "5*x - 6",
+  "input": "1x + 4x - 6",
+  "tag": "uncollected",
+  "expectedText": "5*x - 6",
+  "inputText": "1*x + 4*x - 6",
+  "verdict": "right-value",
+  "note": "Right value. Now simplify it."
+ },
+ {
+  "form": "simplified",
+  "expected": "5*x - 6",
+  "input": "5*x - 6",
+  "tag": "collected",
+  "expectedText": "5*x - 6",
+  "inputText": "5*x - 6",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "simplified",
+  "expected": "5*x - 6",
+  "input": "5*x - 5",
+  "tag": "wrong",
+  "expectedText": "5*x - 6",
+  "inputText": "5*x - 5",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "sin(2*x)",
+  "input": "2sin(x)cos(x)",
+  "tag": "identity",
+  "expectedText": "sin(2*x)",
+  "inputText": "2*sin(x)*cos(x)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "sin(2*x)",
+  "input": "2sin(x)",
+  "tag": "identity",
+  "expectedText": "sin(2*x)",
+  "inputText": "2*sin(x)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "cos(2*x)",
+  "input": "1 - 2sin(x)^2",
+  "tag": "identity",
+  "expectedText": "cos(2*x)",
+  "inputText": "1 - 2*sin(x)^(2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "cos(2*x)",
+  "input": "cos(x)^2 + sin(x)^2",
+  "tag": "identity",
+  "expectedText": "cos(2*x)",
+  "inputText": "cos(x)^(2) + sin(x)^(2)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "tan(x)",
+  "input": "sin(x)/cos(x)",
+  "tag": "identity",
+  "expectedText": "tan(x)",
+  "inputText": "sin(x) / cos(x)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "sin(x)^2 + cos(x)^2",
+  "input": "1",
+  "tag": "identity",
+  "expectedText": "sin(x)^(2) + cos(x)^(2)",
+  "inputText": "1",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "log(x^2)",
+  "input": "2ln(x)",
+  "tag": "identity",
+  "expectedText": "log(x^2)",
+  "inputText": "2*log(x)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "log(x*y)",
+  "input": "ln x + ln y",
+  "tag": "identity",
+  "expectedText": "log(x*y)",
+  "inputText": "log(x) + log(y)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "log10(x)",
+  "input": "ln(x)/ln(10)",
+  "tag": "identity",
+  "expectedText": "log10(x)",
+  "inputText": "log(x) / log(10)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "log10(100*x)",
+  "input": "2 + log(x)",
+  "tag": "identity",
+  "expectedText": "log10(100*x)",
+  "inputText": "2 + log10(x)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "exp(2*x)",
+  "input": "e^(2x)",
+  "tag": "identity",
+  "expectedText": "exp(2*x)",
+  "inputText": "e^(2*x)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "exp(x + 1)",
+  "input": "e*e^x",
+  "tag": "identity",
+  "expectedText": "exp(x + 1)",
+  "inputText": "e*e^x",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "sqrt(x^2)",
+  "input": "|x|",
+  "tag": "identity",
+  "expectedText": "sqrt(x^2)",
+  "inputText": "abs(x)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "sqrt(4*x^2)",
+  "input": "2x",
+  "tag": "identity",
+  "expectedText": "sqrt(4*x^2)",
+  "inputText": "2*x",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "sqrt(8)",
+  "input": "2√2",
+  "tag": "identity",
+  "expectedText": "sqrt(8)",
+  "inputText": "2*sqrt(2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "sqrt(12)",
+  "input": "3√2",
+  "tag": "identity",
+  "expectedText": "sqrt(12)",
+  "inputText": "3*sqrt(2)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "pi*r^2",
+  "input": "πr²",
+  "tag": "identity",
+  "expectedText": "pi*r^2",
+  "inputText": "pi*r^(2)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "2*pi*r",
+  "input": "π2r",
+  "tag": "identity",
+  "expectedText": "2*pi*r",
+  "inputText": null,
+  "verdict": "wrong",
+  "note": "Can't read this: put the number first (2x, not x2)."
+ },
+ {
+  "form": "any",
+  "expected": "(x^2 - 1)/(x - 1)",
+  "input": "x + 1",
+  "tag": "identity",
+  "expectedText": "(x^2 - 1) / (x - 1)",
+  "inputText": "x + 1",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "x + 1",
+  "input": "(x^2-1)/(x-1)",
+  "tag": "identity",
+  "expectedText": "x + 1",
+  "inputText": "(x^2 - 1) / (x - 1)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "1/(1/x)",
+  "input": "x",
+  "tag": "identity",
+  "expectedText": "1 / (1 / x)",
+  "inputText": "x",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "abs(x - 3)",
+  "input": "|3 - x|",
+  "tag": "identity",
+  "expectedText": "abs(x - 3)",
+  "inputText": "abs(3 - x)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "abs(x) * abs(y)",
+  "input": "|xy|",
+  "tag": "identity",
+  "expectedText": "abs(x)*abs(y)",
+  "inputText": "abs(x*y)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "abs(x + y)",
+  "input": "|x| + |y|",
+  "tag": "identity",
+  "expectedText": "abs(x + y)",
+  "inputText": "abs(x) + abs(y)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "V/I",
+  "input": "R = V/I",
+  "tag": "identity",
+  "expectedText": "V / I",
+  "inputText": "V / I",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "sqrt(P/R)",
+  "input": "√P/√R",
+  "tag": "identity",
+  "expectedText": "sqrt(P / R)",
+  "inputText": "sqrt(P) / sqrt(R)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "sqrt(P/R)",
+  "input": "√(P/R)",
+  "tag": "identity",
+  "expectedText": "sqrt(P / R)",
+  "inputText": "sqrt(P / R)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "(a + b)^3",
+  "input": "a³ + 3a²b + 3ab² + b³",
+  "tag": "identity",
+  "expectedText": "(a + b)^3",
+  "inputText": "a^(3) + 3*a^(2)*b + 3*a*b^(2) + b^(3)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "(a + b)^3",
+  "input": "a³ + b³",
+  "tag": "identity",
+  "expectedText": "(a + b)^3",
+  "inputText": "a^(3) + b^(3)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "x^(1/2)",
+  "input": "√x",
+  "tag": "identity",
+  "expectedText": "x^(1 / 2)",
+  "inputText": "sqrt(x)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "x^(-1)",
+  "input": "1/x",
+  "tag": "identity",
+  "expectedText": "x^( - 1)",
+  "inputText": "1 / x",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "2^(x + 1)",
+  "input": "2·2^x",
+  "tag": "identity",
+  "expectedText": "2^(x + 1)",
+  "inputText": "2*2^x",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "2^(x + 1)",
+  "input": "2^x + 2",
+  "tag": "identity",
+  "expectedText": "2^(x + 1)",
+  "inputText": "2^x + 2",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "10^(log10(x))",
+  "input": "x",
+  "tag": "identity",
+  "expectedText": "10^(log10(x))",
+  "inputText": "x",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "atan(1)",
+  "input": "π/4",
+  "tag": "identity",
+  "expectedText": "atan(1)",
+  "inputText": "pi / 4",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "asin(x)",
+  "input": "acos(x)",
+  "tag": "identity",
+  "expectedText": "asin(x)",
+  "inputText": "acos(x)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "(1 + x)^(1/2)",
+  "input": "sqrt(1+x)",
+  "tag": "identity",
+  "expectedText": "(1 + x)^(1 / 2)",
+  "inputText": "sqrt(1 + x)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "x/(x + 1)",
+  "input": "1 - 1/(x+1)",
+  "tag": "identity",
+  "expectedText": "x / (x + 1)",
+  "inputText": "1 - 1 / (x + 1)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "1/(x - 1) - 1/(x + 1)",
+  "input": "2/(x²-1)",
+  "tag": "identity",
+  "expectedText": "1 / (x - 1) - 1 / (x + 1)",
+  "inputText": "2 / (x^(2) - 1)",
+  "verdict": "correct",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "1/(x - 1) + 1/(x + 1)",
+  "input": "2/(x²-1)",
+  "tag": "identity",
+  "expectedText": "1 / (x - 1) + 1 / (x + 1)",
+  "inputText": "2 / (x^(2) - 1)",
+  "verdict": "wrong",
+  "note": null
+ },
+ {
+  "form": "any",
+  "expected": "3*x^2*y",
+  "input": "3yx²",
+  "tag": "identity",
+  "expectedText": "3*x^2*y",
+  "inputText": "3*y*x^(2)",
+  "verdict": "correct",
+  "note": null
+ }
+]

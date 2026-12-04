@@ -1,0 +1,15 @@
+- Engine rescue loop has no cap yet (learner who keeps missing rescue problems stays in rescue) — fix at integration.
+- Input: caller must resolve nested typeByLevel and pass spec.level; matrix needs params.rows/cols; pattern "shown" needs params.pattern. Page must load vendor/katex/katex.min.css and src/input/input.css.
+- Input value shapes chosen: template with pattern array {form, boxes}; matrix boxes flat row by row; digits one box; worded answer = the string; interval union " U "; parts keys a,b,c. Checker must match these.
+- Input open issues: log key → log10(), ln → log() (math.js meaning) — checker normaliser must agree; boxes kind uses number pad (letters impossible); prefix chips wrap.
+- UI reads state.skills[id].mastered directly; engine should export masteredOf and UI switch to it. App imports src/check/index.js directly (won't start without it).
+- A3 fp-mult-div-mixed: step 3 kept when |result| > 1 vs map 'skip when less than 1' — differ for negatives; decide. fp-add/sub-mixed step 2 drop when no fraction changes (implicit).
+- A4.frac-to-recurring: template value {boxes:[whole, nonrep, rep]} with nonrep possibly "" — checker + input must allow empty middle box. (Accepted.)
+- A6.share is money: add params {money:true} (2 dp shown, trailing zero) — fix generator or checker treats trailing zero as correct-note.
+- Low-variety L1 levels (A4.frac-to-dec 11, recurring 8) — acceptable for MVP; consider widening ranges later.
+- Figures missing for later: fraction bars, pie charts, Venn diagrams, log axes, L-shaped prisms; pyramid height label crosses hidden edge.
+- CONFLICT: digits template — generator A10 uses boxes one digit each; input module made digits ONE box. Align input to generator (or adapt at integration).
+- Rounding helpers duplicated in A4.js (rhu, rsf) and A8.js (decStr, roundDp, roundSf, sform, exp10) — move to src/core/num.js and re-point imports.
+- A7.number-line has no figure yet (figure module now documents numberLine) — add.
+- A8.standard-form only one direction.
+- Checker: B12.rearrange must pass params {domain:'positive'}; generators must give concrete template patterns; graph-reading decimals need step. Fully-factored check misses some quartics. Host must serve .mjs as JavaScript.

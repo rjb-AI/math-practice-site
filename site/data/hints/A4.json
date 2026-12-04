@@ -1,0 +1,12 @@
+{
+  "A4.place-value": "Count places after the point: tenths, hundredths, thousandths. Digit ÷ 10, 100, 1000.",
+  "A4.order": "Give every number the same decimal places, then compare digit by digit from the left.",
+  "A4.frac-to-dec": "Scale the bottom to 10, 100 or 1000, or divide the top by the bottom.",
+  "A4.frac-to-recurring": "Divide top by bottom until a remainder repeats; dot the repeating block only.",
+  "A4.dec-to-frac": "Put the digits over 10, 100 or 1000 (one zero per decimal place), then simplify.",
+  "A4.recurring-to-frac": "Let x be the decimal; multiply by powers of 10 so the repeats cancel; subtract; solve.",
+  "A4.add-sub": "Line up the decimal points, fill gaps with zeros, then add or subtract column by column.",
+  "A4.multiply": "Multiply without the points, then give the answer as many decimal places as both had.",
+  "A4.divide": "Multiply both numbers by 10 or 100 until you divide by a whole number, then divide.",
+  "A4.round-dp": "Look at the next digit: 5 or more rounds up. Keep exactly the places asked, zeros too."
+}

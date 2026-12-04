@@ -1,0 +1,9 @@
+{
+  "A6.simplify-ratio": "Use the same units, clear decimals or fractions, then divide both by the HCF.",
+  "A6.ratio-fraction": "Add the parts for the whole; the fraction is that part over the total.",
+  "A6.share": "Find one part (amount ÷ parts it covers), then multiply by each ratio number.",
+  "A6.unit-rate": "Divide the amount you want per by the other amount; compare per-unit costs.",
+  "A6.proportion": "Cross-multiply: a/b = c/d means a × d = b × c, then solve for x.",
+  "A6.scale": "Real = map × n, map = real ÷ n (scale 1 : n). Then change units.",
+  "A6.direct-inverse": "Write y = kx or y = k/x (or with x²), find k from the pair, then use it."
+}

@@ -1,0 +1,8 @@
+{
+  "A2.divisibility": "2, 5, 10: last digit. 4: last two digits. 3, 9: digit sum. 6: both 2 and 3.",
+  "A2.list-factors": "Find factor pairs from 1 upwards until the pairs meet; list both numbers of each pair.",
+  "A2.prime-test": "Try dividing by each prime up to the square root. None divides? It is prime. 1 is not.",
+  "A2.prime-factorise": "Divide by the smallest prime again and again; count how many times each prime is used.",
+  "A2.hcf": "Factorise each number; multiply the primes they all share, each at its lowest power.",
+  "A2.lcm": "Factorise each number; multiply every prime that appears, each at its highest power."
+}

@@ -1,0 +1,11 @@
+{
+  "A5.convert": "Per cent means out of 100: divide by 100 to leave %, multiply by 100 to make a %.",
+  "A5.percent-of": "Change the % to a decimal (÷ 100), then multiply by the amount.",
+  "A5.as-percent": "Divide the part by the whole, then multiply by 100.",
+  "A5.multiplier": "Up by p%: × (1 + p/100). Down by p%: × (1 − p/100).",
+  "A5.percent-change": "Change ÷ original × 100. Always divide by the original value.",
+  "A5.reverse": "New = original × multiplier, so original = new ÷ multiplier.",
+  "A5.simple-interest": "Interest = amount × rate/100 × years. Change months to years (÷ 12) first.",
+  "A5.repeated-change": "Multiply by each change's multiplier in turn: amount × m₁ × m₂ × …",
+  "A5.percent-error": "Size of (measured − true) ÷ true value × 100."
+}

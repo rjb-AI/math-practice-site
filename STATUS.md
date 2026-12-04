@@ -2,7 +2,14 @@
 
 **Updated:** 2026-12-05
 
-## Where we are
+## MVP build (5 Dec 2026, round 1)
+- Plan: **lean MVP** (`plan/MVP Plan.md`); contract in `site/CONTRACT.md`; open items in `site/INTEGRATION-NOTES.md`.
+- Built: engine, answer checker (611 tests), keypads/inputs, figures (18 types), app screens, generators for **A1–A10 + F56 (90 sub-skills)**.
+- Checks: stress run passes; independent SymPy oracle agrees on every answer for all 11 topics; UI walk on the real site passes at 390×660 and 375×550.
+- Published privately: https://claude.ai/artifact/FXd7cUaptRnpeqUGTnKgXm
+- Agent runs used in build: 10.
+
+## Where we are (before the MVP decision)
 - Plans: **version 5.1** (v5 after 3 review cycles + the user's 5 decisions of 5 Dec 2026). Checks pass; A3 dry run re-run clean.
 - Batch: **0 (engine)**. Steps 1–3 done: workspace, host-check page (`hostcheck/`), published privately: https://claude.ai/artifact/WEPh8a1hW8spe31htMRgei
 - Known before testing: the artifact viewer refuses service workers, downloads and Web Share (platform rules), so offline use is expected to need the self-hosted copy (Netlify or similar). The host check confirms what Safari and the Claude app actually do.

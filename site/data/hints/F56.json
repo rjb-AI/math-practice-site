@@ -1,0 +1,7 @@
+{
+  "F56.product-rule": "Multiply the number of choices at each stage.",
+  "F56.factorial": "n! = n × (n−1) × … × 1, and 0! = 1; cancel the common part of a fraction.",
+  "F56.permutations": "Order matters: nPr = n × (n−1) × … (r numbers).",
+  "F56.combinations": "Order doesn't matter: nCr = nPr ÷ r!.",
+  "F56.repeats": "n! ÷ (count! for each repeated item)."
+}

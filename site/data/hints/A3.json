@@ -1,0 +1,17 @@
+{
+  "A3.equivalent": "Find what the known top or bottom was multiplied or divided by; do the same to the other.",
+  "A3.simplify": "Find the highest common factor of top and bottom, and divide both by it.",
+  "A3.improper-to-mixed": "Divide top by bottom: the answer is the whole part, the remainder goes over the bottom.",
+  "A3.mixed-to-improper": "Multiply the whole number by the bottom, add the top, keep the same bottom.",
+  "A3.reciprocal": "Write it as one fraction, then swap top and bottom. Keep the sign.",
+  "A3.common-denom": "Count up in multiples of the largest bottom until every other bottom divides in.",
+  "A3.compare": "Rewrite both over a common bottom; the bigger top is the bigger number.",
+  "A3.order": "Rewrite all over one common bottom, order by the tops, then write the originals.",
+  "A3.add-like": "Keep the bottom; add or subtract the tops left to right; simplify.",
+  "A3.add-unlike": "Change each fraction to the lowest common denominator, then work the tops; simplify.",
+  "A3.add-mixed": "Wholes, then fractions over a common bottom; carry or borrow 1 whole; simplify.",
+  "A3.multiply": "Make every number a fraction, multiply tops and bottoms (cancel first), simplify.",
+  "A3.divide": "Keep the first fraction, change ÷ to ×, flip the one you divide by, then multiply.",
+  "A3.of-amount": "Divide the amount by the bottom, multiply by the top. Reverse: ÷ top, × bottom.",
+  "A3.express-as-fraction": "Put both amounts in the same unit, write part over whole, simplify."
+}

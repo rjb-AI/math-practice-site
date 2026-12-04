@@ -1,0 +1,113 @@
+// Example specs for every figure type. Used by dev/figures.html and tests/figure/.
+export const EXAMPLES = {
+  numberLine: [
+    { type: 'numberLine', min: -8, max: 2, points: [{ value: -7, label: '−7' }, { value: -3, label: '−3' }, { value: 1, label: '1' }] },
+    { type: 'numberLine', min: -5, max: 5, intervals: [{ from: -2, to: 3, fromOpen: true, toOpen: false }] },
+    { type: 'numberLine', min: 0, max: 10, intervals: [{ from: 4, fromOpen: true }], points: [{ value: 4, label: 'x > 4', open: true, color: '#5AB0FF' }] },
+    { type: 'numberLine', min: -20, max: 20, step: 5, intervals: [{ to: -5, toOpen: false }] },
+  ],
+  angleAtPoint: [
+    { type: 'angleAtPoint', mode: 'point', angles: [{ size: 130 }, { size: 95 }, { size: 135, label: 'x' }] },
+    { type: 'angleAtPoint', mode: 'line', angles: [{ size: 48 }, { size: 90 }, { size: 42, label: 'y' }] },
+    { type: 'angleAtPoint', mode: 'cross', angle: 70, labels: ['70°', null, 'a', 'b'] },
+    { type: 'angleAtPoint', mode: 'single', angle: 235, label: '235°' },
+    { type: 'angleAtPoint', mode: 'single', angle: 38, rotate: 20 },
+  ],
+  parallelLines: [
+    { type: 'parallelLines', angle: 62, marks: [{ line: 1, pos: 'ur', label: '62°' }, { line: 2, pos: 'ur', label: 'x' }] },
+    { type: 'parallelLines', angle: 115, marks: [{ line: 1, pos: 'lr', label: '65°', value: 65 }, { line: 2, pos: 'ul', label: 'y' }] },
+    { type: 'parallelLines', angle: 50, tilt: 12, marks: [{ line: 1, pos: 'll', label: '3x + 10' }, { line: 2, pos: 'ul', label: '2x + 40' }] },
+  ],
+  triangle: [
+    { type: 'triangle', a: 7, b: 8, c: 9, labels: { a: '7 cm', b: '8 cm', c: '9 cm', A: 'x' } },
+    { type: 'triangle', A: 40, B: 75, c: 10, labels: { A: '40°', B: '75°', C: 'y' } },
+    { type: 'triangle', b: 6, c: 6, A: 40, labels: { A: '40°', B: 'x' }, ticks: { b: 1, c: 1 } },
+    { type: 'triangle', a: 12, b: 7, C: 118, labels: { a: '12 m', b: '7 m', C: '118°', c: 'x' }, names: ['P', 'Q', 'R'] },
+  ],
+  rightTriangle: [
+    { type: 'rightTriangle', base: 8, height: 6, labels: { base: '8 cm', height: '6 cm', hyp: 'x' } },
+    { type: 'rightTriangle', base: 12, hyp: 13, labels: { base: '12', hyp: '13', height: 'y' }, flip: true },
+    { type: 'rightTriangle', base: 10, height: 4.5, labels: { base: '10 m', angle: '24.2°', height: 'h' }, names: ['C', 'A', 'B'] },
+    { type: 'rightTriangle', base: 5, height: 9, angleAt: 'top', labels: { hyp: '10.3', angle: 'θ', base: '5' } },
+  ],
+  polygon: [
+    { type: 'polygon', regular: 6, sideLabels: ['5 cm'], angleLabels: ['x'] },
+    { type: 'polygon', points: [[0, 0], [7, 0], [8, 4], [2, 5]], angles: [68, 104, 86, 102].map(Number), angleLabels: ['68°', '104°', 'x', '102°'], names: ['A', 'B', 'C', 'D'] },
+    { type: 'polygon', regular: 5, exterior: [{ at: 1, label: 'e' }], angleLabels: [null, 'i'] },
+    { type: 'polygon', points: [[0, 0], [6, 0], [6, 2], [3, 2], [3, 5], [0, 5]], sideLabels: ['6', '2', '3', '3', '3', '5'] },
+  ],
+  circle: [
+    { type: 'circle', radius: 5, parts: [{ kind: 'radius', angle: 35, label: '5 cm' }] },
+    { type: 'circle', radius: 6, parts: [{ kind: 'sector', from: 20, to: 130, label: 'arc length?', angleLabel: '110°' }] },
+    { type: 'circle', radius: 4, parts: [{ kind: 'diameter', angle: 0, label: '8 cm' }, { kind: 'chord', from: 120, to: 220, label: 'chord' }, { kind: 'arc', from: 300, to: 350, label: 'arc', color: '#FFE066' }] },
+    { type: 'circle', radius: 4, points: { A: 200, B: 340, C: 100 }, parts: [{ kind: 'segment', from: 'A', to: 'C' }, { kind: 'segment', from: 'B', to: 'C' }, { kind: 'segment', from: 'A', to: 'O' }, { kind: 'segment', from: 'B', to: 'O' }, { kind: 'angle', at: 'O', from: 'A', to: 'B', label: '2x' }, { kind: 'angle', at: 'C', from: 'A', to: 'B', label: 'x' }] },
+    { type: 'circle', radius: 3, parts: [{ kind: 'tangentsFrom', angle: 0, distance: 7, pointLabel: 'P', label: '6.3 cm', join: true }] },
+    { type: 'circle', radius: 3, parts: [{ kind: 'tangent', at: 60, label: 'tangent' }] },
+  ],
+  compositeShape: [
+    { type: 'compositeShape', parts: [{ shape: 'rect', x: 0, y: 0, w: 10, h: 6 }, { shape: 'rect', x: 0, y: 6, w: 4, h: 4 }], dims: [{ from: [0, 0], to: [10, 0], label: '10 m' }, { from: [10, 0], to: [10, 6], label: '6 m' }, { from: [0, 0], to: [0, 10], label: '10 m', offset: 16 }, { from: [0, 10], to: [4, 10], label: '4 m' }] },
+    { type: 'compositeShape', parts: [{ shape: 'rect', x: 0, y: 0, w: 8, h: 5 }, { shape: 'semicircle', cx: 8, cy: 2.5, r: 2.5, dir: 'right' }], dividers: [[[8, 0], [8, 5]]], dims: [{ from: [0, 0], to: [8, 0], label: '8 cm' }, { from: [0, 0], to: [0, 5], label: '5 cm' }] },
+    { type: 'compositeShape', parts: [{ shape: 'rect', x: 0, y: 0, w: 12, h: 8 }, { shape: 'circle', cx: 6, cy: 4, r: 2.5, op: 'cut' }], dims: [{ from: [0, 0], to: [12, 0], label: '12 cm' }, { from: [12, 0], to: [12, 8], label: '8 cm' }], labels: [{ at: [6, 4], text: 'r = 2.5' }] },
+    { type: 'compositeShape', parts: [{ shape: 'rect', x: 0, y: 0, w: 9, h: 6 }, { shape: 'triangle', points: [[0, 6], [9, 6], [4.5, 9]] }, { shape: 'rect', x: 3.5, y: 0, w: 2, h: 3, op: 'cut' }], dims: [{ from: [0, 0], to: [0, 6], label: '6 m' }, { from: [9, 0], to: [0, 0], label: '9 m' }], notToScale: true },
+  ],
+  solid3d: [
+    { type: 'solid3d', solid: 'cuboid', width: 6, height: 4, depth: 5, labels: { width: '6 cm', height: '4 cm', depth: '5 cm' } },
+    { type: 'solid3d', solid: 'cuboid', width: 8, height: 3, depth: 4, labels: { width: '8', height: '3', depth: '4', diagonal: 'd' } },
+    { type: 'solid3d', solid: 'prism', section: [[0, 0], [6, 0], [3, 4]], length: 10, labels: { sides: ['6 cm'], length: '10 cm', altitude: '4 cm' } },
+    { type: 'solid3d', solid: 'cylinder', radius: 3, height: 7, labels: { radius: '3 cm', height: '7 cm' } },
+    { type: 'solid3d', solid: 'cone', radius: 4, height: 9, labels: { radius: '4', height: '9', slant: 'l' } },
+    { type: 'solid3d', solid: 'pyramid', width: 6, depth: 6, height: 7, labels: { width: '6 m', depth: '6 m', height: '7 m', slant: 's' } },
+    { type: 'solid3d', solid: 'sphere', radius: 5, labels: { radius: '5 cm' } },
+    { type: 'solid3d', solid: 'hemisphere', radius: 4, labels: { radius: '4 cm' } },
+  ],
+  grid: [
+    { type: 'grid', xMin: -5, xMax: 5, yMin: -5, yMax: 5, lines: [{ through: [[-2, -3], [2, 5]], label: 'y = 2x + 1' }], points: [{ x: -2, y: -3, label: '(−2, −3)' }, { x: 2, y: 5, label: '(2, 5)' }] },
+    { type: 'grid', xMin: -4, xMax: 6, yMin: -5, yMax: 8, curves: [{ fn: (x) => x * x - 2 * x - 3, label: 'y = x² − 2x − 3' }], points: [{ x: 1, y: -4, label: 'vertex' }] },
+    { type: 'grid', xMin: -6, xMax: 6, yMin: -6, yMax: 6, curves: [{ fn: (x) => 1 / (x - 1) + 2, label: 'y = 1/(x − 1) + 2' }], vlines: [{ x: 1, label: 'x = 1' }], hlines: [{ y: 2, label: 'y = 2' }] },
+    { type: 'grid', xMin: -6, xMax: 6, yMin: -6, yMax: 6, polygons: [{ points: [[1, -2], [4, -2], [4, 0]], label: 'A' }, { points: [[-2, 1], [-2, 4], [0, 4]], label: 'B', dashed: true }], lines: [{ m: 1, c: 0, label: 'y = x', dashed: true, color: '#FFE066' }] },
+    { type: 'grid', xMin: 0, xMax: 10, yMin: 0, yMax: 12, xStep: 1, yStep: 2, xLabel: 't (s)', yLabel: 'v (m/s)', style: 'frame', curves: [{ points: [[0, 0], [4, 8], [7, 8], [10, 0]] }], shade: [{ points: [[0, 0], [4, 8], [7, 8], [10, 0]], label: 'distance' }] },
+    { type: 'grid', xMin: -1, xMax: 4, yMin: -1, yMax: 9, xStep: 1, yStep: 1, curves: [{ fn: (x) => x * x, label: 'y = x²' }], segments: [{ from: [1, 1], to: [3, 9], label: 'chord', color: '#FFB347' }], points: [{ x: 1, y: 1 }, { x: 3, y: 9 }] },
+  ],
+  barChart: [
+    { type: 'barChart', categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], values: [12, 18, 9, 15, 21], yLabel: 'Faults logged' },
+    { type: 'barChart', categories: ['Bus', 'Car', 'Walk', 'Bike'], series: [{ name: 'Year 7', values: [8, 5, 12, 3] }, { name: 'Year 8', values: [6, 9, 7, 5] }], yLabel: 'Pupils', xLabel: 'Travel', showValues: false },
+    { type: 'barChart', categories: ['Pump A', 'Pump B', 'Motor C', 'Fan D', 'Valve E', 'Relay F'], values: [3.5, 7, 2, 5.5, 4, 6], yStep: 1, yLabel: 'Hours', showValues: true },
+  ],
+  histogram: [
+    { type: 'histogram', bins: [{ from: 0, to: 10, freq: 8 }, { from: 10, to: 15, freq: 12 }, { from: 15, to: 20, freq: 15 }, { from: 20, to: 40, freq: 10 }], xLabel: 'Time (min)' },
+    { type: 'histogram', bins: [{ from: 140, to: 150, freq: 4 }, { from: 150, to: 155, freq: 9 }, { from: 155, to: 160, freq: 14 }, { from: 160, to: 170, freq: 12 }, { from: 170, to: 190, freq: 6 }], xLabel: 'Height (cm)' },
+    { type: 'histogram', bins: [{ from: 0, to: 5, freq: 3 }, { from: 5, to: 10, freq: 7 }, { from: 10, to: 15, freq: 4 }], density: false, xLabel: 'Score' },
+  ],
+  boxPlot: [
+    { type: 'boxPlot', min: 12, q1: 18, median: 23, q3: 29, max: 41, xLabel: 'Age (years)' },
+    { type: 'boxPlot', plots: [{ name: 'Boys', min: 3, q1: 7, median: 10, q3: 14, max: 19 }, { name: 'Girls', min: 5, q1: 9, median: 11, q3: 13, max: 17 }], xLabel: 'Score' },
+    { type: 'boxPlot', min: 40, q1: 52, median: 55, q3: 61, max: 70, outliers: [88], showValues: true, xLabel: 'Load (kW)' },
+  ],
+  scatter: [
+    { type: 'scatter', points: [[2, 30], [3, 35], [4, 42], [5, 44], [6, 52], [7, 55], [8, 62], [9, 64]], bestFit: true, xLabel: 'Hours revised', yLabel: 'Mark' },
+    { type: 'scatter', points: [[10, 9], [15, 8], [20, 7.5], [25, 6], [30, 5.5], [35, 4], [40, 3.6]], xLabel: 'Temperature (°C)', yLabel: 'Heating cost' },
+    { type: 'scatter', points: [[1, 5], [2, 2], [3, 7], [4, 3], [5, 6], [6, 1], [7, 4]], xLabel: 'x', yLabel: 'y' },
+  ],
+  unitCircle: [
+    { type: 'unitCircle', angle: 150, showCoords: true, pointLabel: '(−√3/2, 1/2)' },
+    { type: 'unitCircle', angle: 225, referenceLabel: '45°', quadrants: true },
+    { type: 'unitCircle', angle: -60, angleLabel: '−60°', pointLabel: '(1/2, −√3/2)' },
+    { type: 'unitCircle', angle: 2 * Math.PI / 3, unit: 'rad', angleLabel: '2π/3', referenceLabel: 'π/3' },
+  ],
+  vectorDiagram: [
+    { type: 'vectorDiagram', vectors: [{ comp: [3, 1], label: 'a' }, { comp: [1, 3], label: 'b' }], resultant: { label: 'a + b' } },
+    { type: 'vectorDiagram', vectors: [{ comp: [4, -3], label: 'v' }], components: true },
+    { type: 'vectorDiagram', vectors: [{ comp: [-2, 4], label: 'p' }, { comp: [5, 1], label: 'q' }, { comp: [-1, -3], label: 'r' }], resultant: { label: 'p + q + r' } },
+  ],
+  phasorDiagram: [
+    { type: 'phasorDiagram', phasors: [{ mag: 10, angle: 0, label: 'V' }, { mag: 6, angle: -35, label: 'I' }] },
+    { type: 'phasorDiagram', phasors: [{ mag: 8, angle: 0, label: 'V_R' }, { mag: 6, angle: 90, label: 'V_L' }], sum: { label: 'V' } },
+    { type: 'phasorDiagram', phasors: [{ mag: 230, angle: 0, label: 'V₁' }, { mag: 230, angle: 120, label: 'V₂' }, { mag: 230, angle: -120, label: 'V₃', angleLabel: '−120°' }] },
+  ],
+  sineWave: [
+    { type: 'sineWave', waves: [{ amplitude: 5, period: 20, label: 'v' }], xLabel: 't (ms)', yLabel: 'v (V)' },
+    { type: 'sineWave', waves: [{ amplitude: 10, period: 20, label: 'v' }, { amplitude: 6, period: 20, phase: -60, label: 'i' }], xLabel: 't (ms)' },
+    { type: 'sineWave', xUnit: 'deg', waves: [{ amplitude: 1, label: 'sin x' }, { amplitude: 1, kind: 'cos', label: 'cos x' }], cycles: 1, xLabel: 'x' },
+    { type: 'sineWave', xUnit: 'rad', waves: [{ amplitude: 3, period: Math.PI, label: 'y = 3 sin 2x' }], tMax: 2 * Math.PI, xLabel: 'x' },
+  ],
+};

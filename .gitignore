@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 plan/work/out/a3.jsonl
 site/out/
+site/tests/**/shots*/

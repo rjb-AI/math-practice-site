@@ -1,0 +1,114 @@
+/* Page rules: dark only, #121212 on html and body, #FFFFFF text at full opacity, 20px root,
+   nothing sticky/fixed at the top (the input module's bottom keypad is the only fixed element), 48px targets. */
+html, body { background: #121212; color: #FFFFFF; margin: 0; }
+html { font-size: 20px; -webkit-text-size-adjust: 100%; }
+body { font-family: "Noto Sans", "DejaVu Sans", system-ui, Arial, sans-serif; line-height: 1.45; }
+* { box-sizing: border-box; }
+main { padding: 8px 16px 24px; max-width: 720px; margin: 0 auto; }
+h1 { font-size: 1.4rem; margin: 8px 0 12px; }
+h2 { font-size: 1.15rem; margin: 20px 0 8px; }
+p { margin: 6px 0; font-size: 1rem; }
+a { color: #5AB0FF; }
+b { font-weight: 700; }
+.big { font-size: 1.3rem; font-weight: 700; }
+.k { font-weight: 700; margin: 0; }
+.title { font-size: 1.2rem; margin-bottom: 8px; }
+
+/* cards */
+.card { border: 1px solid #FFFFFF; border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; background: #1A1A1A; }
+.card.frontier { border: 2px solid #5AB0FF; }
+.card.frontier .big { margin: 2px 0; }
+.card.error { border: 2px solid #FFB347; }
+.card.error .verdict { color: #FFB347; font-weight: 700; }
+.skeleton .sk-line { height: 20px; background: #2E2E2E; border-radius: 4px; margin: 10px 0; }
+.skeleton .sk-line.short { width: 60%; }
+
+/* progress bar */
+.bar { height: 14px; border: 1px solid #FFFFFF; border-radius: 7px; overflow: hidden; margin: 8px 0 4px; background: #121212; }
+.bar .fill { height: 100%; background: #5AB0FF; }
+
+/* buttons: 48px targets */
+.btn { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; min-height: 48px;
+  font: inherit; font-size: 1rem; color: #FFFFFF; background: #2A2A2A; border: 2px solid #FFFFFF; border-radius: 8px;
+  margin: 8px 0; padding: 6px 12px; text-decoration: none; cursor: pointer; }
+.btn.primary { background: #0A4A8A; border-color: #5AB0FF; font-weight: 700; }
+.btn.big { min-height: 64px; font-size: 1.2rem; }
+.btn.small { width: auto; display: inline-flex; margin: 6px 8px 6px 0; }
+.btn.danger { border-color: #FFB347; }
+.btn.sq { width: 56px; height: 56px; font-size: 1.3rem; margin: 0; }
+.btn:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid #FFE066; outline-offset: 2px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+
+/* jump links (top of long pages; they scroll away) */
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.jump a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 0 12px;
+  border: 1px solid #5AB0FF; border-radius: 24px; text-decoration: none; color: #FFFFFF; }
+
+/* session */
+.hdr { margin: 4px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.sub { margin: 0 0 8px; }
+.tagline { margin: 0 0 4px; }
+.tag { display: inline-block; border: 2px solid #FFFFFF; border-radius: 6px; padding: 0 8px; font-weight: 700; margin-left: 4px; }
+.tag.stretch { border-color: #FFE066; color: #FFE066; }
+.tag.review { border-color: #5AB0FF; color: #5AB0FF; }
+.tag.jump-test { border-color: #5AB0FF; color: #5AB0FF; }
+.tag.rescue { border-color: #FFB347; color: #FFB347; }
+.problem .prompt { font-size: 1.05rem; }
+.problem .katex { font-size: 1.15em; }
+.fig { display: flex; justify-content: center; margin: 8px 0; max-height: 220px; }
+.fig svg { max-width: 100%; max-height: 220px; height: auto; }
+.hintrow { margin: 0 0 8px; }
+.hint { border-left: 4px solid #5AB0FF; padding-left: 8px; }
+.answer-area { margin: 8px 0; }
+.inline-msg { min-height: 0; }
+.inline-msg:empty { display: none; }
+.your { margin: 4px 0; }
+.chips { display: flex; gap: 8px; margin: 6px 0 10px; }
+.chip { min-width: 48px; min-height: 48px; border: 1px solid #FFFFFF; border-radius: 24px; background: #2A2A2A; color: #FFFFFF; font: inherit; font-size: 1rem; }
+.chip.on { background: #0A4A8A; border: 2px solid #5AB0FF; font-weight: 700; }
+.foot { margin: 16px 0 8px; }
+.kp-spacer { height: 0; }
+
+/* feedback card: icon + word + colour */
+.fb { border: 2px solid #FFB347; border-radius: 8px; padding: 8px 12px; margin: 8px 0; background: #1A1A1A; }
+.fb .verdict { font-weight: 700; font-size: 1.1rem; margin: 0 0 4px; }
+.fb.ok { border-color: #5AB0FF; } .fb.ok .verdict { color: #5AB0FF; }
+.fb.near { border-color: #FFE066; } .fb.near .verdict { color: #FFE066; }
+.fb.bad { border-color: #FFB347; } .fb.bad .verdict { color: #FFB347; }
+.fb .event { font-weight: 700; }
+.side { display: flex; gap: 8px; margin: 8px 0; }
+.side > div { flex: 1; border: 1px solid #FFFFFF; border-radius: 6px; padding: 4px 8px; overflow-x: auto; }
+.solution { border-top: 1px solid #FFFFFF; margin-top: 8px; padding-top: 4px; overflow-x: auto; }
+.tex-fallback { font-family: monospace; }
+
+/* full problems */
+.steps { padding-left: 0; list-style: none; margin: 0 0 8px; }
+.done-step { border-left: 4px solid #5AB0FF; padding-left: 8px; margin: 4px 0; }
+.done-step.bad { border-left-color: #FFB347; }
+.step-prompt { margin: 8px 0 2px; }
+
+/* topics */
+details.group { border: 1px solid #FFFFFF; border-radius: 8px; margin: 0 0 10px; background: #1A1A1A; }
+details > summary { min-height: 48px; padding: 10px 12px; cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; align-items: center; font-weight: 700; }
+details .meta { font-weight: 400; }
+details.topic { border-top: 1px solid #555555; margin: 0 8px; }
+details.topic > summary { font-weight: 700; padding-left: 4px; }
+details.topic[open] { padding-bottom: 8px; }
+.subrow { border-top: 1px solid #3A3A3A; padding: 6px 4px; }
+.subrow .name { margin: 0; }
+.subrow .lv { margin: 2px 0; }
+.dots { color: #5AB0FF; letter-spacing: 2px; }
+a.row { display: flex; justify-content: space-between; gap: 8px; min-height: 48px; padding: 10px 12px; border-top: 1px solid #3A3A3A; color: #FFFFFF; text-decoration: none; }
+a.row .go { color: #5AB0FF; white-space: nowrap; }
+
+/* settings */
+.stepper { display: flex; align-items: center; gap: 16px; margin: 8px 0; }
+textarea.io { width: 100%; font: inherit; font-size: 1rem; color: #FFFFFF; background: #1A1A1A; border: 1px solid #FFFFFF; border-radius: 6px; padding: 8px; }
+section { margin-bottom: 12px; }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* hint button floats at the top right of the problem card; the prompt wraps around it */
+.problem .hintbtn { float: right; margin: 0 0 4px 10px; }
+.problem::after { content: ""; display: block; clear: both; }
+.tagline .tag { margin: 0 4px 0 0; }

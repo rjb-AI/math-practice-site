@@ -1,0 +1,14 @@
+{
+  "A8.powers": "The power says how many times to multiply the base by itself: 2⁵ = 2×2×2×2×2.",
+  "A8.neg-base": "(−3)² squares −3; −3² squares 3 then puts the minus in front.",
+  "A8.index-laws": "Multiply: add powers. Divide: subtract powers. Power of a power: multiply them.",
+  "A8.zero-neg-index": "Anything to the power 0 is 1; a negative power means 1 over the positive power.",
+  "A8.roots": "Find the number that, used twice (square) or three times (cube), makes it.",
+  "A8.surd-simplify": "Split off the largest square factor: √72 = √36 × √2 = 6√2.",
+  "A8.standard-form": "Write a × 10ⁿ with 1 ≤ a < 10; n counts the places the point moves.",
+  "A8.standard-form-calc": "× or ÷ the numbers and add or subtract the powers; then re-adjust to 1 ≤ a < 10.",
+  "A8.sig-figs": "Count from the first non-zero digit; round half up; keep place-holder zeros.",
+  "A8.estimate": "Round every number to 1 significant figure first, then work it out.",
+  "A8.bounds": "Add and subtract half the rounding unit; the top bound uses <, not ≤.",
+  "A8.tolerance": "Work out the percentage of the value, then subtract it and add it."
+}

@@ -1,0 +1,10 @@
+{
+  "A9.metric": "To a smaller unit, multiply; to a bigger unit, divide (10, 100 or 1000).",
+  "A9.area-units": "Square the length factor: 1 cm² = 100 mm², 1 m² = 10 000 cm².",
+  "A9.volume-units": "Cube the length factor: 1 m³ = 100³ = 1 000 000 cm³.",
+  "A9.si-prefix": "Replace the prefix by its power of 10: k = 10³, m = 10⁻³, µ = 10⁻⁶, n = 10⁻⁹.",
+  "A9.eng-notation": "Use a power of 10 that is a multiple of 3 so the number is from 1 to under 1000.",
+  "A9.time": "There are 60 minutes in an hour: minutes ÷ 60 = hours; hours × 60 = minutes.",
+  "A9.compound-measures": "Speed = distance ÷ time, density = mass ÷ volume, pressure = force ÷ area.",
+  "A9.unit-analysis": "Do the same × or ÷ to the units as to the numbers, then name the result."
+}

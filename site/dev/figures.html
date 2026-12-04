@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure gallery (dev)</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { background: #121212; color: #FFFFFF; margin: 0; font-size: 20px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 12px; }
+  h1 { font-size: 1.4rem; margin: 0.4em 0; }
+  h2 { font-size: 1.2rem; margin: 1.6em 0 0.4em; border-bottom: 1px solid #FFFFFF; padding-bottom: 4px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 18px; }
+  nav a, a { color: #5AB0FF; }
+  .card { border: 1px solid #555; border-radius: 10px; padding: 8px; margin: 12px 0; }
+  .fig { width: 100%; max-width: 520px; }
+  details { font-size: 16px; margin-top: 6px; }
+  pre { white-space: pre-wrap; font-size: 14px; color: #FFFFFF; }
+  .err { color: #FFB347; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Figure gallery</h1>
+  <p>Every figure type in <code>src/figure/</code>, rendered from <code>src/figure/examples.js</code>. Open a card's details for the screen-reader text and the spec.</p>
+  <nav id="jump" aria-label="Jump to figure type"></nav>
+  <div id="out"></div>
+  <p><a href="#top">Back to top</a></p>
+</main>
+<script type="module">
+  import { renderFigure, FIGURE_TYPES } from '../src/figure/index.js';
+  import { EXAMPLES } from '../src/figure/examples.js';
+  const out = document.getElementById('out'), nav = document.getElementById('jump');
+  document.body.id = 'top';
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  for (const type of FIGURE_TYPES) {
+    nav.insertAdjacentHTML('beforeend', `<a href="#${type}">${type}</a>`);
+    const sec = document.createElement('section'); sec.id = type; sec.innerHTML = `<h2>${type}</h2>`;
+    (EXAMPLES[type] || []).forEach((spec, i) => {
+      const card = document.createElement('div'); card.className = 'card'; card.dataset.type = type; card.dataset.index = i;
+      try {
+        const svg = renderFigure(spec);
+        const desc = new DOMParser().parseFromString(svg, 'image/svg+xml').querySelector('desc')?.textContent || '';
+        card.innerHTML = `<div class="fig">${svg}</div><details><summary>Description and spec</summary><p>${esc(desc)}</p><pre>${esc(JSON.stringify(spec, (k, v) => typeof v === 'function' ? String(v) : v, 1))}</pre></details>`;
+      } catch (e) { card.innerHTML = `<p class="err">${type} #${i}: ${esc(e.message)}</p>`; }
+      sec.appendChild(card);
+    });
+    out.appendChild(sec);
+  }
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

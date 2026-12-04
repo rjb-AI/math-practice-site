@@ -7,7 +7,7 @@ Product: the lean MVP in `../plan/MVP Plan.md` (read sections 2–4). Content so
 ## 1. Ground rules
 
 - Plain ES modules, no build step, no framework. Relative imports only (`./`, `../`), so the site runs from any static host (Claude artifact now, Netlify later). Node 22 runs the same files for tests.
-- No network at run time. Libraries live in `vendor/` (already there: `vendor/fraction.mjs`, `vendor/katex/`).
+- No network at run time. Libraries live in `vendor/` (already there: `vendor/fraction.js`, `vendor/katex/`).
 - **Exact arithmetic** in all generation logic: `src/core/num.js` (fraction.js) or integers. Floats only for display or measured values that the spec says are rounded.
 - **Determinism:** a problem is fully fixed by `(sub-skill id, version, level, seed)`. `draw` uses only the `rng` it is given; `build` is a pure function of `(level, inputs)`.
 - Page style (user's rules): dark only, `#121212` background set explicitly on html and body, text `#FFFFFF` at full opacity, root font 20px, nothing `position: sticky/fixed` at the top (the bottom keypad is the only fixed element), jump links on long pages, 48px keys/targets.
@@ -62,26 +62,30 @@ The checker compares the learner's input to `answer.value` under the resolved sp
 | Type | `value` | Notes / params |
 |---|---|---|
 | integer | `"12"`, `"-3"` | |
-| decimal | `"3.14"` | params `{dp: 2}` or `{sf: 3}` when the problem states rounding |
+| decimal | `"3.14"` | params `{dp: 2}` or `{sf: 3}` when the problem states rounding; the value keeps trailing zeros (`"2.10"`, `"10.0"`); money answers add `{money: true}` |
 | fraction | `"7/12"`, `"-7/12"`, `"3"` | spec `simplest: true` → form check |
 | mixed-number | `"2 3/4"`, `"-2 3/4"`, `"3/4"`, `"3"` | |
-| choice | `"<"` | params `{options: ["<","=",">"]}` if not in spec |
+| choice | `"<"`; multi-select: array of option strings in option order | params `{options: ["<","=",">"]}` if not in spec |
 | list | `["1/2","2/3"]` | spec says ordered/unordered and item type |
 | expression | math.js syntax `"x^2 + 3*x"` | spec `form`: factored / expanded / simplified / any-equivalent |
 | angle | `"35.5"` | degrees unless spec says radians; params `{dp}` |
 | complex | `"3+4j"` or `{"mod":"5","arg":"53.1"}` | |
 | interval | `"(2, inf)"`, `"[-1, 3)"` | |
 | point / vector | `["3","-1"]` | |
-| template | `{"boxes": ["15","12"]}` | params `{pattern: "2 _/12"}` |
+| template | `{"boxes": ["15","12"]}` | params `{pattern: "2 _/12"}`. Kinds: **digits** `{boxes: [one digit each]}`, hex upper case, params `{pattern: "digits(N)", base}`; **prefix** `{boxes: ["4.7", "m"]}` (micro = µ U+00B5); **standard form** `{boxes: [a, n]}`; recurring decimal `{boxes: [whole, nonrep, rep]}` (nonrep may be `""`) |
 | parts | `{"a": <value>, "b": <value>}` | spec gives each part's type |
 
 `answer.display` is the LaTeX shown when revealing the answer.
 
+**Spec resolution** (`specFor`): the sub-skill's spec for the level, merged with `answer.params`, plus `level`. If `params` contains `type`, it is the complete spec instead (full-problem steps with their own answer cell).
+
 ## 4. Checker API (`src/check/index.js`)
 
 ```js
-check(spec, expectedValue, input) → { verdict: 'correct' | 'correct-note' | 'right-value' | 'wrong', note?: string }
+check(spec, expectedValue, input) → Promise<{ verdict, note?, unreadable?, parts? }>   // await it (math.js loads lazily)
+prepare(spec) → Promise; checkSync(spec, expectedValue, input) → result                 // sync path after prepare
 ```
+`unreadable: true` → show the note, don't count the answer. `parts` gives a verdict per part. Specs from `specFor` carry `level` and `subskill` (switches on the "rounding/range is the skill" rulings). Expression input: `log` = base 10.
 `input` has the same shape as `value` (strings), produced by the input module. `right-value` = equal value, wrong form (e.g. not simplified); `note` is one short plain sentence ("Right value. Now simplify it."). Rulings from Topic Map §5 (extra decimal places, trailing zeros, angle ranges, etc.). Expression answers use a trimmed math.js build loaded lazily from `vendor/mathjs/` (only when an expression spec appears).
 
 ## 5. Input API (`src/input/index.js`)
@@ -89,14 +93,15 @@ check(spec, expectedValue, input) → { verdict: 'correct' | 'correct-note' | 'r
 ```js
 mountInput(container, spec, { onChange(value), onSubmit(value) }) → { getValue(), setValue(v), clear(), focus(), destroy() }
 ```
-Renders the answer boxes for the spec and the bottom keypad (fixed bottom, 48px keys, no system keyboard: `inputmode="none"` / readonly boxes). `getValue()` returns the `value` shape of §3.1 (strings), or `null` while incomplete. Reference layout: the mock-up in `/home/claude/scratch-design/mock.html` and Build Plan v5 §9 (simplify to the MVP: no graph input).
+Renders the answer boxes for the spec and the bottom keypad (fixed bottom, 48px keys, no system keyboard: `inputmode="none"` / readonly boxes). `getValue()` returns the `value` shape of §3.1 (strings), or `null` while incomplete. The caller passes a fully resolved spec (nested `typeByLevel` resolved) with `spec.level` set. Extra shapes (agreed with the input module): template with a pattern array → `{form, boxes}`; matrix → `boxes` flat, row by row (needs `params.rows/cols`); worded answer → the string itself; interval union → `" U "`; parts keys `a`, `b`, `c`. Keys `log` → `log10()`, `ln` → `log()` (math.js meaning). Reference layout: the mock-up in `/home/claude/scratch-design/mock.html` and Build Plan v5 §9 (simplify to the MVP: no graph input).
 
 ## 6. Engine API (`src/engine/index.js`, pure functions, no DOM)
 
 ```js
 createState() → state                                   // plain JSON, versioned {v: 1, ...}
 catalogFrom(skills, builtTopics) → catalog              // study order, topics, sub-skills, prerequisites, built flags
-recordAnswer(state, {subskill, level, correct, mode, kind, at}) → {state, events}   // events: level-up, mastered, jump-test-offered, rescue, review-scheduled
+recordAnswer(state, {subskill, level, correct, mode, kind, at, attempt?, session?}, catalog?) → {state, events}   // events: see src/engine/README.md
+serveItem, nextUp, testOutItems, sprintPool, recordSprint, setWeeklyTarget, masteredOf   // used by the UI; see src/engine/README.md; item kind may also be 'sprint'
 buildSession(state, catalog, {size = 20, now, rng, mode = 'train'}) → [{subskill, level, kind}]  // kind: frontier | review | stretch | jump-test | rescue
 frontier(state, catalog) → [{subskill, level}]
 weekly(state, now) → {target, gained}
@@ -110,17 +115,17 @@ Rules: MVP Plan §2 and §3 (5 of last 6 → level up; coasting detector 10 in a
 ```js
 renderFigure(spec) → SVG string (dark-mode colours, labels ≥ 16px, has <title> and <desc>)
 ```
-Spec types (MVP): `numberLine`, `angleAtPoint`, `parallelLines`, `triangle` (sides/angles labelled, roughly to scale), `rightTriangle`, `polygon`, `circle` (radius, chord, arc, sector, tangent), `compositeShape`, `solid3d` (prism, cylinder, cone, pyramid, sphere), `grid` (coordinate plane with points/lines/curves), `barChart`, `histogram`, `boxPlot`, `scatter`, `unitCircle`, `vectorDiagram`, `phasorDiagram`, `sineWave`. Each with a documented spec shape in `src/figure/README.md`. Impossible inputs throw a clear error.
+Spec types (MVP): `numberLine`, `angleAtPoint`, `parallelLines`, `triangle` (sides/angles labelled, roughly to scale), `rightTriangle`, `polygon`, `circle` (radius, chord, arc, sector, tangent), `compositeShape`, `solid3d` (prism, cylinder, cone, pyramid, sphere), `grid` (coordinate plane with points/lines/curves), `barChart`, `histogram`, `boxPlot`, `scatter`, `unitCircle`, `vectorDiagram`, `phasorDiagram`, `sineWave`. Each with a documented spec shape in `src/figure/README.md`. Impossible inputs throw a clear error. Figures need a container at least 340px wide so labels stay at 16px or more; labels carry a thin `#121212` outline, so place figures on the page background.
 
 ## 8. UI (app agent)
 
-Screens: Home (Train, Free practice, Fluency sprint, Full problems, Topics, Settings, weekly target, frontier), Session (one problem at a time, keypad at bottom, feedback card, worked solution on reveal, stuck rescue, stretch label), Topics list (status per sub-skill: levels gained), Settings (weekly target, export/import progress). Hash routes `#home`, `#train`, `#practice`, `#topics`, `#settings`. KaTeX from `vendor/katex/`. The UI only calls the APIs in §4–7 and `src/gen/index.js`; until a module exists, code against the documented API.
+Screens: Home (Train, Free practice, Fluency sprint, Full problems, Topics, Settings, weekly target, frontier), Session (one problem at a time, keypad at bottom, feedback card, worked solution on reveal, stuck rescue, stretch label), Topics list (status per sub-skill: levels gained), Settings (weekly target, export/import progress). Hash routes `#home`, `#train`, `#practice`, `#sprint`, `#full`, `#topics`, `#settings`. KaTeX from `vendor/katex/`. The UI only calls the APIs in §4–7 and `src/gen/index.js`; until a module exists, code against the documented API.
 
 ## 9. Tests
 
 - Generators: `node tools/stress.mjs <Topic> --seeds=1000` must print `ALL CONTRACT CHECKS PASS`. It writes `out/<Topic>.jsonl`.
 - Oracle: `python3 oracle/run.py <Topic>` reads `out/<Topic>.jsonl`, recomputes every answer from `inputs` with SymPy, prints disagreements; must be 0.
-- Each module: `node --test tests/<area>/` with node's built-in test runner.
+- Each module: `node --test tests/<area>/*.test.mjs` with node's built-in test runner.
 
 ## 10. Report back
 

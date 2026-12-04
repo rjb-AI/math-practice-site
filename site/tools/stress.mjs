@@ -52,7 +52,7 @@ for (const t of topics) {
       } catch (e) { fail(`${pid}: threw ${e.message}`); }
     }
   }
-  out.end();
+  await new Promise((r) => out.end(r));
 }
 console.log(fails ? `${fails} FAILURES` : 'ALL CONTRACT CHECKS PASS');
 process.exit(fails ? 1 : 0);

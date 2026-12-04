@@ -1,0 +1,10 @@
+{
+  "A1.place-value": "Count places from the right: units, tens, hundreds… The digit is worth digit × that place.",
+  "A1.round-whole": "Look at the digit just right of the place you round to: 5 or more rounds up.",
+  "A1.add": "Line up the columns. Add from the units; if a column makes 10 or more, carry 1 left.",
+  "A1.subtract": "Line up the columns. Subtract from the units; if the top digit is smaller, borrow 1.",
+  "A1.times-tables": "Use the table fact; for a missing factor, divide the product by the factor you know.",
+  "A1.long-mult": "Multiply by each digit of the second number (add place zeros), then add the rows.",
+  "A1.long-div": "Divide digit by digit from the left, carrying each remainder into the next digit.",
+  "A1.order-ops": "Brackets, then powers, then × and ÷ left to right, then + and − left to right."
+}

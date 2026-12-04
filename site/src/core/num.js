@@ -1,5 +1,5 @@
 // Exact rational helpers shared by every generator. Never use floating point for generation logic.
-import Fr from '../../vendor/fraction.mjs';
+import Fr from '../../vendor/fraction.js';
 export { Fr };
 export const MINUS = '−';
 export const F = (a, b) => (b === undefined ? new Fr(a) : new Fr(a, b));
