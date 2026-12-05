@@ -2,6 +2,12 @@
 
 **Updated:** 2026-12-05
 
+## MVP status (5 Dec 2026, after Algebra release)
+- **R0 + R1 done:** A1–A10, F56, B11–B22 = **165 of 434 sub-skills**, published (version "Algebra release").
+- 3 test-and-fix rounds done (qa/round1–3); Algebra integration in qa/algebra-release.md.
+- All 23 topics: stress pass, SymPy oracle agrees, keypad round trip 100%.
+- Next: R2 (Geometry D + Trigonometry E, 125 sub-skills, figures ready). Leftovers: B12.rearrange variety, √ template wraps at phone width, point answer echoed without brackets, offline reload (needs self-hosting).
+
 ## MVP build (5 Dec 2026, round 1)
 - Plan: **lean MVP** (`plan/MVP Plan.md`); contract in `site/CONTRACT.md`; open items in `site/INTEGRATION-NOTES.md`.
 - Built: engine, answer checker (611 tests), keypads/inputs, figures (18 types), app screens, generators for **A1–A10 + F56 (90 sub-skills)**.
