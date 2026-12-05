@@ -68,21 +68,31 @@ async function run(view, s) {
   if (s.step >= fp.steps.length) return finishScreen(view, s);
 
   const st = fp.steps[s.step];
+  if (s.results[s.step]) { // back from "Drill this step": the step is already finished, so show it done (R2-10)
+    const r = s.results[s.step];
+    view.append(h('p.step-prompt', h('b', `Step ${s.step + 1} of ${fp.steps.length}. `), h('span', { html: mathHTML(st.prompt) })),
+      h(`div.card.fb.${r.firstTry ? 'ok' : 'bad'}`, h('p.verdict', r.firstTry ? '✓ Right first try' : r.solved ? '✓ Right on the second try' : '✗ Not solved'),
+        h('p', 'Answer: ', h('span', { html: st.answer.display ? texHTML(st.answer.display) : valueText(st.answer.value, st.spec) })),
+        h('button.btn.primary', { onclick: () => { s.step++; run(view, s); } }, s.step + 1 < fp.steps.length ? 'Next step' : 'See the answer')),
+      h('div.foot', h('button.btn', { onclick: () => { delete ctx.active.full; location.hash = '#full?list=1'; } }, 'Leave this problem')));
+    return;
+  }
   const area = h('div.answer-area'), fbEl = h('div.fbwrap', { 'aria-live': 'polite' }), spacer = h('div.kp-spacer');
+  const stepP = h('p.step-prompt', h('b', `Step ${s.step + 1} of ${fp.steps.length}. `), h('span', { html: mathHTML(st.prompt) }));
   view.append(
-    h('p.step-prompt', h('b', `Step ${s.step + 1} of ${fp.steps.length}. `), h('span', { html: mathHTML(st.prompt) })),
+    stepP,
     h('p.sub', `Drills: ${subName(st.subskill)}`),
     area, fbEl,
     h('div.foot', h('button.btn', { onclick: () => { delete ctx.active.full; location.hash = '#full?list=1'; } }, 'Leave this problem')),
     spacer);
   const ans = askAnswer(area, fbEl, {
-    spec: st.spec, answer: st.answer, tries: 2, spacer,
+    spec: st.spec, answer: st.answer, tries: 2, spacer, summary: st.prompt, promptEl: stepP,
     nextLabel: s.step + 1 < fp.steps.length ? 'Next step' : 'See the answer',
     onAttempt: (r) => {
       try { record({ subskill: st.subskill, level: fp.level, correct: r.solved, mode: 'full', kind: 'step', attempt: r.attempts, fullProblem: fp.id }); }
       catch (e) { console.warn('recordAnswer failed', e); }
       if (!r.final) return {};
-      s.results[s.step] = r;
+      if (!s.results[s.step]) s.results[s.step] = r; // the first final result stands: re-asking after a drill can't overwrite it (R2-10)
       if (r.firstTry) return {};
       return {
         lines: [r.solved ? 'Right on the second try. A quick drill would make this step solid.' : 'This step drills one sub-skill. Practise it, then come back to this problem.'],

@@ -80,7 +80,8 @@ const gFactorial = {
     if (x.kind === 'ratio') {
       const v = fact(x.n) / fact(x.m); const k = x.n - x.m;
       return { prompt: `Work out \\(\\dfrac{${x.n}!}{${x.m}!}\\)`, answer: ans(S(v), T(v)),
-        solution: fin([`\\(${x.n}! = ${prodTex(x.n, k)} \\times ${x.m}!\\), so the \\(${x.m}!\\) cancels`, `\\(${prodTex(x.n, k)} = ${T(v)}\\)`], T(v)) };
+        solution: fin(k === 1 ? [`\\(${x.n}! = ${x.n} \\times ${x.m}!\\), so the \\(${x.m}!\\) cancels and leaves \\(${x.n}\\)`]
+          : [`\\(${x.n}! = ${prodTex(x.n, k)} \\times ${x.m}!\\), so the \\(${x.m}!\\) cancels`, `\\(${prodTex(x.n, k)} = ${T(v)}\\)`], T(v)) };
     }
     const v = fact(x.n) / (fact(x.a) * fact(x.b));
     return { prompt: `Work out \\(\\dfrac{${x.n}!}{${x.a}! \\times ${x.b}!}\\)`, answer: ans(S(v), T(v)),

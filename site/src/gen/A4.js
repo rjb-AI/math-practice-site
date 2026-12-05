@@ -1,7 +1,7 @@
 // A4 Decimals — generators (Topic Map v5.1 §A4). No calculator. No negatives.
 // Also exports the exact-decimal helpers used by A5.js and A6.js (one shared round-half-up).
 import { int, choose, pick } from '../core/rng.js';
-import { F, Fr, gcd, key, texQ, roundDp, roundSf, moneyAnswer } from '../core/num.js';
+import { F, Fr, gcd, key, texQ, roundDp, roundSf, moneyAnswer, exactKey } from '../core/num.js';
 
 // ------------------------------------------------------------------ exact decimal helpers
 const P10 = (k) => 10n ** BigInt(k);
@@ -221,8 +221,8 @@ const gRecFrac = {
       answer: { value: key(ans), display: texQ(ans) },
       solution: [
         `Let ${tx(`x = ${disp}`)}. The block has ${p} digit${p > 1 ? 's' : ''}${n ? `, after ${n} digit${n > 1 ? 's' : ''} that do${n > 1 ? '' : 'es'} not repeat` : ''}.`,
-        `Subtract so the repeats cancel: ${tx(`${mx(n + p)} - ${mx(n)} = ${A} - ${Bv}`)}, so ${tx(`${nt(String(K))}x = ${nt(String(A - Bv))}`)}`,
-        `${tx(`x = \\frac{${nt(String(A - Bv))}}{${nt(String(K))}} = ${texQ(ans)}`)}`,
+        `Subtract so the repeats cancel: ${tx(`${mx(n + p)} - ${mx(n)} = ${recTex({ whole: nt(String(A)), nonrep: '', rep: inp.rep })} - ${recTex({ whole: nt(String(Bv)), nonrep: '', rep: inp.rep })} = ${nt(String(A - Bv))}`)}, so ${tx(`${nt(String(K))}x = ${nt(String(A - Bv))}`)}`,
+        `${tx(`x = \\frac{${nt(String(A - Bv))}}{${nt(String(K))}}${ans.n === A - Bv ? '' : ` = ${texQ(ans)}`}`)}`,
         `Answer: ${tx(texQ(ans))}`],
     };
   },
@@ -357,7 +357,7 @@ const gDiv = {
     sol.push(`Answer: ${tx(nt(v))}`);
     return {
       prompt: prompt + (exact ? '' : ' Give your answer to 2 decimal places.'),
-      answer: exact ? { value: v, display: nt(v) } : { value: v, display: nt(v), params: { dp: 2 } },
+      answer: exact ? { value: v, display: nt(v) } : { value: v, display: nt(v), params: { dp: 2, exact: exactKey(qv) } },
       solution: sol,
     };
   },
@@ -383,7 +383,7 @@ const gRound = {
     const lead = inp.context === null || inp.context === undefined ? '' : RD_CTX[inp.context].replace('{x}', tx(nt(inp.number))) + ' ';
     return {
       prompt: `${lead}Round ${lead ? 'this reading' : tx(nt(inp.number))} to ${inp.dp} decimal place${inp.dp > 1 ? 's' : ''}.`,
-      answer: { value: v, display: nt(v), params: { dp: inp.dp } },
+      answer: { value: v, display: nt(v), params: { dp: inp.dp, exact: inp.number } },
       solution: [
         `Look at decimal place ${inp.dp + 1}, the digit after the last one you keep: it is ${nextD}.`,
         nextD >= 5 ? `${nextD} is 5 or more, so round up (carry if a 9 becomes 10).` : `${nextD} is less than 5, so keep the digits you have.`,
@@ -415,7 +415,7 @@ export const fullProblems = {
     },
     build(L, inp) {
       const qv = Q(inp.budget).div(Q(inp.price)); const nItems = qv.floor(); const cost = nItems.mul(Q(inp.price)); const change = Q(inp.budget).sub(cost);
-      const exact = L <= 2; const s1 = exact ? { value: dstr(qv), display: nt(dstr(qv)) } : { value: rhu(qv, 2), display: nt(rhu(qv, 2)), params: { dp: 2 } };
+      const exact = L <= 2; const s1 = exact ? { value: dstr(qv), display: nt(dstr(qv)) } : { value: rhu(qv, 2), display: nt(rhu(qv, 2)), params: { dp: 2, exact: exactKey(qv) } };
       const n = dstr(nItems);
       return {
         prompt: `${inp.item[0].toUpperCase() + inp.item.slice(1)} cost ${money(inp.price)} each. How many can you buy with £${inp.budget}, and what change is left?`,

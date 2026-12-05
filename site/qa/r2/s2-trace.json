@@ -1,0 +1,944 @@
+{
+ "tt": [
+  {
+   "n": 0,
+   "hdr": "Test out of A1·1 of 6",
+   "sub": "A1 · Long multiplication · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 5 9 8 4 4 8"
+    }
+   ],
+   "sub_id": "A1.long-mult",
+   "level": 3,
+   "kind": "test-out",
+   "prompt": "Work out \\(662 \\times 904\\).",
+   "value": "598448",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s2-testout-00.png"
+  },
+  {
+   "n": 1,
+   "hdr": "Test out of A1·2 of 6",
+   "sub": "A1 · Long multiplication · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 2 7 5 7 7 2"
+    }
+   ],
+   "sub_id": "A1.long-mult",
+   "level": 3,
+   "kind": "test-out",
+   "prompt": "Work out \\(804 \\times 343\\).",
+   "value": "275772",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 2,
+   "hdr": "Test out of A1·3 of 6",
+   "sub": "A1 · Long division with remainders · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 4 5 0 3 [box2] 1"
+    }
+   ],
+   "sub_id": "A1.long-div",
+   "level": 3,
+   "kind": "test-out",
+   "prompt": "Work out \\(13\\,510 \\div 3\\). Give the answer as a quotient and a remainder.",
+   "value": {
+    "boxes": [
+     "4503",
+     "1"
+    ]
+   },
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 3,
+   "hdr": "Test out of A1·4 of 6",
+   "sub": "A1 · Long division with remainders · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 2 1 0 5 7 [box2] 2"
+    }
+   ],
+   "sub_id": "A1.long-div",
+   "level": 3,
+   "kind": "test-out",
+   "prompt": "Work out \\(63\\,173 \\div 3\\). Give the answer as a quotient and a remainder.",
+   "value": {
+    "boxes": [
+     "21057",
+     "2"
+    ]
+   },
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 4,
+   "hdr": "Test out of A1·5 of 6",
+   "sub": "A1 · Order of operations (BIDMAS) · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] − 2"
+    }
+   ],
+   "sub_id": "A1.order-ops",
+   "level": 3,
+   "kind": "test-out",
+   "prompt": "Work out \\(-5^{2} + 23\\).",
+   "value": "-2",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 5,
+   "hdr": "Test out of A1·6 of 6",
+   "sub": "A1 · Order of operations (BIDMAS) · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 2 9"
+    }
+   ],
+   "sub_id": "A1.order-ops",
+   "level": 3,
+   "kind": "test-out",
+   "prompt": "Work out \\(4^{3} - 5 \\times 7\\).",
+   "value": "29",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  }
+ ],
+ "trace": [
+  {
+   "n": 0,
+   "hdr": "Train·1 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 4",
+   "tag": "",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 6 0 0 0 1"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on."
+     ],
+     "notes": [],
+     "tokens": "[box1] 6 0 0 0 1"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 4,
+   "kind": "frontier",
+   "prompt": "A cable drum holds \\(4\\,967\\,528\\) mm of wire. What is the digit \\(6\\) in \\(4\\,967\\,528\\) worth?",
+   "value": "60000",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 296,
+    "docH": 1006
+   },
+   "shot": "s2-00.png"
+  },
+  {
+   "n": 1,
+   "hdr": "Train·2 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 4",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 8 0 0 0 0 1"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on."
+     ],
+     "notes": [],
+     "tokens": "[box1] 8 0 0 0 0 1"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 4,
+   "kind": "rescue",
+   "prompt": "A town has \\(807\\,412\\) people. What is the digit \\(8\\) in \\(807\\,412\\) worth?",
+   "value": "800000",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 331,
+    "docH": 1041
+   },
+   "shot": "s2-01.png"
+  },
+  {
+   "n": 2,
+   "hdr": "Train·3 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 4",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 1 0 0 0 0 1"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on.",
+      "This one keeps catching you. Short detour first: 3 problems on Value of a digit (the 7 in 3 742 is worth 700) (Level 3), then straight back."
+     ],
+     "notes": [],
+     "tokens": "[box1] 1 0 0 0 0 1"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 4,
+   "kind": "rescue",
+   "prompt": "A cable drum holds \\(106\\,423\\) mm of wire. What is the digit \\(1\\) in \\(106\\,423\\) worth?",
+   "value": "100000",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 362,
+    "docH": 1223
+   },
+   "shot": "s2-02.png"
+  },
+  {
+   "n": 3,
+   "hdr": "Train·4 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 3",
+   "tag": "Detour A quick drill on a building block, then straight back.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 1"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 3,
+   "kind": "rescue",
+   "prompt": "What is the value of the digit \\(1\\) in \\(5\\,051\\)?",
+   "value": "1",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s2-03.png"
+  },
+  {
+   "n": 4,
+   "hdr": "Train·5 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 3",
+   "tag": "Detour A quick drill on a building block, then straight back.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 9 0 0"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 3,
+   "kind": "rescue",
+   "prompt": "What is the value of the digit \\(9\\) in \\(8\\,904\\)?",
+   "value": "900",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s2-04.png"
+  },
+  {
+   "n": 5,
+   "hdr": "Train·6 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 3",
+   "tag": "Detour A quick drill on a building block, then straight back.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Detour done. Back to Value of a digit (the 7 in 3 742 is worth 700)."
+     ],
+     "notes": [],
+     "tokens": "[box1] 8 0"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 3,
+   "kind": "rescue",
+   "prompt": "What is the value of the digit \\(8\\) in \\(90\\,782\\)?",
+   "value": "80",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s2-05.png"
+  },
+  {
+   "n": 6,
+   "hdr": "Train·7 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 4",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 6 1"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Read the worked solution above. We’ll move on for now; this one comes back in review tomorrow."
+     ],
+     "notes": [],
+     "tokens": "[box1] 6 1"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 4,
+   "kind": "rescue",
+   "prompt": "A town has \\(5\\,473\\,169\\) people. What is the digit \\(6\\) in \\(5\\,473\\,169\\) worth?",
+   "value": "60",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 331,
+    "docH": 1041
+   },
+   "shot": "s2-06.png"
+  },
+  {
+   "n": 7,
+   "hdr": "Train·8 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 4",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 7 8 1 5 0 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 4,
+   "kind": "frontier",
+   "prompt": "A cable is \\(781\\,477\\) m long. Round \\(781\\,477\\) to the nearest \\(100\\).",
+   "value": "781500",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 8,
+   "hdr": "Train·9 of 20",
+   "sub": "A1 · Column addition with carrying · Level 4",
+   "tag": "",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 9 6 4 6"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on."
+     ],
+     "notes": [],
+     "tokens": "[box1] 9 6 4 6"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 4,
+   "kind": "frontier",
+   "prompt": "A site uses \\(7\\,901\\) m of cable on Monday, \\(1\\,149\\) m on Tuesday and \\(595\\) m on Wednesday. How many metres in total?",
+   "value": "9645",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 326,
+    "docH": 1103
+   },
+   "shot": "s2-08.png"
+  },
+  {
+   "n": 9,
+   "hdr": "Train·10 of 20",
+   "sub": "A1 · Column addition with carrying · Level 4",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Back on track."
+     ],
+     "notes": [],
+     "tokens": "[box1] 1 6 8 7 1"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 4,
+   "kind": "rescue",
+   "prompt": "A store has \\(8\\,519\\) bolts, \\(7\\,734\\) nuts and \\(618\\) washers. How many items is that in total?",
+   "value": "16871",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s2-09.png"
+  },
+  {
+   "n": 10,
+   "hdr": "Train·11 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 4",
+   "tag": "",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 8"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on."
+     ],
+     "notes": [],
+     "tokens": "[box1] 8"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 4,
+   "kind": "frontier",
+   "prompt": "A meter reads \\(4\\,530\\,447\\) units. What is the digit \\(7\\) in \\(4\\,530\\,447\\) worth?",
+   "value": "7",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 265,
+    "docH": 946
+   },
+   "shot": "s2-10.png"
+  },
+  {
+   "n": 11,
+   "hdr": "Train·12 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 4",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Back on track."
+     ],
+     "notes": [],
+     "tokens": "[box1] 6 0"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 4,
+   "kind": "rescue",
+   "prompt": "A meter reads \\(718\\,463\\) units. What is the digit \\(6\\) in \\(718\\,463\\) worth?",
+   "value": "60",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s2-11.png"
+  },
+  {
+   "n": 12,
+   "hdr": "Train·13 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 4",
+   "tag": "",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 5 7 0 0 1"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on."
+     ],
+     "notes": [],
+     "tokens": "[box1] 5 7 0 0 1"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 4,
+   "kind": "frontier",
+   "prompt": "A cable is \\(57\\,109\\) m long. Round \\(57\\,109\\) to the nearest \\(1\\,000\\).",
+   "value": "57000",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 265,
+    "docH": 975
+   },
+   "shot": "s2-12.png"
+  },
+  {
+   "n": 13,
+   "hdr": "Train·14 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 4",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Back on track."
+     ],
+     "notes": [],
+     "tokens": "[box1] 6 0 0 0 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 4,
+   "kind": "rescue",
+   "prompt": "A tank holds \\(59\\,751\\) litres. Round \\(59\\,751\\) to the nearest \\(1\\,000\\).",
+   "value": "60000",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s2-13.png"
+  },
+  {
+   "n": 14,
+   "hdr": "Train·15 of 20",
+   "sub": "A1 · Column subtraction with borrowing · Level 4",
+   "tag": "Preview A first look at the next sub-skill. Mistakes here don’t count against you.",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 5 0 7 8"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 5 0 7 8"
+    }
+   ],
+   "sub_id": "A1.subtract",
+   "level": 4,
+   "kind": "stretch",
+   "prompt": "A store has \\(8\\,405\\) bolts. It sells \\(2\\,589\\) and then \\(739\\) more. How many are left?",
+   "value": "5077",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 360,
+    "docH": 1405
+   },
+   "shot": "s2-14.png"
+  },
+  {
+   "n": 15,
+   "hdr": "Train·16 of 20",
+   "sub": "A1 · Column addition with carrying · Level 4",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 1 5 7 9 6"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 4,
+   "kind": "frontier",
+   "prompt": "A store has \\(9\\,392\\) bolts, \\(5\\,828\\) nuts and \\(576\\) washers. How many items is that in total?",
+   "value": "15796",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 16,
+   "hdr": "Train·17 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 4",
+   "tag": "",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 2"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on."
+     ],
+     "notes": [],
+     "tokens": "[box1] 2"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 4,
+   "kind": "frontier",
+   "prompt": "A town has \\(244\\,071\\) people. What is the digit \\(1\\) in \\(244\\,071\\) worth?",
+   "value": "1",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 265,
+    "docH": 946
+   },
+   "shot": "s2-16.png"
+  },
+  {
+   "n": 17,
+   "hdr": "Train·18 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 4",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Back on track."
+     ],
+     "notes": [],
+     "tokens": "[box1] 7 0 0"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 4,
+   "kind": "rescue",
+   "prompt": "A town has \\(152\\,796\\) people. What is the digit \\(7\\) in \\(152\\,796\\) worth?",
+   "value": "700",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s2-17.png"
+  },
+  {
+   "n": 18,
+   "hdr": "Train·19 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 4",
+   "tag": "",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 6 6 1 1 4 1"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on."
+     ],
+     "notes": [],
+     "tokens": "[box1] 6 6 1 1 4 1"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 4,
+   "kind": "frontier",
+   "prompt": "A crowd of \\(661\\,135\\) people attends a match. Round \\(661\\,135\\) to the nearest \\(10\\).",
+   "value": "661140",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 296,
+    "docH": 1006
+   },
+   "shot": "s2-18.png"
+  },
+  {
+   "n": 19,
+   "hdr": "Train·20 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 4",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Back on track."
+     ],
+     "notes": [],
+     "tokens": "[box1] 9 6 0 0 0 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 4,
+   "kind": "rescue",
+   "prompt": "A crowd of \\(959\\,833\\) people attends a match. Round \\(959\\,833\\) to the nearest \\(1\\,000\\).",
+   "value": "960000",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s2-19.png"
+  }
+ ],
+ "summary": "Session done\n\n0 levels gained\n\nAccuracy: 10 of 20 right first try (50%)\n\nWeekly target: 0 of 8 levels this week\n\nNext: A1 Whole-number operations · Value of a digit (the 7 in 3 742 is worth 700) · Level 4\n\nTrain again\nHome",
+ "errors": []
+}

@@ -1,0 +1,1030 @@
+[
+ {
+  "W": 390,
+  "sub": "A3.add-mixed",
+  "lv": 3,
+  "prompt": "Work out \\(4\\tfrac{5}{12} + 7\\tfrac{10}{11}\\). Give your answer as a mixed number.",
+  "value": "12 43/132",
+  "geo": {
+   "padTop": 355,
+   "promptTop": 129,
+   "promptBottom": 220,
+   "promptVisible": true,
+   "boxes": 3,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 119,
+   "hscroll": false,
+   "answerArea": "0 ▾ 7 8 9 ⌫ 4 5 6 ± 1 2 3 ↓ ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 513,
+   "solTop": 212,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 1 2 [box2] 4 3 [box3] 1 3 3",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A3.order",
+  "lv": 2,
+  "prompt": "Put these in order, smallest first: \\(\\frac{1}{2}, \\frac{3}{7}, \\frac{1}{9}\\)",
+  "value": [
+   "1/9",
+   "3/7",
+   "1/2"
+  ],
+  "geo": {
+   "padTop": 355,
+   "promptTop": 211,
+   "promptBottom": 272,
+   "promptVisible": true,
+   "boxes": 3,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 37,
+   "hscroll": false,
+   "answerArea": "1. 0 2. 3. ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 46,
+   "btnBottom": 490,
+   "solTop": 249,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] a/b 1 → 9 → [box2] a/b 3 → 7 → [box3] a/b 1 → 3 →",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A6.share",
+  "lv": 2,
+  "prompt": "£91 is shared between Gus, Ivan and Ella in the ratio \\(7 : 5 : 1\\). Work out each person's share in £, in the order Gus, Ivan and Ella.",
+  "value": [
+   "49.00",
+   "35.00",
+   "7.00"
+  ],
+  "geo": {
+   "padTop": 355,
+   "promptTop": 120,
+   "promptBottom": 272,
+   "promptVisible": true,
+   "boxes": 3,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 128,
+   "hscroll": false,
+   "answerArea": "1. 0 2. 3. ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 561,
+   "solTop": 240,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 4 9 . 0 0 [box2] 3 5 . 0 0 [box3] 7 . 0 1",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A10.dec-to-bin",
+  "lv": 3,
+  "prompt": "Convert \\(734\\) to binary. Write it with 16 digits (use leading zeros).",
+  "value": {
+   "boxes": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "1",
+    "1",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0"
+   ]
+  },
+  "geo": {
+   "padTop": 355,
+   "promptTop": 181,
+   "promptBottom": 272,
+   "promptVisible": true,
+   "boxes": 1,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 38,
+   "hscroll": false,
+   "answerArea": "0 (base 2) ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 597,
+   "solTop": 240,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 0 0 0 0 0 0 1 0 1 1 0 1 1 1 1 1",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A4.frac-to-recurring",
+  "lv": 3,
+  "prompt": "Write \\(\\frac{61}{74}\\) as a recurring decimal. Fill in the whole part, the digits after the point that do not repeat (leave that box empty if there are none), then the repeating block.",
+  "value": {
+   "boxes": [
+    "0",
+    "8",
+    "243"
+   ]
+  },
+  "geo": {
+   "padTop": 355,
+   "promptTop": -93,
+   "promptBottom": 120,
+   "promptVisible": true,
+   "boxes": 3,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 341,
+   "hscroll": false,
+   "answerArea": "0 . then the repeating block ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 180,
+   "btnBottom": 739,
+   "solTop": 383,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 0 [box2] 8 [box3] 2 4 4",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A2.prime-factorise",
+  "lv": 3,
+  "prompt": "Write \\(480\\) as a product of prime factors in index form. Enter \\(0\\) for a prime that is not a factor.",
+  "value": {
+   "boxes": [
+    "5",
+    "1",
+    "1"
+   ]
+  },
+  "geo": {
+   "padTop": 355,
+   "promptTop": 154,
+   "promptBottom": 276,
+   "promptVisible": true,
+   "boxes": 3,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 94,
+   "hscroll": false,
+   "answerArea": "2 0 × 3 × 5 ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 534,
+   "solTop": 211,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 5 [box2] 1 [box3] 2",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A9.eng-notation",
+  "lv": 3,
+  "prompt": "Write \\(0.0000000068\\) V in engineering notation with a prefix (a number from 1 to less than 1000, then the prefix).",
+  "value": {
+   "boxes": [
+    "6.8",
+    "n"
+   ]
+  },
+  "geo": {
+   "padTop": 355,
+   "promptTop": 14,
+   "promptBottom": 166,
+   "promptVisible": true,
+   "boxes": 9,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 263,
+   "hscroll": false,
+   "answerArea": "0 p n µ m — k M G ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 226,
+   "btnBottom": 691,
+   "solTop": 429,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 6 . 9 [chip n]",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A7.number-line",
+  "lv": 3,
+  "prompt": "Write these 6 numbers in order, largest first: \\(143\\), \\(-6\\), \\(-90\\), \\(-76\\), \\(-102\\), \\(135\\).",
+  "value": [
+   "143",
+   "135",
+   "-6",
+   "-76",
+   "-90",
+   "-102"
+  ],
+  "geo": {
+   "padTop": 355,
+   "promptTop": 55,
+   "promptBottom": 146,
+   "promptVisible": true,
+   "boxes": 6,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 193,
+   "hscroll": false,
+   "answerArea": "1. 0 2. 3. 4. 5. 6. ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 685,
+   "solTop": 270,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 1 4 3 [box2] 1 3 5 [box3] − 6 [box4] − 7 6 [box5] − 9 0 [box6] − 1 0 3",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A9.unit-analysis",
+  "lv": 4,
+  "prompt": "In \\(p = F/A\\), \\(F\\) is in N and \\(A\\) is in m². What is the unit of \\(p\\)?",
+  "value": "Pa",
+  "geo": {
+   "padTop": 660,
+   "promptTop": 248,
+   "promptBottom": 341,
+   "promptVisible": true,
+   "boxes": 4,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 0,
+   "hscroll": false,
+   "answerArea": "J Pa N·m² W Check"
+  },
+  "fbGeo": {
+   "cardTop": 27,
+   "btnBottom": 490,
+   "solTop": 230,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[opt J]",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A8.bounds",
+  "lv": 3,
+  "prompt": "\\(a = 49\\) to the nearest whole number and \\(b = 42\\) to the nearest whole number. Given \\(x = a + b\\), write the error interval for \\(x\\).",
+  "value": {
+   "boxes": [
+    "90",
+    "92"
+   ]
+  },
+  "geo": {
+   "padTop": 355,
+   "promptTop": 118,
+   "promptBottom": 272,
+   "promptVisible": true,
+   "boxes": 2,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 130,
+   "hscroll": false,
+   "answerArea": "0 ≤ x < ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 13,
+   "btnBottom": 490,
+   "solTop": 217,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 9 0 [box2] 9 3",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A5.repeated-change",
+  "lv": 4,
+  "prompt": "A price of £771 is decreased by 35% and then increased by 35%. Find the final price, in £. Give your answer to 2 decimal places.",
+  "value": "676.55",
+  "geo": {
+   "padTop": 355,
+   "promptTop": 120,
+   "promptBottom": 272,
+   "promptVisible": true,
+   "boxes": 1,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 157,
+   "hscroll": false,
+   "answerArea": "0 ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 18,
+   "btnBottom": 490,
+   "solTop": 221,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 6 7 6 . 5 6",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A1.long-div",
+  "lv": 3,
+  "prompt": "Work out \\(50\\,434 \\div 6\\). Give the answer as a quotient and a remainder.",
+  "value": {
+   "boxes": [
+    "8405",
+    "4"
+   ]
+  },
+  "geo": {
+   "padTop": 355,
+   "promptTop": 181,
+   "promptBottom": 272,
+   "promptVisible": true,
+   "boxes": 2,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 67,
+   "hscroll": false,
+   "answerArea": "0 remainder ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 540,
+   "solTop": 211,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 8 4 0 5 [box2] 5",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A9.time",
+  "lv": 3,
+  "prompt": "Write \\(6\\) h \\(31\\) min in hours. Give your answer to 2 decimal places.",
+  "value": "6.52",
+  "geo": {
+   "padTop": 355,
+   "promptTop": 181,
+   "promptBottom": 272,
+   "promptVisible": true,
+   "boxes": 1,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 67,
+   "hscroll": false,
+   "answerArea": "0 h ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 54,
+   "btnBottom": 490,
+   "solTop": 257,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 6 . 5 3",
+  "notes": []
+ },
+ {
+  "W": 390,
+  "sub": "A6.simplify-ratio",
+  "lv": 4,
+  "prompt": "Two lengths of cable are \\(255\\text{ cm}\\) and \\(2.7\\text{ m}\\). Write the ratio of the first to the second in its simplest form.",
+  "value": {
+   "boxes": [
+    "17",
+    "18"
+   ]
+  },
+  "geo": {
+   "padTop": 355,
+   "promptTop": 150,
+   "promptBottom": 272,
+   "promptVisible": true,
+   "boxes": 2,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 98,
+   "hscroll": false,
+   "answerArea": "0 : ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 502,
+   "solTop": 211,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 1 7 [box2] 1 9",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A3.add-mixed",
+  "lv": 3,
+  "prompt": "Work out \\(19\\tfrac{2}{11} - 4\\tfrac{7}{10}\\). Give your answer as a mixed number.",
+  "value": "14 53/110",
+  "geo": {
+   "padTop": 245,
+   "promptTop": 19,
+   "promptBottom": 110,
+   "promptVisible": true,
+   "boxes": 3,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 258,
+   "hscroll": false,
+   "answerArea": "0 ▾ 7 8 9 ⌫ 4 5 6 ± 1 2 3 ↓ ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 199,
+   "btnBottom": 674,
+   "solTop": 403,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 1 4 [box2] 5 3 [box3] 1 1 1",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A3.order",
+  "lv": 2,
+  "prompt": "Put these in order, smallest first: \\(\\frac{2}{9}, \\frac{5}{6}, \\frac{1}{12}\\)",
+  "value": [
+   "1/12",
+   "2/9",
+   "5/6"
+  ],
+  "geo": {
+   "padTop": 245,
+   "promptTop": 101,
+   "promptBottom": 162,
+   "promptVisible": true,
+   "boxes": 3,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 176,
+   "hscroll": false,
+   "answerArea": "1. 0 2. 3. ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 452,
+   "solTop": 211,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] a/b 1 → 1 2 → [box2] a/b 2 → 9 → [box3] a/b 5 → 7 →",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A6.share",
+  "lv": 2,
+  "prompt": "A bonus of £88 is split between Farah, Amir and Ivan in the ratio \\(2 : 2 : 7\\). Work out each person's share in £, in the order Farah, Amir and Ivan.",
+  "value": [
+   "16.00",
+   "16.00",
+   "56.00"
+  ],
+  "geo": {
+   "padTop": 245,
+   "promptTop": -77,
+   "promptBottom": 106,
+   "promptVisible": true,
+   "boxes": 3,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 354,
+   "hscroll": false,
+   "answerArea": "1. 0 2. 3. ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 137,
+   "btnBottom": 690,
+   "solTop": 369,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 1 6 . 0 0 [box2] 1 6 . 0 0 [box3] 5 6 . 0 1",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A10.dec-to-bin",
+  "lv": 3,
+  "prompt": "Convert \\(6248\\) to binary. Write it with 16 digits (use leading zeros).",
+  "value": {
+   "boxes": [
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "geo": {
+   "padTop": 245,
+   "promptTop": 71,
+   "promptBottom": 162,
+   "promptVisible": true,
+   "boxes": 1,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 177,
+   "hscroll": false,
+   "answerArea": "0 (base 2) ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 214,
+   "btnBottom": 832,
+   "solTop": 446,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 0 0 0 1 1 0 0 0 0 1 1 0 1 0 0 1",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A4.frac-to-recurring",
+  "lv": 3,
+  "prompt": "Write \\(\\frac{7}{24}\\) as a recurring decimal. Fill in the whole part, the digits after the point that do not repeat (leave that box empty if there are none), then the repeating block.",
+  "value": {
+   "boxes": [
+    "0",
+    "291",
+    "6"
+   ]
+  },
+  "geo": {
+   "padTop": 245,
+   "promptTop": -203,
+   "promptBottom": 10,
+   "promptVisible": true,
+   "boxes": 3,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 480,
+   "hscroll": false,
+   "answerArea": "0 . then the repeating block ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 70,
+   "btnBottom": 658,
+   "solTop": 273,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 0 [box2] 2 9 1 [box3] 7",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A2.prime-factorise",
+  "lv": 3,
+  "prompt": "Write \\(675\\) as a product of prime factors in index form. Enter \\(0\\) for a prime that is not a factor.",
+  "value": {
+   "boxes": [
+    "0",
+    "3",
+    "2"
+   ]
+  },
+  "geo": {
+   "padTop": 245,
+   "promptTop": 44,
+   "promptBottom": 166,
+   "promptVisible": true,
+   "boxes": 3,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 233,
+   "hscroll": false,
+   "answerArea": "2 0 × 3 × 5 ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 504,
+   "solTop": 211,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 0 [box2] 3 [box3] 3",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A9.eng-notation",
+  "lv": 3,
+  "prompt": "Write \\(5.81 \\times 10^{-7}\\) V in engineering notation with a prefix (a number from 1 to less than 1000, then the prefix).",
+  "value": {
+   "boxes": [
+    "581",
+    "n"
+   ]
+  },
+  "geo": {
+   "padTop": 245,
+   "promptTop": -152,
+   "promptBottom": 0,
+   "promptVisible": true,
+   "boxes": 9,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 458,
+   "hscroll": false,
+   "answerArea": "0 p n µ m — k M G ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 60,
+   "btnBottom": 554,
+   "solTop": 263,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 5 8 2 [chip n]",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A7.number-line",
+  "lv": 3,
+  "prompt": "Write these 6 numbers in order, largest first: \\(-190\\), \\(186\\), \\(-102\\), \\(-104\\), \\(-5\\), \\(-147\\).",
+  "value": [
+   "186",
+   "-5",
+   "-102",
+   "-104",
+   "-147",
+   "-190"
+  ],
+  "geo": {
+   "padTop": 245,
+   "promptTop": -139,
+   "promptBottom": -17,
+   "promptVisible": false,
+   "boxes": 6,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 416,
+   "hscroll": false,
+   "answerArea": "1. 0 2. 3. 4. 5. 6. ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 108,
+   "btnBottom": 844,
+   "solTop": 399,
+   "solOverflow": true,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 1 8 6 [box2] − 5 [box3] − 1 0 2 [box4] − 1 0 4 [box5] − 1 4 7 [box6] − 1 9 1",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A9.unit-analysis",
+  "lv": 4,
+  "prompt": "In \\(Q = CV\\), \\(C\\) is in F and \\(V\\) is in V. What is the unit of \\(Q\\)?",
+  "value": "C",
+  "geo": {
+   "padTop": 550,
+   "promptTop": 162,
+   "promptBottom": 255,
+   "promptVisible": true,
+   "boxes": 4,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 115,
+   "hscroll": false,
+   "answerArea": "F/V A C J Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 471,
+   "solTop": 211,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[opt F/V]",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A8.bounds",
+  "lv": 3,
+  "prompt": "\\(a = 19.5\\) to 1 decimal place and \\(b = 26\\) to the nearest whole number. Given \\(x = a \\times b\\), write the error interval for \\(x\\).",
+  "value": {
+   "boxes": [
+    "495.975",
+    "518.075"
+   ]
+  },
+  "geo": {
+   "padTop": 245,
+   "promptTop": 8,
+   "promptBottom": 162,
+   "promptVisible": true,
+   "boxes": 2,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 269,
+   "hscroll": false,
+   "answerArea": "0 ≤ x < ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 193,
+   "btnBottom": 789,
+   "solTop": 426,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 4 9 5 . 9 7 5 [box2] 5 1 8 . 0 7 6",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A5.repeated-change",
+  "lv": 4,
+  "prompt": "A price of £2264 is decreased by 5% and then increased by 5%. Find the final price, in £. Give your answer to 2 decimal places.",
+  "value": "2258.34",
+  "geo": {
+   "padTop": 245,
+   "promptTop": 10,
+   "promptBottom": 162,
+   "promptVisible": true,
+   "boxes": 1,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 296,
+   "hscroll": false,
+   "answerArea": "0 ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 480,
+   "solTop": 211,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 2 2 5 8 . 3 5",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A1.long-div",
+  "lv": 3,
+  "prompt": "Work out \\(9\\,004 \\div 3\\). Give the answer as a quotient and a remainder.",
+  "value": {
+   "boxes": [
+    "3001",
+    "1"
+   ]
+  },
+  "geo": {
+   "padTop": 245,
+   "promptTop": 71,
+   "promptBottom": 162,
+   "promptVisible": true,
+   "boxes": 2,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 206,
+   "hscroll": false,
+   "answerArea": "0 remainder ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 540,
+   "solTop": 211,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 3 0 0 1 [box2] 2",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A9.time",
+  "lv": 3,
+  "prompt": "A motor runs for \\(3376\\) s. Write this time in hours. Give your answer to 2 decimal places.",
+  "value": "0.94",
+  "geo": {
+   "padTop": 245,
+   "promptTop": 40,
+   "promptBottom": 162,
+   "promptVisible": true,
+   "boxes": 1,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 237,
+   "hscroll": false,
+   "answerArea": "0 h ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 444,
+   "solTop": 211,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 0 . 9 5",
+  "notes": []
+ },
+ {
+  "W": 375,
+  "sub": "A6.simplify-ratio",
+  "lv": 4,
+  "prompt": "Amir has \\(40\\text{p}\\) and Bea has \\(\\pounds1.50\\). Write the ratio of the first to the second in its simplest form.",
+  "value": {
+   "boxes": [
+    "4",
+    "15"
+   ]
+  },
+  "geo": {
+   "padTop": 245,
+   "promptTop": 40,
+   "promptBottom": 162,
+   "promptVisible": true,
+   "boxes": 2,
+   "boxesHidden": 0,
+   "small": [],
+   "labels": [],
+   "scrollY": 237,
+   "hscroll": false,
+   "answerArea": "0 : ▾ a/b 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check"
+  },
+  "fbGeo": {
+   "cardTop": 8,
+   "btnBottom": 502,
+   "solTop": 211,
+   "solOverflow": false,
+   "sideOverflow": false,
+   "focus": "Next"
+  },
+  "v1": "✗ Not quite",
+  "v2": "✗ Not quite",
+  "tokens": "[box1] 4 [box2] 1 6",
+  "notes": []
+ }
+]

@@ -35,6 +35,7 @@ async function start() {
   const routes = {
     home: (v) => ui.home(v),
     train: (v, p) => ui.session.trainScreen(v, p),
+    placement: (v, p) => ui.session.placementScreen(v, p),
     practice: (v, p) => ui.session.practiceScreen(v, p),
     sprint: (v, p) => ui.sprint(v, p),
     full: (v, p) => ui.full(v, p),

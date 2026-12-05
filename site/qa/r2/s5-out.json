@@ -1,0 +1,43 @@
+{
+ "practiceLayout": {
+  "where": "practice-keypad",
+  "bad": [],
+  "small": [],
+  "over": [],
+  "hscroll": false,
+  "smallFont": 0,
+  "scrollY": 119,
+  "docH": 931
+ },
+ "practiceChangedState": false,
+ "sprintList": "Fluency sprint\n\n60 seconds on one sub-skill. How many can you get right? One try each. Sprints don’t change your levels.\n\nValue of a digit (the 7 in 3 742 is worth 700) · Level 2\nStart ›\nRound to the nearest 10, 100 or 1 000 · Level 1\nStart ›\nColumn addition with carrying · Level 2\nStart ›\nHome",
+ "sprintDone": "Sprint done\n\n8 right\n\n9 tried in 60 seconds. Value of a digit (the 7 in 3 742 is worth 700).\n\nNew best score.\n\nGo again\nOther sprints\nHome",
+ "fullList": "Full problems\n\nMulti-step problems, answered one step at a time. A wrong step can send you to drill it.\n\nA1\nA2\nA3\nA4\nA5\nA6\nA7\nA8\nA9\nF56\nA10\nA1 Whole-number operations · your frontier\nA crate holds 24 boxes of 36 bolts. 150 bolts are used. How many are left?\nStart ›\nA2 Factors and multiples\nA3 Fractions\nA4 Decimals\nA5 Percentages\nA6 Ratio, proportion and rates\nA7 Negative numbers\nA8 Powers, roots, standard form and accuracy\nA9 Units and measurement\nF56 Counting\nA10 Number bases (binary and hex)",
+ "fullLayout": {
+  "where": "full-step1",
+  "bad": [],
+  "small": [],
+  "over": [],
+  "hscroll": false,
+  "smallFont": 0,
+  "scrollY": 68,
+  "docH": 824
+ },
+ "fullBack": "Full problem\n·\nLevel 2\n\nA3 Fractions\n\nWork out \n10\n1\n2\n+\n8\n5\n6\n10\n2\n1\n\t​\n\n+8\n6\n5\n\t​\n\n. Give your answer as a mixed number in simplest form.\n\nStep 1 of 5. Lowest common denominator of \n2\n2 and \n6\n6\n\n✗ Not solved\n\nAnswer: \n6\n6\n\nNext step\nLeave this problem",
+ "fullDone": "Full problem\n·\nLevel 2\n\nA3 Fractions\n\nWork out \n10\n1\n2\n+\n8\n5\n6\n10\n2\n1\n\t​\n\n+8\n6\n5\n\t​\n\n. Give your answer as a mixed number in simplest form.\nLowest common denominator of \n2\n2 and \n6\n6 ✗ answer: \n6\n6\nFill in: \n1\n2\n=\n□\n6\n2\n1\n\t​\n\n=\n6\n□\n\t​\n\n ✓ right\n3\n6\n+\n5\n6\n6\n3\n\t​\n\n+\n6\n5\n\t​\n\n = ? ✓ right\n8\n6\n6\n8\n\t​\n\n as a mixed number ✓ right\n10\n+\n8\n+\n1\n1\n3\n10+8+1\n3\n1\n\t​\n\n = ? ✓ right\n\n4 of 5 steps right first try\n\nAnswer: \n19\n1\n3\n19\n3\n1\n\t​\n\n\nWorked solution\n\n10\n1\n2\n+\n8\n5\n6\n10\n2\n1\n\t​\n\n+8\n6\n5\n\t​\n\n\nThe LCD is 6: fractions \n3\n6\n+\n5\n6\n=\n8\n6\n6\n3\n\t​\n\n+\n6\n5\n\t​\n\n=\n6\n8\n\t​\n\n\n8\n6\n=\n1\n1\n3\n6\n8\n\t​\n\n=1\n3\n1\n\t​\n\n\nWholes and fractions: \n10\n+\n8\n+\n1\n1\n3\n=\n19\n1\n3\n10+8+1\n3\n1\n\t​\n\n=19\n3\n1\n\t​\n\n\nAnswer: \n19\n1\n3\n19\n3\n1\n\t​\n\n\nAnother like this\nFull problems\nHome",
+ "settingsLayout": {
+  "where": "settings",
+  "bad": [],
+  "small": [],
+  "over": [],
+  "hscroll": false,
+  "smallFont": 0,
+  "scrollY": 0,
+  "docH": 1231
+ },
+ "homeAfterReset": "Math practice\n\nNext\n\nA1 Whole-number operations\n\nValue of a digit (the 7 in 3 742 is worth 700) · Level 1\n\n0 of 8 levels this week\n\nTrain\nFree practice\nFluency sprint\nFull problems\nTopics\nSettings",
+ "homeAfterImport": "Math practice\n\nNext\n\nA1 Whole-number operations\n\nValue of a digit (the 7 in 3 742 is worth 700) · Level 3\n\n5 of 8 levels this week\n\nTrain\nFree practice\nFluency sprint\nFull problems\nTopics\nSettings",
+ "errors": [
+  "warning: import failed Error: That file is not valid progress data\n    at Module.importState (http://127.0.0.1:8821/src/engine/state.js:68:49)\n    at HTMLButtonElement.doImport (http://127.0.0.1:8821/src/ui/settings.js:31:26)"
+ ]
+}

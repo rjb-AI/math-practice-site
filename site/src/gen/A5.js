@@ -1,7 +1,7 @@
 // A5 Percentages — generators (Topic Map v5.1 §A5). Calculator from L3.
 // L1 multiples of 10% on easy amounts → L2 any whole percentage → L3 decimals and reverse problems → L4 several changes, stories.
 import { int, choose, pick } from '../core/rng.js';
-import { F, gcd, key, texQ, moneyAnswer } from '../core/num.js';
+import { F, gcd, key, texQ, moneyAnswer, exactKey } from '../core/num.js';
 import { Q, isTerm, dstr, rhu, dn, dpOf, tx, nt, pt, approx, money } from './A4.js';
 
 const pc = (p) => `${nt(p)}\\%`;                                    // LaTeX "17.5\%"
@@ -10,8 +10,10 @@ const DEC_PCTS = ['2.5', '12.5', '17.5', '7.5', '0.5', '3.5', '4.5', '1.5', '22.
 const dpN = (n) => `${n} decimal place${n > 1 ? 's' : ''}`;
 const ask = (n) => ` Give your answer to ${dpN(n)}.`;
 const m$ = (s) => (Q(s).d === 1n ? pt(dstr(Q(s))) : pt(rhu(Q(s), 2)));       // plain-text money amount: £800 or £12.50
-const rounded = (f, n, isMoney = false) => { const v = rhu(f, n); return isMoney ? { value: v, display: '\\pounds' + nt(v), params: { dp: n, money: true } } : { value: v, display: nt(v), params: { dp: n } }; };
+const rounded = (f, n, isMoney = false) => { const v = rhu(f, n); return isMoney ? { value: v, display: '\\pounds' + nt(v), params: { dp: n, money: true, exact: exactKey(f) } } : { value: v, display: nt(v), params: { dp: n, exact: exactKey(f) } }; };
 const roundLine = (f, n) => (isTerm(f) && dpOf(dstr(f)) <= n ? `This is exact; to ${dpN(n)}: ${tx(nt(rhu(f, n)))}` : `Round to ${dpN(n)}: ${tx(nt(rhu(f, n)))}`);
+// the last solution line, with £ when the answer is money (R2-17g)
+const ansLine = (f, n, isMoney) => `Answer: ${tx((isMoney ? '\\pounds' : '') + nt(rhu(f, n)))}`;
 const wholePct = (q, lo, hi) => String(int(q, lo, hi));
 const anyPct = (q) => (int(q, 0, 2) === 0 ? choose(q, DEC_PCTS) : String(int(q, 1, 60)));
 
@@ -74,7 +76,7 @@ const gPercentOf = {
       : PO_CTX[inp.context].replace('{a}', inp.context === 1 ? m$(inp.amount) : pt(inp.amount)).replace('{p}', inp.percent);
     return {
       prompt: prompt + ask(2), answer: rounded(v, 2, inp.context === 1),
-      solution: [`${tx(`${pc(inp.percent)} = ${nt(inp.percent)} \\div 100 = ${nt(m)}`)}`, tx(`${nt(m)} \\times ${nt(inp.amount)} = ${approx(v)}`), roundLine(v, 2), `Answer: ${tx(nt(rhu(v, 2)))}`],
+      solution: [`${tx(`${pc(inp.percent)} = ${nt(inp.percent)} \\div 100 = ${nt(m)}`)}`, tx(`${nt(m)} \\times ${nt(inp.amount)} = ${approx(v)}`), roundLine(v, 2), ansLine(v, 2, inp.context === 1)],
     };
   },
 };
@@ -132,13 +134,13 @@ const gMultiplier = {
   },
   build(L, inp) {
     const p = Q(inp.percent).div(H); const mult = inp.dir === 'up' ? F(1).add(p) : F(1).sub(p); const v = Q(inp.amount).mul(mult);
-    const isMoney = inp.context !== null && inp.context !== 4;
+    const isMoney = inp.context !== null && inp.context !== 4; const dp = inp.context === 4 ? 1 : 2; // pump output: 1 dp (R2-17d)
     const prompt = inp.context === null ? `${inp.dir === 'up' ? 'Increase' : 'Decrease'} ${tx(nt(inp.amount))} by ${tx(pc(inp.percent))} using a multiplier.`
       : MU_CTX[inp.context][1].replace('{a}', isMoney ? m$(inp.amount) : pt(inp.amount)).replace('{p}', inp.percent);
     return {
-      prompt: prompt + ask(2), answer: rounded(v, 2, isMoney),
+      prompt: prompt + ask(dp), answer: rounded(v, dp, isMoney),
       solution: [`Multiplier: ${tx(`1 ${inp.dir === 'up' ? '+' : '-'} ${nt(dstr(p))} = ${nt(dstr(mult))}`)}`,
-        tx(`${nt(inp.amount)} \\times ${nt(dstr(mult))} = ${approx(v)}`), roundLine(v, 2), `Answer: ${tx(nt(rhu(v, 2)))}`],
+        tx(`${nt(inp.amount)} \\times ${nt(dstr(mult))} = ${approx(v)}`), roundLine(v, dp), ansLine(v, dp, isMoney)],
     };
   },
 };
@@ -205,7 +207,7 @@ const gReverse = {
     return {
       prompt: prompt + ask(2), answer: rounded(v, 2, inp.context !== null),
       solution: [`The multiplier for a ${pc(inp.percent).replace('\\%', '%')} ${inp.dir === 'up' ? 'increase' : 'decrease'} is ${tx(nt(dstr(mult)))}, so original ${tx(`\\times ${nt(dstr(mult))} = ${nt(inp.final)}`)}`,
-        `Divide: ${tx(`${nt(inp.final)} \\div ${nt(dstr(mult))} = ${approx(v)}`)}`, roundLine(v, 2), `Answer: ${tx(nt(rhu(v, 2)))}`],
+        `Divide: ${tx(`${nt(inp.final)} \\div ${nt(dstr(mult))} = ${approx(v)}`)}`, roundLine(v, 2), ansLine(v, 2, inp.context !== null)],
     };
   },
 };
@@ -271,7 +273,8 @@ const gRepeated = {
       prompt = `A price of £${m$(inp.amount)} is ${words}. Find the final price, in £.`;
       sol = [`Multipliers: ${tx(mults.map((m) => nt(dstr(m))).join(',\\ '))}`, `${tx(`${nt(inp.amount)} \\times ${mults.map((m) => nt(dstr(m))).join(' \\times ')} = ${approx(v)}`)}`];
     }
-    return { prompt: prompt + ask(2), answer: rounded(v, 2, isMoney), solution: [...sol, roundLine(v, 2), `Answer: ${tx(nt(rhu(v, 2)))}`] };
+    const dp = isMoney ? 2 : 1; // pump output (litres per hour): 1 dp (R2-17d)
+    return { prompt: prompt + ask(dp), answer: rounded(v, dp, isMoney), solution: [...sol, roundLine(v, dp), ansLine(v, dp, isMoney)] };
   },
 };
 

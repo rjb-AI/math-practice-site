@@ -172,3 +172,53 @@ export async function figureSVG(spec) {
 }
 
 export { genId };
+
+// ---------- the in-progress Train session survives a reload (R2-3) ----------
+// Saved on every answer: {savedAt, sess: {id, items, i, served, total, stats, stuck, cur}}. Older than a day: dropped.
+const TRAIN_KEY = 'mathPractice.trainSession.v1';
+const TRAIN_MAX_AGE = 24 * 3600 * 1000;
+export function saveTrainSession(sess) {
+  try {
+    if (!sess || sess.done) { localStorage.removeItem(TRAIN_KEY); return; }
+    const { id, key, mode, title, items, i, served, total, stats, stuck, tries } = sess;
+    const cur = sess.cur ? { item: sess.cur.item, pending: sess.cur.pending, problem: sess.cur.problem || null, tried: sess.cur.tried || null } : null;
+    localStorage.setItem(TRAIN_KEY, JSON.stringify({ savedAt: Date.now(), sess: { id, key, mode, title, items, i, served, total, stats, stuck: !!stuck, tries, cur } }));
+  } catch (e) { console.warn('Could not save the session', e); }
+}
+export function loadTrainSession() {
+  try {
+    const raw = localStorage.getItem(TRAIN_KEY);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    if (!o || !o.sess || !Array.isArray(o.sess.items) || !(Date.now() - o.savedAt < TRAIN_MAX_AGE) || o.savedAt > Date.now() + 60000) { localStorage.removeItem(TRAIN_KEY); return null; }
+    return { ...o.sess, done: false };
+  } catch { return null; }
+}
+export function dropTrainSession() { try { localStorage.removeItem(TRAIN_KEY); } catch { /* storage blocked */ } }
+// The Train session in memory, or the saved one after a reload.
+export function activeTrain() {
+  if (!ctx.active.train) { const s = loadTrainSession(); if (s) ctx.active.train = s; }
+  return ctx.active.train && !ctx.active.train.done ? ctx.active.train : null;
+}
+// Progress replaced (import, reset): forget every session in progress.
+export function dropActive({ erase = false } = {}) { ctx.active = {}; dropTrainSession(); if (erase) try { localStorage.removeItem('mathPractice.placement.v1'); } catch { /* blocked */ } }
+
+// ---------- first-visit placement (R2-1) ----------
+// {done: bool}: the placement walk is offered on Home until the learner starts training.
+const PLACE_KEY = 'mathPractice.placement.v1';
+export function placementState() { try { return JSON.parse(localStorage.getItem(PLACE_KEY) || 'null') || {}; } catch { return {}; } }
+export function setPlacement(o) { try { localStorage.setItem(PLACE_KEY, JSON.stringify({ ...placementState(), ...o })); } catch { /* storage blocked */ } }
+export function totalLevels() { return ctx.skills.subskills.reduce((n, s) => n + levelsGained(s.id), 0); }
+// A topic counts as placed when every sub-skill has at least the test-out levels (1–3).
+export function topicPlaced(t) {
+  const subs = ctx.skills.subskills.filter((s) => s.topic === t);
+  return subs.length > 0 && subs.every((s) => levelsGained(s.id) >= 3);
+}
+// The next built topic in study order that isn't placed yet (the placement walk's current stop).
+export function nextPlacementTopic() {
+  const built = new Set(ctx.builtTopics.filter((t) => !ctx.badTopics.has(t)));
+  return ctx.skills.studyOrder.find((t) => built.has(t) && !topicPlaced(t)) || null;
+}
+export function dueReviewCount() {
+  try { return (engine.dueReviews(ctx.state, Date.now()) || []).length; } catch { return 0; }
+}

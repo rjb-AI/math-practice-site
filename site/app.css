@@ -77,7 +77,11 @@ b { font-weight: 700; }
 .fb.bad { border-color: #FFB347; } .fb.bad .verdict { color: #FFB347; }
 .fb .event { font-weight: 700; }
 .side { display: flex; gap: 8px; margin: 8px 0; }
-.side > div { flex: 1; border: 1px solid #FFFFFF; border-radius: 6px; padding: 4px 8px; overflow-x: auto; }
+.side > div { flex: 1; min-width: 0; border: 1px solid #FFFFFF; border-radius: 6px; padding: 4px 8px; overflow-x: auto; }
+.side .val { overflow-wrap: anywhere; word-break: break-word; }
+.side .items { display: flex; flex-wrap: wrap; gap: 0 8px; }
+/* phones: "You" above "Answer", full width, so long answers wrap instead of hiding (R2-8) */
+@media (max-width: 480px) { .side { flex-direction: column; } }
 .solution { border-top: 1px solid #FFFFFF; margin-top: 8px; padding-top: 4px; overflow-x: auto; }
 .tex-fallback { font-family: monospace; }
 
@@ -112,3 +116,14 @@ section { margin-bottom: 12px; }
 .problem .hintbtn { float: right; margin: 0 0 4px 10px; }
 .problem::after { content: ""; display: block; clear: both; }
 .tagline .tag { margin: 0 4px 0 0; }
+
+/* R2-4: one-line summary of the question above the answer boxes while it is scrolled out of view (not pinned) */
+.qsum { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; margin: 0 0 8px; padding: 4px 10px;
+  font: inherit; font-size: 1rem; color: #FFFFFF; background: #1A1A1A; border: 1px solid #5AB0FF; border-radius: 8px; text-align: left; cursor: pointer; }
+.qsum[hidden] { display: none; }
+.qsum-k { font-weight: 700; color: #5AB0FF; flex: none; }
+.qsum-t { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qsum-h { flex: none; text-decoration: underline; }
+.qsum.open { flex-wrap: wrap; justify-content: space-between; }
+.qsum.open .qsum-t { order: 3; flex-basis: 100%; white-space: normal; overflow: visible; }
+.qsum:focus-visible { outline: 3px solid #FFE066; outline-offset: 2px; }

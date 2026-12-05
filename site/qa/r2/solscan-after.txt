@@ -1,0 +1,40 @@
+
+== canned (10)
+A1.add L2 (50/60): Then carry \(1\) to the thousands
+A2.list-factors L1 (60/60): Find factor pairs, testing \(1\), \(2\), \(3\), … until the pairs meet:
+A2.list-factors L2 (60/60): Find factor pairs, testing \(1\), \(2\), \(3\), … until the pairs meet:
+A2.list-factors L3 (60/60): Find factor pairs, testing \(1\), \(2\), \(3\), … until the pairs meet:
+A2.list-factors L4 (60/60): Find factor pairs, testing \(1\), \(2\), \(3\), … until the pairs meet:
+A5.convert L1 (60/60): Per cent means out of 100, so divide by 100.
+A9.volume-units L1 (60/60): \(1\) m = \(100\) cm, so \(1\) m³ = \(100^{3} = 1\,000\,000\) cm³
+A9.volume-units L2 (60/60): \(1\) m = \(100\) cm, so \(1\) m³ = \(100^{3} = 1\,000\,000\) cm³
+F56.repeats L1 (48/60): There are 4 items, so \(4!\) orders if they were all different
+F56.repeats L2 (53/60): There are 6 items, so \(6!\) orders if they were all different
+
+== selfEq (0)
+
+== dupLine (0)
+
+== noMethod (22)
+A5.convert L3 26/60: Write \(0.935\) as a percentage. => Multiply by 100 (move the point two places right): \(0.935 \times 100 = 93.5\) || Answer: \(93.5\%\)
+A5.convert L4 32/60: Write \(0.0084\) as a percentage. => Multiply by 100 (move the point two places right): \(0.0084 \times 100 = 0.84\) || Answer: \(0.84\%\)
+A6.simplify-ratio L1 60/60: Simplify the ratio \(20 : 4\). => The highest common factor of 20 and 4 is 4; divide both by 4: \(5 : 1\) || Answer: \(5 : 1\)
+A6.scale L1 60/60: A drawing has scale \(1 : 50\). A line is 14 cm long on it. How long is it in real life, in cm? => Real length: \(14 \times 50 = 700\text{ cm}\) || Answer: \(700\text{ cm}\)
+A7.add-sub L1 60/60: Work out \(3 + (-5)\). => \(3 + (-5) = 3 - 5 = -2\) (adding \(-5\) is subtracting \(5\)) || Answer: \(-2\)
+A7.add-sub L2 60/60: Work out \(-32 + (-45)\). => \(-32 + (-45) = -32 - 45 = -77\) (adding \(-45\) is subtracting \(45\)) || Answer: \(-77\)
+A7.mult-div L1 60/60: Work out \(6 \times (-2)\). => \(6 \times (-2) = -12\) (different signs give a negative) || Answer: \(-12\)
+A7.mult-div L2 60/60: Work out \(18 \times (-5)\). => \(18 \times (-5) = -90\) (different signs give a negative) || Answer: \(-90\)
+A7.abs L1 38/60: Work out \(\lvert -7 \rvert\). => The absolute value is the size, ignoring the sign: \(\lvert -7 \rvert = 7\) || Answer: \(7\)
+A7.abs L2 8/60: Work out \(\lvert -15 \rvert\). => The absolute value is the size, ignoring the sign: \(\lvert -15 \rvert = 15\) || Answer: \(15\)
+A8.neg-base L1 60/60: Work out \(-5^{2}\). => \(-5^{2} = -(5^{2})\): the power is worked out first, then the minus, giving \(-25\) || Answer: \(-25\)
+A8.neg-base L2 60/60: Work out \(-1^{8}\). => \(-1^{8} = -(1^{8})\): the power is worked out first, then the minus, giving \(-1\) || Answer: \(-1\)
+A8.zero-neg-index L1 60/60: Work out \(10^{-1}\). Give your answer as a fraction in its simplest form or a whole number. => A negative power means flip the base: \(10^{-1} = \frac{1}{10}\) || Answer: \(\frac{1}{10}\)
+A8.zero-neg-index L2 60/60: Work out \(\left(-4\right)^{0}\). Give your answer as a fraction in its simplest form or a whole number. => Anything (except 0) to the power 0 is 1: \(\left(-4\right)^{0} = 1\) || Answer: \(1\)
+A8.zero-neg-index L3 60/60: Work out \(2^{-1}\). Give your answer as a fraction in its simplest form or a whole number. => A negative power means flip the base: \(2^{-1} = \frac{1}{2}\) || Answer: \(\frac{1}{2}\)
+A8.roots L1 60/60: Work out \(\sqrt{36}\). => Find the number that times itself gives 36: \(6 \times 6 = 36\) || Answer: \(6\)
+A8.roots L2 60/60: Work out \(\sqrt{144}\). => Find the number that times itself gives 144: \(12 \times 12 = 144\) || Answer: \(12\)
+A8.roots L3 60/60: Work out \(\sqrt{289}\). => Find the number that times itself gives 289: \(17 \times 17 = 289\) || Answer: \(17\)
+A9.time L1 33/60: Write \(495\) minutes in hours and minutes. => There are 60 minutes in an hour: \(495 \div 60 = 8\) remainder \(15\) || Answer: \(8\text{ h } 15\text{ min}\)
+A9.time L2 15/60: Write \(163\) minutes in hours and minutes. => There are 60 minutes in an hour: \(163 \div 60 = 2\) remainder \(43\) || Answer: \(2\text{ h } 43\text{ min}\)
+F56.factorial L1 16/60: Work out \(0!\) => By definition \(0! = 1\) and \(1! = 1\) || Answer: \(1\)
+F56.factorial L2 13/60: Work out \(\dfrac{4!}{3!}\) => \(4! = 4 \times 3!\), so the \(3!\) cancels and leaves \(4\) || Answer: \(4\)

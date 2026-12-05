@@ -90,7 +90,11 @@ function digitsKind(spec, eb, tb) {
   const ok = (d) => /^[0-9A-F]$/.test(d) && (!base || parseInt(d, 16) < base);
   if (![...T].every(ok)) return { verdict: 'wrong', note: base ? `Use only base-${base} digits.` : undefined };
   const strip = (x) => x.replace(/^0+/, '') || '0';
-  return strip(E) === strip(T) ? { verdict: 'correct' } : { verdict: 'wrong' };
+  if (strip(E) !== strip(T)) return { verdict: 'wrong' };
+  // the question states the number of digits (params.width): leading zeros are part of the answer
+  const w = Number(spec.width);
+  if (Number.isInteger(w) && w > 0 && T.length !== w) return { verdict: 'right-value', note: `Right value. Write all ${w} digits, leading zeros included.` };
+  return { verdict: 'correct' };
 }
 
 // ---------- kind = recurring ----------

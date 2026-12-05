@@ -1,0 +1,510 @@
+### A1.place-value@v1.L1.153259  (Value of a digit (the 7 in 3 742 is worth 700))
+PROMPT: What is the value of the digit \(1\) in \(10\)?
+ANSWER: "10"  display 10  params {}
+SOLUTION:
+  - \(10\): count places from the right, starting with the units.
+  - The \(1\) is in the tens column, so it is worth \(1 \times 10\).
+  - Answer: \(10\)
+
+### A1.add@v1.L2.634322  (Column addition with carrying)
+PROMPT: Work out \(946 + 149\).
+ANSWER: "1095"  display 1\,095  params {}
+SOLUTION:
+  - \(946 + 149\)
+  - Columns from the right: units \(6 + 9 = 15\), write \(5\) carry \(1\); tens \(4 + 4 + 1 = 9\); hundreds \(9 + 1 = 10\), write \(0\) carry \(1\)
+  - Then carry \(1\) to the thousands
+  - Answer: \(1\,095\)
+
+### A1.subtract@v1.L3.249190  (Column subtraction with borrowing)
+PROMPT: Work out \(40\,364 - 8\,067\).
+ANSWER: "32297"  display 32\,297  params {}
+SOLUTION:
+  - \(40\,364 - 8\,067\)
+  - Columns from the right: units \(4 - 7\) needs a borrow: \(14 - 7 = 7\); tens \(6\) becomes \(5\), then \(5 - 6\) needs a borrow: \(15 - 6 = 9\); hundreds \(3\) becomes \(2\), then \(2 - 0 = 2\); thousands \(0 - 8\) needs a borrow: \(10 - 8 = 2\); ten-thousands \(4\) becomes \(3\), then \(3 - 0 = 3\). So \(40\,364 - 8\,067 = 32\,297\)
+  - Answer: \(32\,297\)
+
+### A1.times-tables@v1.L4.520734  (Times tables up to 12 × 12)
+PROMPT: A rack has \(11\) rows of \(8\) fuses and \(7\) rows of \(11\) fuses. How many fuses in total?
+ANSWER: "165"  display 165  params {}
+SOLUTION:
+  - \(11 \times 8 + 7 \times 11\)
+  - Multiply first: \(11 \times 8 = 88\) and \(7 \times 11 = 77\)
+  - Add: \(88 + 77 = 165\)
+  - Answer: \(165\)
+
+### A1.long-mult@v1.L1.943787  (Long multiplication)
+PROMPT: Work out \(21 \times 4\).
+ANSWER: "84"  display 84  params {}
+SOLUTION:
+  - \(21 \times 4\)
+  - \(21 \times 4 = 84\)
+  - Answer: \(84\)
+
+### A1.long-div@v1.L2.699607  (Long division with remainders)
+PROMPT: Work out \(399 \div 4\). Give the answer as a quotient and a remainder.
+ANSWER: {"boxes":["99","3"]}  display 99\text{ remainder }3  params {}
+SOLUTION:
+  - \(399 \div 4\)
+  - Divide digit by digit, carrying each remainder: \(39 \div 4 = 9\text{ r }3\), \(39 \div 4 = 9\text{ r }3\)
+  - Check: \(4 \times 99 + 3 = 399\)
+  - Answer: \(99\text{ remainder }3\)
+
+### A2.divisibility@v1.L3.928255  (Which of 2, 3, 4, 5, 6, 9, 10 divide a number?)
+PROMPT: Which of \(2, 3, 4, 5, 6, 9\) and \(10\) divide \(430\) exactly? Choose all that apply.
+ANSWER: ["2","5","10"]  display 2,\ 5,\ 10  params {"options":["2","3","4","5","6","9","10"]}
+SOLUTION:
+  - Last digit \(0\): 2 yes, 5 yes, 10 yes. Last two digits \(30\): 4 no.
+  - Digit sum \(4 + 3 + 0 = 7\): 3 no, 9 no.
+  - \(6\) needs both \(2\) and \(3\): no.
+  - Answer: \(2,\ 5,\ 10\)
+
+### A2.list-factors@v1.L4.622880  (List all factors of a number)
+PROMPT: A crew of \(500\) people is split into equal teams. List every possible team size (including \(1\) and \(500\)).
+ANSWER: ["1","2","4","5","10","20","25","50","100","125","250","500"]  display 1,\ 2,\ 4,\ 5,\ 10,\ 20,\ 25,\ 50,\ 100,\ 125,\ 250,\ 500  params {}
+SOLUTION:
+  - Find factor pairs, testing \(1\), \(2\), \(3\), … until the pairs meet:
+  - \(1 \times 500,\ 2 \times 250,\ 4 \times 125,\ 5 \times 100,\ 10 \times 50,\ 20 \times 25\)
+  - Answer: \(1,\ 2,\ 4,\ 5,\ 10,\ 20,\ 25,\ 50,\ 100,\ 125,\ 250,\ 500\)
+
+### A2.prime-test@v1.L1.232014  (Is it prime?)
+PROMPT: Is \(26\) prime?
+ANSWER: "not prime"  display \text{not prime}  params {"options":["prime","not prime"]}
+SOLUTION:
+  - Test primes \(2\), \(3\), \(5\), … up to \(\sqrt{26}\).
+  - \(26 = 2 \times 13\), so it has more than two factors.
+  - Answer: not prime
+
+### A3.simplify@v1.L2.934718  (Simplify a fraction to simplest form)
+PROMPT: Simplify \(\frac{8}{12}\).
+ANSWER: "2/3"  display \frac{2}{3}  params {}
+SOLUTION:
+  - \(\frac{8}{12}\)
+  - The HCF of \(8\) and \(12\) is \(4\)
+  - \(8 \div 4 = 2\) and \(12 \div 4 = 3\)
+  - Answer: \(\frac{2}{3}\)
+
+### A3.improper-to-mixed@v1.L3.643869  (Improper fraction → mixed number)
+PROMPT: Write \(\frac{226}{116}\) as a mixed number.
+ANSWER: "1 55/58"  display 1\tfrac{55}{58}  params {}
+SOLUTION:
+  - \(\frac{226}{116}\)
+  - \(226 \div 116 = 1\) remainder \(110\)
+  - Simplify: \(\frac{110}{116} = \frac{55}{58}\)
+  - Answer: \(1\tfrac{55}{58}\)
+
+### A3.mixed-to-improper@v1.L4.265218  (Mixed number → improper fraction)
+PROMPT: Write \(-7\tfrac{5}{8}\) as an improper fraction.
+ANSWER: "-61/8"  display -\frac{61}{8}  params {}
+SOLUTION:
+  - \(-7\tfrac{5}{8}\)
+  - Work with the size: \(7\tfrac{5}{8}\)
+  - \(7 \times 8 = 56\)
+  - \(56 + 5 = 61\)
+  - Answer: \(-\frac{61}{8}\)
+
+### A3.reciprocal@v1.L1.398738  (Reciprocal (1 ÷ the number) of a fraction, whole number or mixed number)
+PROMPT: Find the reciprocal of \(9\).
+ANSWER: "1/9"  display \frac{1}{9}  params {}
+SOLUTION:
+  - \(9\)
+  - As one fraction: \(\frac{9}{1}\)
+  - Swap top and bottom: \(\frac{1}{9}\)
+  - Answer: \(\frac{1}{9}\)
+
+### A3.add-mixed@v1.L2.135241  (Add or subtract mixed numbers)
+PROMPT: Work out \(8\tfrac{5}{6} + 8\tfrac{3}{4}\). Give your answer as a mixed number.
+ANSWER: "17 7/12"  display 17\tfrac{7}{12}  params {}
+SOLUTION:
+  - \(8\tfrac{5}{6} + 8\tfrac{3}{4}\)
+  - Wholes: \(8 + 8 = 16\); fractions: \(\frac{10}{12} + \frac{9}{12} = \frac{19}{12}\)
+  - Carry \(1\): \(\frac{19}{12} = 1\tfrac{7}{12}\), and \(16 + 1\tfrac{7}{12} = 17\tfrac{7}{12}\)
+  - Answer: \(17\tfrac{7}{12}\)
+
+### A3.multiply@v1.L3.720966  (Multiply fractions, including by whole numbers and mixed numbers)
+PROMPT: Work out \(2\tfrac{4}{7} \times 3\tfrac{1}{12}\). Give your answer as an improper fraction in its simplest form.
+ANSWER: "111/14"  display \frac{111}{14}  params {}
+SOLUTION:
+  - \(2\tfrac{4}{7} \times 3\tfrac{1}{12}\)
+  - As fractions: \(\frac{18}{7} \times \frac{37}{12}\)
+  - Multiply tops and bottoms: \(\frac{18 \times 37}{7 \times 12} = \frac{666}{84}\)
+  - Simplify: \(\frac{666}{84} = \frac{111}{14}\)
+  - Answer: \(\frac{111}{14}\)
+
+### A3.divide@v1.L4.777781  (Divide fractions)
+PROMPT: Work out \(-\frac{1}{2} \div (-1\tfrac{1}{8}) \times (-\frac{1}{2})\). Give your answer in its simplest form.
+ANSWER: "-2/9"  display -\frac{2}{9}  params {}
+SOLUTION:
+  - \(-\frac{1}{2} \div (-1\tfrac{1}{8}) \times (-\frac{1}{2})\)
+  - As fractions: \(-\frac{1}{2} \div (-\frac{9}{8}) \times (-\frac{1}{2})\)
+  - Flip and multiply: \(-\frac{1}{2} \times (-\frac{8}{9}) \times (-\frac{1}{2}) = -\frac{8}{36}\)
+  - Simplify: \(-\frac{8}{36} = -\frac{2}{9}\)
+  - Answer: \(-\frac{2}{9}\)
+
+### A3.express-as-fraction@v1.L1.643910  (One quantity as a fraction of another (15 min as a fraction of an hour))
+PROMPT: Write \(26\) h as a fraction of \(45\) h. Give your answer in its simplest form.
+ANSWER: "26/45"  display \frac{26}{45}  params {}
+SOLUTION:
+  - \(26\) h as a fraction of \(45\) h
+  - Part over whole: \(\frac{26}{45}\)
+  - Answer: \(\frac{26}{45}\)
+
+### A4.place-value@v1.L2.664267  (Value of a digit after the point)
+PROMPT: What is the value of the digit 4 in \(92.41\)? Give it as a decimal.
+ANSWER: "0.4"  display 0.4  params {}
+SOLUTION:
+  - In \(92.41\) the 4 is 1 place after the point: the tenths place.
+  - So it is worth 4 tenths: \(4 \div 10 = 0.4\)
+  - Answer: \(0.4\)
+
+### A4.frac-to-recurring@v1.L3.124405  (Fraction → recurring decimal (1/3, 5/11, 1/6))
+PROMPT: Write \(\frac{19}{27}\) as a recurring decimal. Fill in the whole part, the digits after the point that do not repeat (leave that box empty if there are none), then the repeating block.
+ANSWER: {"boxes":["0","","703"]}  display 0.\dot{7}0\dot{3}  params {}
+SOLUTION:
+  - Divide 19 by 27: \(19 \div 27 = 0.703703\ldots\)
+  - The block 703 repeats for ever, straight after the point.
+  - Put a dot over the first and last digit of the repeating block: \(0.\dot{7}0\dot{3}\)
+  - Answer: \(0.\dot{7}0\dot{3}\)
+
+### A4.dec-to-frac@v1.L4.71475  (Terminating decimal → fraction)
+PROMPT: A shim is \(2.673\) mm thick. Write this length as a fraction in its simplest form.
+ANSWER: "2673/1000"  display \frac{2673}{1000}  params {}
+SOLUTION:
+  - 3 decimal places, so put the digits over 1000: \(2.673 = \frac{2673}{1000}\)
+  - There is no common factor, so it is already simplest.
+  - Answer: \(\frac{2673}{1000}\)
+
+### A4.recurring-to-frac@v1.L1.16479  (Recurring decimal → fraction)
+PROMPT: Write \(0.\dot{8}\) as a fraction in its simplest form.
+ANSWER: "8/9"  display \frac{8}{9}  params {}
+SOLUTION:
+  - Let \(x = 0.\dot{8}\). The block has 1 digit.
+  - Subtract so the repeats cancel: \(10x - x = 8.\dot{8} - 0.\dot{8} = 8\), so \(9x = 8\)
+  - \(x = \frac{8}{9}\)
+  - Answer: \(\frac{8}{9}\)
+
+### A4.add-sub@v1.L2.281209  (Add and subtract decimals)
+PROMPT: Work out \(2 + 91.9\).
+ANSWER: "93.9"  display 93.9  params {}
+SOLUTION:
+  - Line up the decimal points; fill gaps with zeros: \(2.0 + 91.9\)
+  - Add column by column from the right: \(93.9\)
+  - Answer: \(93.9\)
+
+### A5.as-percent@v1.L3.5316  (One number as a percentage of another)
+PROMPT: Write \(38\) as a percentage of \(34\). Give your answer to 1 decimal place.
+ANSWER: "111.8"  display 111.8\%  params {"dp":1,"exact":"1900/17"}
+SOLUTION:
+  - Divide the part by the whole: \(38 \div 34 = 1.11764\ldots\)
+  - Multiply by 100: \(111.7647\ldots\)
+  - Round to 1 decimal place: \(111.8\)
+  - Answer: \(111.8\%\)
+
+### A5.multiplier@v1.L4.594446  (Increase or decrease using a multiplier (×1.15, ×0.85), including discounts and tax (VAT, value added tax))
+PROMPT: A part costs £209.96 before VAT. VAT of 15% is added. Find the price including VAT, in £. Give your answer to 2 decimal places.
+ANSWER: "241.45"  display \pounds241.45  params {"dp":2,"money":true,"exact":"241.454"}
+SOLUTION:
+  - Multiplier: \(1 + 0.15 = 1.15\)
+  - \(209.96 \times 1.15 = 241.454\)
+  - Round to 2 decimal places: \(241.45\)
+  - Answer: \(\pounds241.45\)
+
+### A5.percent-change@v1.L1.546311  (Find the percentage change)
+PROMPT: A value changes from \(100\) to \(70\). Find the percentage decrease. Give your answer to 1 decimal place.
+ANSWER: "30.0"  display 30.0\%  params {"dp":1,"exact":"30"}
+SOLUTION:
+  - Change: \(100 - 70 = 30\)
+  - Divide by the original and multiply by 100: \(30 \div 100 \times 100 = 30\)
+  - This is exact; to 1 decimal place: \(30.0\)
+  - Answer: \(30.0\%\) decrease
+
+### A5.repeated-change@v1.L2.316356  (Repeated percentage change (compound interest, depreciation))
+PROMPT: A pump delivers 60 646 litres per hour. Wear cuts its output by 14% each year. Find its output after 3 years, in litres per hour. Give your answer to 1 decimal place.
+ANSWER: "38574.3"  display 38\,574.3  params {"dp":1,"exact":"38574.252176"}
+SOLUTION:
+  - Multiplier each year: \(0.86\)
+  - After 3 years: \(60\,646 \times 0.86^{3} = 38\,574.2521\ldots\)
+  - Round to 1 decimal place: \(38\,574.3\)
+  - Answer: \(38\,574.3\)
+
+### A5.percent-error@v1.L3.443378  (Percentage error of a measurement against a reference)
+PROMPT: A cable measured as 41.36 m is really 40 m long. Find the percentage error. Give your answer to 1 decimal place.
+ANSWER: "3.4"  display 3.4\%  params {"dp":1,"exact":"3.4"}
+SOLUTION:
+  - Error: \(41.36 - 40\), size \(1.36\)
+  - Divide by the true (reference) value, then × 100: \(1.36 \div 40 \times 100 = 3.4\)
+  - This is exact; to 1 decimal place: \(3.4\)
+  - Answer: \(3.4\%\)
+
+### A6.simplify-ratio@v1.L4.856921  (Simplify a ratio (change units first if needed))
+PROMPT: Amir has \(45\text{p}\) and Bea has \(\pounds3.70\). Write the ratio of the first to the second in its simplest form.
+ANSWER: {"boxes":["9","74"]}  display 9 : 74  params {}
+SOLUTION:
+  - Change to the same unit (p): \(45 : 370\)
+  - The highest common factor of 45 and 370 is 5; divide both by 5: \(9 : 74\)
+  - Answer: \(9 : 74\)
+
+### A6.share@v1.L1.982589  (Share an amount in a ratio)
+PROMPT: £168 is shared between Ivan and Dana in the ratio \(2 : 5\). Work out each person's share in £, in the order Ivan and Dana.
+ANSWER: ["48.00","120.00"]  display \pounds48.00,\ \pounds120.00  params {"n":2,"items":{"type":"decimal","exact":true,"money":true}}
+SOLUTION:
+  - Total parts: \(2 + 5 = 7\); one part is \(168 \div 7 = 24\)
+  - Multiply each ratio number by one part: \(2 \times 24 = 48,\ 5 \times 24 = 120\)
+  - Answer: Ivan £48.00, Dana £120.00
+
+### A6.unit-rate@v1.L2.707506  (Unit rate and best buy)
+PROMPT: A van travels 102 km in 3 hours. Find its average speed, in km per hour. Give your answer to 2 decimal places.
+ANSWER: "34.00"  display 34.00  params {"dp":2,"exact":"34"}
+SOLUTION:
+  - Divide what you want "per" by the other amount: \(102 \div 3 = 34\)
+  - This is exact; to 2 dp: \(34.00\)
+  - Answer: \(34.00\)
+
+### A6.proportion@v1.L3.351577  (Solve a proportion by cross-multiplying)
+PROMPT: Solve \(\frac{x}{2.7} = \frac{2.4}{3.24}\). Give \(x\) as a fraction or whole number.
+ANSWER: "2"  display 2  params {}
+SOLUTION:
+  - Cross-multiply: \(x \times 3.24 = 2.7 \times 2.4\)
+  - \(x = \frac{2.4 \times 2.7}{3.24} = 2\)
+  - Answer: \(x = 2\)
+
+### A6.scale@v1.L4.626668  (Scale drawings and maps)
+PROMPT: A plan has scale \(1 : 50\). In real life a wall is 6.6 m long. How long is it on the plan, in cm?
+ANSWER: "13.2"  display 13.2\text{ cm}  params {"unit":"cm"}
+SOLUTION:
+  - In cm: \(6.6\text{ m} = 660\text{ cm}\)
+  - Map length: \(660 \div 50 = 13.2\text{ cm}\)
+  - Answer: \(13.2\text{ cm}\)
+
+### A6.direct-inverse@v1.L1.882114  (Direct (y = kx) and inverse (y = k/x) proportion: find k, then a value)
+PROMPT: y is directly proportional to x. When \(x = 3\), \(y = 18\). Find \(y\) when \(x = 11\). Give your answer to 3 significant figures.
+ANSWER: "66.0"  display 66.0  params {"sf":3,"exact":"66"}
+SOLUTION:
+  - Write the rule: \(y = kx\)
+  - Find k: \(k = 18 \div 3 = 6\)
+  - Use k: \(y = 6 \times 11 = 66\)
+  - To 3 significant figures: \(66.0\)
+  - Answer: \(y = 66.0\)
+
+### A7.add-sub@v1.L2.711023  (Add and subtract negatives)
+PROMPT: Work out \(-18 + (-41)\).
+ANSWER: "-59"  display -59  params {}
+SOLUTION:
+  - \(-18 + (-41) = -18 - 41 = -59\) (adding \(-41\) is subtracting \(41\))
+  - Answer: \(-59\)
+
+### A7.mult-div@v1.L3.965415  (Multiply and divide with signs)
+PROMPT: Work out \(-4 \times 5 \div (-4) \div (-5)\).
+ANSWER: "-1"  display -1  params {}
+SOLUTION:
+  - \((-4) \times 5 = -20\) (different signs give a negative)
+  - \((-20) \div (-4) = 5\) (same signs give a positive)
+  - \(5 \div (-5) = -1\) (different signs give a negative)
+  - Answer: \(-1\)
+
+### A7.abs@v1.L4.656126  (Absolute value (size, ignoring sign))
+PROMPT: At noon it is \(-5\) °C in Anchorage and \(-9\) °C in Moscow. What is the difference between the two temperatures, in °C?
+ANSWER: "4"  display 4  params {}
+SOLUTION:
+  - The difference is the size of the gap: \(\lvert -5 - (-9) \rvert\)
+  - \(-5 - (-9) = 4\), and \(\lvert 4 \rvert = 4\)
+  - Answer: \(4\)
+
+### A7.signed-fractions@v1.L1.292156  (Add and subtract signed fractions and mixed numbers)
+PROMPT: Work out \(-\frac{1}{10} + \frac{1}{2}\). Give your answer as a fraction in its simplest form.
+ANSWER: "2/5"  display \frac{2}{5}  params {}
+SOLUTION:
+  - Use the common bottom 10: \(\frac{-1}{10} + \frac{5}{10}\)
+  - Work out the tops: \(-1 + 5 = 4\), giving \(\frac{4}{10}\)
+  - Simplify: \(\frac{2}{5}\)
+  - Answer: \(\frac{2}{5}\)
+
+### A8.powers@v1.L2.120424  (Whole-number powers (2⁵))
+PROMPT: Work out \(5^{3}\).
+ANSWER: "125"  display 125  params {}
+SOLUTION:
+  - \(5^{3}\) means 3 lots of 5 multiplied: \(5 \times 5 \times 5\)
+  - \(5^{3} = 125\)
+  - Answer: \(125\)
+
+### A8.index-laws@v1.L3.508087  (Index laws (US: exponent laws): multiply, divide, power of a power)
+PROMPT: Simplify \((p^{-3})^{-3} \times p^{-4}\). Write your answer as a single power of \(p\).
+ANSWER: {"boxes":["5"]}  display p^{5}  params {"pattern":"p^_"}
+SOLUTION:
+  - \((p^{-3})^{-3} \times p^{-4}\)
+  - Bracket first: \(-3 \times (-3) = 9\); then add \((-4)\): \(5\)
+  - Answer: \(p^{5}\)
+
+### A8.zero-neg-index@v1.L4.753198  (Zero and negative indices)
+PROMPT: Work out \(2^{-1} + \left(-4\right)^{-1}\). Give your answer as a fraction in its simplest form or a whole number.
+ANSWER: "1/4"  display \frac{1}{4}  params {}
+SOLUTION:
+  - A negative power means flip the base: \(2^{-1} = \frac{1}{2}\)
+  - A negative power means flip the base: \(\left(-4\right)^{-1} = -\frac{1}{4}\)
+  - \(\frac{1}{2} + \left(-\frac{1}{4}\right) = \frac{1}{4}\)
+  - Answer: \(\frac{1}{4}\)
+
+### A8.roots@v1.L1.972431  (Square and cube roots of perfect squares and cubes)
+PROMPT: Work out \(\sqrt{16}\).
+ANSWER: "4"  display 4  params {}
+SOLUTION:
+  - Find the number that times itself gives 16: \(4 \times 4 = 16\)
+  - Answer: \(4\)
+
+### A8.surd-simplify@v1.L2.451595  (Simplify a square root (√12 = 2√3))
+PROMPT: Simplify \(\sqrt{32}\). Write it as \(k\sqrt{m}\) with \(m\) as small as possible.
+ANSWER: {"boxes":["4","2"]}  display 4\sqrt{2}  params {}
+SOLUTION:
+  - The largest square factor of 32 is 16: \(32 = 16 \times 2\)
+  - \(\sqrt{32} = \sqrt{16} \times \sqrt{2} = 4\sqrt{2}\)
+  - Answer: \(4\sqrt{2}\)
+
+### A8.standard-form-calc@v1.L3.826777  (Calculate in standard form)
+PROMPT: Work out \((5.7 \times 10^{9}) \times (4.4 \times 10^{7})\). Give your answer in standard form.
+ANSWER: {"boxes":["2.508","17"]}  display 2.508 \times 10^{17}  params {}
+SOLUTION:
+  - Multiply the numbers: \(5.7 \times 4.4 = 25.08\)
+  - Add the powers of 10: \(9 + 7 = 16\), giving \(25.08 \times 10^{16}\)
+  - Adjust so the first number is between 1 and 10: \(2.508 \times 10^{17}\)
+  - Answer: \(2.508 \times 10^{17}\)
+
+### A8.sig-figs@v1.L4.786765  (Round to significant figures (sf))
+PROMPT: A current is measured as \(0.072459\) A. Round this to 2 significant figures.
+ANSWER: "0.072"  display 0.072  params {"sf":2,"exact":"0.072459"}
+SOLUTION:
+  - The first significant figure is the first non-zero digit; 2 sf ends at 3 decimal places
+  - The next digit is 4: less than 5, so round down
+  - \(0.072459 \approx 0.072\)
+  - Answer: \(0.072\)
+
+### A8.bounds@v1.L1.155694  (Upper and lower bounds (error interval))
+PROMPT: A number \(x\) is \(83\) to the nearest whole number. Write the error interval for \(x\).
+ANSWER: {"boxes":["82.5","83.5"]}  display 82.5 \le x < 83.5  params {}
+SOLUTION:
+  - Half of the rounding unit is \(0.5\)
+  - Lower bound \(83 - 0.5 = 82.5\); upper bound \(83 + 0.5 = 83.5\)
+  - The upper bound itself would round up, so use \(<\) at the top
+  - Answer: \(82.5 \le x < 83.5\)
+
+### A8.tolerance@v1.L2.88480  (Tolerance band: 4.7 kΩ ± 5% → minimum and maximum)
+PROMPT: A component is marked \(47\) µF ± 1%. Work out its minimum and maximum values in µF.
+ANSWER: ["46.53","47.47"]  display 46.53,\ 47.47  params {}
+SOLUTION:
+  - 1% of \(47\) is \(0.47\)
+  - Minimum \(47 - 0.47 = 46.53\); maximum \(47 + 0.47 = 47.47\)
+  - Answer: \(46.53,\ 47.47\)
+
+### A9.metric@v1.L3.698002  (Metric conversions: length (mm, cm, m, km), mass (g, kg, t) and capacity (ml, l, cm³))
+PROMPT: Convert \(7470\) cm³ to l.
+ANSWER: "7.47"  display 7.47  params {}
+SOLUTION:
+  - Converting to a bigger unit gives a smaller number
+  - \(1\) l = \(1000\) cm³, so divide: \(7470 \div 1000 = 7.47\) l
+  - Answer: \(7.47\)
+
+### A9.area-units@v1.L4.156551  (Area units: mm² ↔ cm² ↔ m²)
+PROMPT: A rectangular cross-section measures \(136\) mm by \(0.44\) m. Work out its area in m². Give your answer in standard form.
+ANSWER: {"boxes":["5.984","-2"]}  display 5.984 \times 10^{-2}  params {}
+SOLUTION:
+  - Change every length to metres first: \(136\) mm = \(0.136\) m
+  - Multiply: \(0.136 \times 0.44 = 0.05984\) m²
+  - In standard form: \(5.984 \times 10^{-2}\)
+  - Answer: \(5.984 \times 10^{-2}\)
+
+### A9.si-prefix@v1.L1.581682  (SI prefixes from pico (10⁻¹²) to tera (10¹²))
+PROMPT: Write \(5\) MΩ in ohms (Ω). Give your answer in standard form.
+ANSWER: {"boxes":["5","6"]}  display 5 \times 10^{6}  params {}
+SOLUTION:
+  - mega (M) means \(\times 10^{6}\)
+  - \(5 \times 10^{6}\)
+  - Answer: \(5 \times 10^{6}\)
+
+### A9.time@v1.L2.70956  (Time: h, min, s (1.5 h = 1 h 30 min))
+PROMPT: Write \(9360\) seconds in hours and minutes.
+ANSWER: {"boxes":["2","36"]}  display 2\text{ h } 36\text{ min}  params {}
+SOLUTION:
+  - First change to minutes: \(9360 \div 60 = 156\) min
+  - \(156 \div 60 = 2\) remainder \(36\)
+  - Answer: \(2\text{ h } 36\text{ min}\)
+
+### A9.compound-measures@v1.L3.361043  (Speed, density and pressure)
+PROMPT: A sample: mass \(3.26\) g, density \(4130\) kg/m³. Work out the volume in cm³. Give your answer to 3 significant figures.
+ANSWER: "0.789"  display 0.789\ \text{cm}^{3}  params {"sf":3,"exact":"326/413"}
+SOLUTION:
+  - Convert: \(3.26\) g = \(0.00326\) kg
+  - Use volume = mass ÷ density: \(0.000000789346\dots\) m³
+  - Convert to cm³: \(0.000000789346\dots\) m³ = \(0.789346\dots\) cm³
+  - \(0.789346\dots\) cm³ is \(0.789\) to 3 sf
+  - Answer: \(0.789\ \text{cm}^{3}\)
+
+### A9.unit-analysis@v1.L4.267038  (What unit comes out (V ÷ A → Ω, J ÷ s → W))
+PROMPT: In \(F = ma\), \(m\) is in kg and \(a\) is in m/s². What is the unit of \(F\)?
+ANSWER: "N"  display \text{N}  params {"options":["kg/s²","Pa","N","J"]}
+SOLUTION:
+  - Write what each unit means and combine them
+  - Here a newton is kg × m/s²
+  - Answer: \(\text{N}\)
+
+### A10.bin-to-dec@v1.L1.980328  (Binary → decimal, including the value of one digit)
+PROMPT: Convert \(1000_2\) to decimal.
+ANSWER: "8"  display 8  params {}
+SOLUTION:
+  - Place values from the right: 1, 2, 4, 8, 16, … (powers of 2 starting at \(2^0\))
+  - There is only one 1, in the place worth \(8\)
+  - Answer: \(8\)
+
+### A10.dec-to-bin@v1.L2.832965  (Decimal → binary)
+PROMPT: Convert \(93\) to binary. Write it with 8 digits (use leading zeros).
+ANSWER: {"boxes":["0","1","0","1","1","1","0","1"]}  display 0101\,1101_2  params {"width":8}
+SOLUTION:
+  - Divide by 2 again and again, noting the remainders: 1, 0, 1, 1, 1, 0, 1 (first to last)
+  - Read the remainders from the last to the first: \(1011101\)
+  - Pad to 8 digits: \(0101\,1101_2\)
+  - Answer: \(0101\,1101_2\)
+
+### A10.hex-dec@v1.L3.856856  (Hexadecimal (base 16) ↔ decimal)
+PROMPT: Convert the decimal number \(1510\) to hexadecimal.
+ANSWER: {"boxes":["5","E","6"]}  display \text{5E6}_{16}  params {"pattern":"digits(3)","base":16}
+SOLUTION:
+  - Divide by 16 again and again; the remainders are 6, 14, 5 (first to last)
+  - Write remainders 10–15 as A–F and read from the last to the first: \(\text{5E6}_{16}\)
+  - Answer: \(\text{5E6}_{16}\)
+
+### A10.bin-hex@v1.L4.631330  (Binary ↔ hexadecimal by groups of 4)
+PROMPT: A status byte reads \(0011\,0010_2\). Write it in hexadecimal.
+ANSWER: {"boxes":["3","2"]}  display \text{32}_{16}  params {"pattern":"digits(2)","base":16}
+SOLUTION:
+  - Split into groups of 4 from the right: 0011 0010
+  - Each group is one hex digit: 0011 = 3, 0010 = 2
+  - Answer: \(\text{32}_{16}\)
+
+### A10.bin-add@v1.L1.373718  (Binary addition)
+PROMPT: Work out \(0100_2 + 1110_2\). Give the answer in binary with 5 digits (use leading zeros).
+ANSWER: {"boxes":["1","0","0","1","0"]}  display 1\,0010_2  params {"pattern":"digits(5)","base":2,"width":5}
+SOLUTION:
+  - Add column by column from the right (column 1 is the units). Columns with a carry: column 3: 1 + 1 = 10, write 0 carry 1; column 4: 0 + 1 + 1 = 10, write 0 carry 1; the last carry 1 goes into column 5
+  - \(0100_2 + 1110_2 = 1\,0010_2\)
+  - Answer: \(1\,0010_2\)
+
+### F56.permutations@v1.L2.437156  (Permutations nPr (order matters))
+PROMPT: \(9\) runners are in a race. In how many different ways can the 1st, 2nd and 3rd places be filled?
+ANSWER: "504"  display 504  params {}
+SOLUTION:
+  - Order matters, so use \({}^{9}P_{3} = \dfrac{9!}{6!}\)
+  - \(9 \times 8 \times 7 = 504\)
+  - Answer: \(504\)
+
+### F56.combinations@v1.L3.696078  (Combinations nCr (order doesn't matter))
+PROMPT: A quality inspector picks \(6\) of \(14\) cables to test. How many different selections are there?
+ANSWER: "3003"  display 3003  params {}
+SOLUTION:
+  - Order does not matter, so use \({}^{14}C_{6} = \dfrac{14!}{6! \times 8!}\)
+  - \(\dfrac{14 \times 13 \times 12 \times 11 \times 10 \times 9}{6 \times 5 \times 4 \times 3 \times 2 \times 1} = \dfrac{2\,162\,160}{720} = 3003\)
+  - Answer: \(3003\)
+
+### F56.repeats@v1.L4.190507  (Arrangements with repeated items (letters of LETTER))
+PROMPT: How many arrangements of the letters of CALCULUS begin with L?
+ANSWER: "1260"  display 1260  params {}
+SOLUTION:
+  - Put one L first, then arrange the other 7 letters: ACCLSUU
+  - \(\dfrac{7!}{2! \times 2!} = 1260\)
+  - Answer: \(1260\)

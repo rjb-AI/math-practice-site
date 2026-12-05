@@ -92,7 +92,8 @@ async function run(browser, W, H) {
   await layoutChecks('home'); await shot('01-home');
 
   // ---- Train: right, wrong twice -> solution -> rescue (fresh one) -> right
-  await page.click('text=Train');
+  ok(await page.isVisible('text=Start with a quick placement'), `${tag} fresh home leads with the placement (R2-1)`);
+  await page.click('a.btn:text-is("Train")');
   await waitProblem(); await shot('02-train-problem'); await layoutChecks('train'); await boxAboveKeypad('train');
   ok(/1 of \d+/.test(await page.textContent('.hdr')), `${tag} train shows progress "1 of N"`);
   const hasHint = await page.locator('button', { hasText: /^Hint$/ }).count();

@@ -1,0 +1,18 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://127.0.0.1:8821",
+      "localStorage": [
+        {
+          "name": "mathPractice.placement.v1",
+          "value": "{\"done\":true}"
+        },
+        {
+          "name": "math-practice.engine.v1",
+          "value": "{\"v\":1,\"settings\":{\"weeklyTarget\":8},\"skills\":{\"A1.place-value\":{\"mastered\":2,\"placed\":0,\"hist\":{\"3\":[true,true]},\"review\":{\"level\":2,\"stage\":0,\"dueDay\":20793}},\"A1.round-whole\":{\"mastered\":1,\"placed\":0,\"hist\":{\"2\":[true,true,true,false,false,true],\"3\":[true]},\"review\":{\"level\":1,\"stage\":0,\"dueDay\":20793}},\"A1.add\":{\"mastered\":2,\"placed\":0,\"hist\":{\"3\":[true,false,false,true,true],\"4\":[true]},\"review\":{\"level\":2,\"stage\":0,\"dueDay\":20793}}},\"coast\":{\"streak\":3,\"last\":[true,true,true,true,true,true,false,true,true,true,false,true,false,true,true,true,false,true,true,true]},\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null},\"session\":{\"key\":\"train:1796449004891\",\"rescues\":{\"A1.add\":2,\"A1.round-whole\":2},\"prereqSuggested\":{}},\"log\":[{\"at\":1796448977841,\"subskill\":\"A1.add\",\"level\":1,\"how\":\"jump\"},{\"at\":1796448977841,\"subskill\":\"A1.add\",\"level\":2,\"how\":\"jump\"},{\"at\":1796448979325,\"subskill\":\"A1.place-value\",\"level\":1,\"how\":\"level\"},{\"at\":1796448979679,\"subskill\":\"A1.round-whole\",\"level\":1,\"how\":\"level\"},{\"at\":1796449012192,\"subskill\":\"A1.place-value\",\"level\":2,\"how\":\"level\"}],\"sprint\":{},\"stats\":{\"rescues\":4,\"jumpOffered\":1,\"jumpPassed\":1,\"jumpFailed\":0,\"prereqSuggested\":0}}"
+        }
+      ]
+    }
+  ]
+}

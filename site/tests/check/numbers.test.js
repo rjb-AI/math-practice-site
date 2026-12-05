@@ -154,3 +154,19 @@ table('mixed number', [
   [MX, '2 3/4', '3 3/4', 'wrong'],
   [MX, '-3/4', '-3/4', 'correct'],
 ]);
+
+// R1-13 (round 2): params.exact is the unrounded value; extra digits count only when they match it
+const D2X = { type: 'decimal', dp: 2, exact: '3.14159' };
+const S3X = { type: 'decimal', sf: 3, exact: '1234/7' }; // 176.2857…
+table('decimal with params.exact', [
+  [D2X, '3.14', '3.14', 'correct'],
+  [D2X, '3.14', '3.1416', 'correct-note', /Round to 2 dp next time/],
+  [D2X, '3.14', '3.141', 'correct-note'],
+  [D2X, '3.14', '3.144', 'wrong', /Round to 2 dp as asked/],
+  [D2X, '3.14', '3.140', 'wrong', /as asked/],
+  [D2X, '3.14', '3.15', 'wrong'],
+  [S3X, '176', '176.29', 'correct-note'],
+  [S3X, '176', '176.4', 'wrong', /as asked/],
+  [{ type: 'decimal', dp: 2, money: true, exact: '169.2' }, '169.20', '169.200', 'right-value'],
+  [{ type: 'decimal', dp: 2, exact: true }, '3.14', '3.1416', 'correct-note'], // the boolean flag is not a value
+]);

@@ -24,21 +24,28 @@ function addColumns(terms) {
     const col = ds.map((d) => d[i]).filter((x) => x !== undefined); const s = col.reduce((a, b) => a + b, 0) + carry;
     const sum = col.join(' + ') + (carry ? ` + ${carry}` : '');
     const nc = Math.floor(s / 10);
-    parts.push(`${PLACE[i]} ${m(`${sum} = ${s}`)}${nc ? `, write ${m(s % 10)} carry ${m(nc)}` : ''}`);
+    parts.push(col.length === 1 && !carry ? `${PLACE[i]}: bring down ${m(s)}` : `${PLACE[i]} ${m(`${sum} = ${s}`)}${nc ? `, write ${m(s % 10)} carry ${m(nc)}` : ''}`);
     carry = nc;
   }
   if (carry) parts.push(`carry ${m(carry)} to the ${PLACE[len]}`);
   return parts;
 }
-// column subtraction a − b (a > b), with borrowing (across zeros as needed)
+// column subtraction a − b (a > b), with borrowing (across zeros as needed); a reduced digit is shown ("4 becomes 3")
 function subColumns(a, b) {
   const da = digits(a).reverse(), db = digits(b).reverse(); const parts = []; let borrow = 0;
   for (let i = 0; i < da.length; i++) {
-    const had = borrow; let top = da[i] - borrow; const bot = db[i] || 0; let note = '';
-    if (top < bot) { top += 10; borrow = 1; note = ' (borrow 1 from the next column)'; } else borrow = 0;
+    const had = borrow; let top = da[i]; const bot = db[i] || 0; const pre = [];
     if (i >= db.length && !had) { if (da.slice(i).some((x) => x)) parts.push(`bring down the rest`); break; }
+    borrow = 0;
+    if (had) {
+      if (top > 0) { pre.push(`${m(top)} becomes ${m(top - 1)}`); top -= 1; }
+      else { pre.push(`${m(0)} becomes ${m(9)} (it borrows from the next column too)`); top = 9; borrow = 1; }
+    }
     if (i === da.length - 1 && i >= db.length && top === 0) break;
-    parts.push(`${PLACE[i]} ${m(`${top} - ${bot} = ${top - bot}`)}${note}`);
+    let work;
+    if (top < bot) { borrow = 1; work = `${m(`${top} - ${bot}`)} needs a borrow: ${m(`${top + 10} - ${bot} = ${top + 10 - bot}`)}`; }
+    else work = m(`${top} - ${bot} = ${top - bot}`);
+    parts.push(`${PLACE[i]} ${pre.length ? pre.join('') + ', then ' : ''}${work}`);
   }
   return parts;
 }
@@ -138,7 +145,7 @@ gens['A1.subtract'] = {
     let acc = terms[0];
     ops.forEach((o, i) => {
       const t = terms[i + 1]; const nx = o === '+' ? acc + t : acc - t;
-      if (o === '-') sol.push(`${m(`${nf(acc)} - ${nf(t)}`)}, columns from the right: ${subColumns(acc, t).join('; ')}. So ${m(`${nf(acc)} - ${nf(t)} = ${nf(nx)}`)}`);
+      if (o === '-') sol.push(`${ops.length > 1 ? `${m(`${nf(acc)} - ${nf(t)}`)}, columns` : 'Columns'} from the right: ${subColumns(acc, t).join('; ')}. So ${m(`${nf(acc)} - ${nf(t)} = ${nf(nx)}`)}`);
       else sol.push(`${m(`${nf(acc)} + ${nf(t)} = ${nf(nx)}`)}`);
       acc = nx;
     });

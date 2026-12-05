@@ -62,7 +62,7 @@ The checker compares the learner's input to `answer.value` under the resolved sp
 | Type | `value` | Notes / params |
 |---|---|---|
 | integer | `"12"`, `"-3"` | |
-| decimal | `"3.14"` | params `{dp: 2}` or `{sf: 3}` when the problem states rounding; the value keeps trailing zeros (`"2.10"`, `"10.0"`); money answers (an amount in £ asked for) add `{money: true}` and the value and display always have 2 dp (`"169.20"`, `"106.00"`; `core/num.js moneyAnswer`). Estimates in £ are rounding answers, not money |
+| decimal | `"3.14"` | params `{dp: 2}` or `{sf: 3}` when the problem states rounding, plus `exact`: the unrounded value as a string (`core/num.js exactKey`: decimal text if it terminates, else `"p/q"`); the checker accepts extra digits (trailing zeros included) only when they are within one unit of the last typed digit of `exact`, otherwise `wrong` with the note "Round to … as asked" (`exact: true` stays the older boolean "exact only" flag); the value keeps trailing zeros (`"2.10"`, `"10.0"`); money answers (an amount in £ asked for) add `{money: true}` and the value and display always have 2 dp (`"169.20"`, `"106.00"`; `core/num.js moneyAnswer`). Estimates in £ are rounding answers, not money |
 | fraction | `"7/12"`, `"-7/12"`, `"3"` | spec `simplest: true` → form check |
 | mixed-number | `"2 3/4"`, `"-2 3/4"`, `"3/4"`, `"3"` | |
 | choice | `"<"`; multi-select: array of option strings in option order | params `{options: ["<","=",">"]}` if not in spec |
@@ -72,7 +72,7 @@ The checker compares the learner's input to `answer.value` under the resolved sp
 | complex | `"3+4j"` or `{"mod":"5","arg":"53.1"}` | |
 | interval | `"(2, inf)"`, `"[-1, 3)"` | |
 | point / vector | `["3","-1"]` | |
-| template | `{"boxes": ["15","12"]}` | params `{pattern: "2 _/12"}`. Numeric boxes are compared **exactly** for exact numbers; a box holding a rounded value needs params `{sf}` or `{dp}` (no 3-sf default for exact numbers). Kinds: **digits** (one encoding for generator, input and checker, `core/spec.js digitsPattern`): `{boxes: [one digit each]}`, hex upper case, params `{pattern: "digits(N)" or "digits(fit)", base}` (skills.json's `{form:'digits', size}` means the same); the input shows ONE wide box and splits the typed digits one per box; the checker compares the digit strings, leading zeros aside, whatever the box count; **prefix** `{boxes: ["4.7", "m"]}` (micro = µ U+00B5); **standard form** `{boxes: [a, n]}`; recurring decimal `{boxes: [whole, nonrep, rep]}` (nonrep may be `""`: the input lets the middle box stay empty and sends `""`) |
+| template | `{"boxes": ["15","12"]}` | params `{pattern: "2 _/12"}`. Numeric boxes are compared **exactly** for exact numbers; a box holding a rounded value needs params `{sf}` or `{dp}` (no 3-sf default for exact numbers). Kinds: **digits** (one encoding for generator, input and checker, `core/spec.js digitsPattern`): `{boxes: [one digit each]}`, hex upper case, params `{pattern: "digits(N)" or "digits(fit)", base}` (skills.json's `{form:'digits', size}` means the same); the input shows ONE wide box and splits the typed digits one per box; the checker compares the digit strings, leading zeros aside, whatever the box count; when the question states the number of digits, params `{width: N}` makes the leading zeros required (fewer or more digits → `right-value`, "Write all N digits"); **prefix** `{boxes: ["4.7", "m"]}` (micro = µ U+00B5); **standard form** `{boxes: [a, n]}`; recurring decimal `{boxes: [whole, nonrep, rep]}` (nonrep may be `""`: the input lets the middle box stay empty and sends `""`) |
 | parts | `{"a": <value>, "b": <value>}` | spec gives each part's type |
 
 `answer.display` is the LaTeX shown when revealing the answer.
@@ -108,7 +108,7 @@ weekly(state, now) → {target, gained}
 testOut(state, catalog, topic, results) → {state, passed}
 saveState(state) / loadState() / exportState(state) → string / importState(string)  // localStorage with try/catch; export is gzip-free JSON text
 ```
-Rules: MVP Plan §2 and §3 (5 of last 6 → level up; coasting detector 10 in a row or ≥ 90% of last 20 → 3-problem jump test; 2–3 stretch per session; stuck rescue after 2 wrong, capped at 3 failed rescue problems (then move on, sub-skill due for review tomorrow, event `rescue-ended`); spaced review at 1, 3, 7, 21 days; session mix 60/25/15; weekly target default 8; free practice never counts as progress). Defaults live in one exported `RULES` object.
+`serveItem(state, catalog, item, {exclude})`: a finished frontier slot goes to the first frontier sub-skill not in `exclude` (the session's working set). Stretch items that preview the next sub-skill carry `preview: true`. The app's Train session is always exactly 20 problems: rescue, detour and jump-test problems take slots from the 20; the session (items, position, stats, current problem) is saved in localStorage and dropped after 24 h. Rules: MVP Plan §2 and §3 (5 of last 6 → level up; coasting detector 10 in a row or ≥ 90% of last 20 → 3-problem jump test; 2–3 stretch per session; stuck rescue after 2 wrong, capped at 3 failed rescue problems (then move on, sub-skill due for review tomorrow, event `rescue-ended`); spaced review at 1, 3, 7, 21 days; session mix 60/25/15; weekly target default 8; free practice never counts as progress). Defaults live in one exported `RULES` object.
 
 ## 7. Figure API (`src/figure/index.js`)
 
@@ -119,7 +119,7 @@ Spec types (MVP): `numberLine`, `angleAtPoint`, `parallelLines`, `triangle` (sid
 
 ## 8. UI (app agent)
 
-Screens: Home (Train, Free practice, Fluency sprint, Full problems, Topics, Settings, weekly target, frontier), Session (one problem at a time, keypad at bottom, feedback card, worked solution on reveal, stuck rescue, stretch label), Topics list (status per sub-skill: levels gained), Settings (weekly target, export/import progress). Hash routes `#home`, `#train`, `#practice`, `#sprint`, `#full`, `#topics`, `#settings`. KaTeX from `vendor/katex/`. The UI only calls the APIs in §4–7 and `src/gen/index.js`; until a module exists, code against the documented API.
+Screens: Home (Train, Free practice, Fluency sprint, Full problems, Topics, Settings, weekly target, frontier), Session (one problem at a time, keypad at bottom, feedback card, worked solution on reveal, stuck rescue, stretch label), Topics list (status per sub-skill: levels gained), Settings (weekly target, export/import progress). First visit: Home leads with a placement walk (`#placement`) that offers each built topic's test-out in study order. Hash routes `#home`, `#train`, `#placement`, `#practice`, `#sprint`, `#full`, `#topics`, `#settings`. KaTeX from `vendor/katex/`. The UI only calls the APIs in §4–7 and `src/gen/index.js`; until a module exists, code against the documented API.
 
 ## 9. Tests
 

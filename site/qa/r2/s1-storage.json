@@ -1,0 +1,18 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://127.0.0.1:8821",
+      "localStorage": [
+        {
+          "name": "mathPractice.placement.v1",
+          "value": "{\"done\":true}"
+        },
+        {
+          "name": "math-practice.engine.v1",
+          "value": "{\"v\":1,\"settings\":{\"weeklyTarget\":8},\"skills\":{\"A1.place-value\":{\"mastered\":1,\"placed\":0,\"hist\":{\"2\":[true]},\"review\":{\"level\":1,\"stage\":0,\"dueDay\":20793}},\"A1.round-whole\":{\"mastered\":1,\"placed\":0,\"hist\":{\"2\":[true]},\"review\":{\"level\":1,\"stage\":0,\"dueDay\":20793}},\"A1.add\":{\"mastered\":2,\"placed\":0,\"hist\":{\"3\":[true],\"4\":[true]},\"review\":{\"level\":2,\"stage\":0,\"dueDay\":20793}}},\"coast\":{\"streak\":7,\"last\":[true,true,true,true,true,true,true]},\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null},\"session\":{\"key\":\"train:1796448973960\",\"rescues\":{},\"prereqSuggested\":{}},\"log\":[{\"at\":1796448977841,\"subskill\":\"A1.add\",\"level\":1,\"how\":\"jump\"},{\"at\":1796448977841,\"subskill\":\"A1.add\",\"level\":2,\"how\":\"jump\"},{\"at\":1796448979325,\"subskill\":\"A1.place-value\",\"level\":1,\"how\":\"level\"},{\"at\":1796448979679,\"subskill\":\"A1.round-whole\",\"level\":1,\"how\":\"level\"}],\"sprint\":{},\"stats\":{\"rescues\":0,\"jumpOffered\":1,\"jumpPassed\":1,\"jumpFailed\":0,\"prereqSuggested\":0}}"
+        }
+      ]
+    }
+  ]
+}

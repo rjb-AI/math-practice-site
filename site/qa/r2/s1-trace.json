@@ -1,0 +1,644 @@
+{
+ "trace": [
+  {
+   "n": 0,
+   "hdr": "Train·1 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 3 0"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "What is the value of the digit \\(3\\) in \\(39\\)?",
+   "value": "30",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 1,
+   "hdr": "Train·2 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 3 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "Round \\(25\\) to the nearest \\(10\\).",
+   "value": "30",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 2,
+   "hdr": "Train·3 of 20",
+   "sub": "A1 · Column addition with carrying · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 2 9"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "Work out \\(16 + 13\\).",
+   "value": "29",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 3,
+   "hdr": "Train·4 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 2",
+   "tag": "Stretch One level up. Mistakes here don’t count against you.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 3 0"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 2,
+   "kind": "stretch",
+   "prompt": "What is the value of the digit \\(3\\) in \\(438\\)?",
+   "value": "30",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s1-03.png"
+  },
+  {
+   "n": 4,
+   "hdr": "Train·5 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 8 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "Round \\(75\\) to the nearest \\(10\\).",
+   "value": "80",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 5,
+   "hdr": "Train·6 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 6"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "What is the value of the digit \\(6\\) in \\(86\\)?",
+   "value": "6",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 6,
+   "hdr": "Train·7 of 20",
+   "sub": "A1 · Column addition with carrying · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 9 8"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "Work out \\(24 + 74\\).",
+   "value": "98",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 7,
+   "hdr": "Train·8 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 6"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "What is the value of the digit \\(6\\) in \\(56\\)?",
+   "value": "6",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 8,
+   "hdr": "Train·9 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 7 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "Round \\(69\\) to the nearest \\(10\\).",
+   "value": "70",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 9,
+   "hdr": "Train·10 of 20",
+   "sub": "A1 · Column addition with carrying · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "You’re cruising. Jump test next: 3 problems at Level 2. Pass to skip ahead."
+     ],
+     "notes": [],
+     "tokens": "[box1] 7 2"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "Work out \\(40 + 32\\).",
+   "value": "72",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s1-09.png"
+  },
+  {
+   "n": 10,
+   "hdr": "Train·11 of 20",
+   "sub": "A1 · Column addition with carrying · Level 2",
+   "tag": "Jump test You’ve been getting these right. Pass 3 to skip ahead.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 1 0 0 1"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 2,
+   "kind": "jump-test",
+   "prompt": "Work out \\(461 + 540\\).",
+   "value": "1001",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s1-10.png"
+  },
+  {
+   "n": 11,
+   "hdr": "Train·12 of 20",
+   "sub": "A1 · Column addition with carrying · Level 2",
+   "tag": "Jump test You’ve been getting these right. Pass 3 to skip ahead.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 6 2 0"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 2,
+   "kind": "jump-test",
+   "prompt": "Work out \\(398 + 222\\).",
+   "value": "620",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s1-11.png"
+  },
+  {
+   "n": 12,
+   "hdr": "Train·13 of 20",
+   "sub": "A1 · Column addition with carrying · Level 2",
+   "tag": "Jump test You’ve been getting these right. Pass 3 to skip ahead.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Jump test passed: Levels 1–2 done. Level 3 unlocked."
+     ],
+     "notes": [],
+     "tokens": "[box1] 1 0 5 6"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 2,
+   "kind": "jump-test",
+   "prompt": "Work out \\(622 + 434\\).",
+   "value": "1056",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s1-12.png"
+  },
+  {
+   "n": 13,
+   "hdr": "Train·14 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 2",
+   "tag": "Stretch One level up. Mistakes here don’t count against you.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 6 4 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 2,
+   "kind": "stretch",
+   "prompt": "Round \\(644\\) to the nearest \\(10\\).",
+   "value": "640",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s1-13.png"
+  },
+  {
+   "n": 14,
+   "hdr": "Train·15 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 2"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "What is the value of the digit \\(2\\) in \\(82\\)?",
+   "value": "2",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 15,
+   "hdr": "Train·16 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 3 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "Round \\(34\\) to the nearest \\(10\\).",
+   "value": "30",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 16,
+   "hdr": "Train·17 of 20",
+   "sub": "A1 · Column addition with carrying · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 1 1 1 0 8 5"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 3,
+   "kind": "frontier",
+   "prompt": "Work out \\(21\\,306 + 89\\,779\\).",
+   "value": "111085",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 17,
+   "hdr": "Train·18 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Level 1 learned. Level 2 unlocked."
+     ],
+     "notes": [],
+     "tokens": "[box1] 2 0"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "What is the value of the digit \\(2\\) in \\(23\\)?",
+   "value": "20",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s1-17.png"
+  },
+  {
+   "n": 18,
+   "hdr": "Train·19 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 1",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Level 1 learned. Level 2 unlocked."
+     ],
+     "notes": [],
+     "tokens": "[box1] 9 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 1,
+   "kind": "frontier",
+   "prompt": "Round \\(89\\) to the nearest \\(10\\).",
+   "value": "90",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s1-18.png"
+  },
+  {
+   "n": 19,
+   "hdr": "Train·20 of 20",
+   "sub": "A1 · Column addition with carrying · Level 4",
+   "tag": "Stretch One level up. Mistakes here don’t count against you.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 1 0 7 9 0"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 4,
+   "kind": "stretch",
+   "prompt": "A site uses \\(1\\,106\\) m of cable on Monday, \\(9\\,470\\) m on Tuesday and \\(214\\) m on Wednesday. How many metres in total?",
+   "value": "10790",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s1-19.png"
+  }
+ ],
+ "summary": "Session done\n\n4 levels gained\n\nColumn addition with carrying: Levels 1–2\n\nValue of a digit (the 7 in 3 742 is worth 700): Level 1\n\nRound to the nearest 10, 100 or 1 000: Level 1\n\nAccuracy: 20 of 20 right first try (100%)\n\nWeekly target: 4 of 8 levels this week\n\nNext: A1 Whole-number operations · Value of a digit (the 7 in 3 742 is worth 700) · Level 2\n\nTrain again\nHome",
+ "home": "Math practice\n\nNext\n\nA1 Whole-number operations\n\nValue of a digit (the 7 in 3 742 is worth 700) · Level 2\n\n4 of 8 levels this week\n\nTrain\nFree practice\nFluency sprint\nFull problems\nTopics\nSettings",
+ "errors": []
+}

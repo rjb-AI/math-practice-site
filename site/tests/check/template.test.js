@@ -155,3 +155,13 @@ table('template ratio, digits, recurring, prefix, matrix', [
   [{ type: 'template', kind: 'matrix' }, b('1/2', '0', '0', '1'), b('2/4', '0', '0', '1'), 'right-value'],
   [{ type: 'template', kind: 'matrix' }, b('-1/2', '0', '0', '1'), b('-0.5', '0', '0', '1'), 'correct'],
 ]);
+
+// R1-13 (round 2): params.width (the question states the number of digits) makes leading zeros part of the answer
+import { table as table2 } from './helpers.js';
+const bw = (...d) => ({ boxes: d });
+table2('digits with a stated width', [
+  [{ type: 'template', pattern: 'digits(8)', base: 2, width: 8 }, bw('0', '0', '0', '0', '1', '0', '1', '1'), bw('0', '0', '0', '0', '1', '0', '1', '1'), 'correct'],
+  [{ type: 'template', pattern: 'digits(8)', base: 2, width: 8 }, bw('0', '0', '0', '0', '1', '0', '1', '1'), bw('1', '0', '1', '1'), 'right-value', /leading zeros/],
+  [{ type: 'template', pattern: 'digits(8)', base: 2, width: 8 }, bw('0', '0', '0', '0', '1', '0', '1', '1'), bw('1', '0', '1', '0'), 'wrong'],
+  [{ type: 'template', pattern: 'digits(4)', base: 2 }, bw('0', '1', '0', '1'), bw('1', '0', '1'), 'correct'], // no width: zeros optional
+]);

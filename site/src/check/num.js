@@ -224,7 +224,11 @@ export function compareNumber(expected, typed, opts = {}) {
   if (sameValue(e, t)) {
     const f = formOfNumber(t, opts, e);
     if (f) return f;
-    if (stated && isDec && (opts.roundingSkill || opts.money) && !digitsOk(t, opts, e)) return rv(`Right value. Give it to ${accText(opts)}.`);
+    // a trailing zero past the accuracy asked is a digit too: it must match the unrounded value (params.exact)
+    if (stated && isDec && opts.exactValue && moreDigits(t, opts, exactOf(e)) && !matchesExact(exactOf(t), t, opts.exactValue)) return { verdict: 'wrong', note: `Round to ${accText(opts)} as asked.` };
+    if (stated && isDec && (opts.roundingSkill || opts.money) && !digitsOk(t, opts, e)) {
+      return rv(`Right value. Give it to ${accText(opts)}.`);
+    }
     return { verdict: 'correct' };
   }
   // 2. tolerance (graph reading ± half a division; normal tables ± 0.0001)
@@ -239,6 +243,8 @@ export function compareNumber(expected, typed, opts = {}) {
     }
     if (isDec && roundAt(tq, opts).equals(eq)) {
       if (!moreDigits(t, opts, eq)) return { verdict: 'wrong' };
+      // the unrounded value is known (params.exact): the extra digits must match it, within one unit of the last typed digit
+      if (opts.exactValue && !matchesExact(tq, t, opts.exactValue)) return { verdict: 'wrong', note: `Round to ${accText(opts)} as asked.` };
       if (opts.roundingSkill) return rv(`Right value. Give it to ${accText(opts)}.`);
       return { verdict: 'correct-note', note: `Round to ${accText(opts)} next time.` };
     }
@@ -259,6 +265,13 @@ export function compareNumber(expected, typed, opts = {}) {
     if (enough && roundAt(tq, d).equals(eq)) return { verdict: 'correct' };
   }
   return { verdict: 'wrong' };
+}
+// Extra typed digits agree with the unrounded value: |typed − exact| < one unit in the last typed place.
+function matchesExact(tq, t, X) {
+  const x = X instanceof Fr ? X : readReal(String(X)).q;
+  if (!x) return true;
+  const unit = new Fr(1, P10(Math.max(0, t.dp || 0)));
+  return tq.sub(x).abs().compare(unit) < 0;
 }
 // Where rounding is the skill (or money), the typed digits must match the accuracy asked.
 function digitsOk(t, o, e) {

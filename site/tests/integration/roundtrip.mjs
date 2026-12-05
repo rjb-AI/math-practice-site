@@ -14,6 +14,7 @@ import { specFor, resolveSpec, digitsPattern } from '../../src/core/spec.js';
 import { TOPIC_FILES } from '../../src/gen/index.js';
 import * as M from '../../src/input/model.js';
 import { check } from '../../src/check/index.js';
+import Fr from '../../vendor/fraction.js';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split('=').slice(1).join('=') : d; };
@@ -230,6 +231,15 @@ function variants(spec, value) {
     const roundingSkill = ['A1.round-whole', 'A4.round-dp', 'A8.sig-figs', 'A8.estimate'].includes(spec.subskill);
     if ((spec.money || (roundingSkill && (spec.dp !== undefined || spec.sf !== undefined))) && /\.\d*0$/.test(value)) formWrong.push(['missing trailing zero (money / rounding skill)', String(value).replace(/0$/, '').replace(/\.$/, ''), 'right-value']);
     if (spec.dp !== undefined && typeof spec.dp === 'number' && dp > 0 && !/\.\d*0$/.test(value)) formWrong.push(['one fewer dp (rounded wrongly)', String(value).slice(0, -1).replace(/\.$/, ''), 'not-correct']);
+    // R1-13: extra digits that don't match the unrounded value (params.exact) are wrong; matching ones are not
+    if (typeof spec.exact === 'string' && String(value).includes('.') && !String(value).startsWith('-')) {
+      const X = new Fr(spec.exact); const k = dp + 1;
+      const near = (str) => new Fr(str).sub(X).abs().compare(new Fr(1, 10 ** k)) < 0;
+      const bad = ['4', '0', '3', '1', '2'].map((d) => String(value) + d).find((str) => !near(str));
+      if (bad) formWrong.push(['extra digit not matching the exact value', bad, 'not-correct']);
+      const good = ['0', '1', '2', '3', '4'].map((d) => String(value) + d).find((str) => near(str) && new Fr(str).compare(new Fr(value)) !== 0);
+      if (good) formWrong.push(['extra digit matching the exact value', good, roundingSkill ? 'right-value' : 'correct-note']);
+    }
     // money keeps exactly 2 dp (Topic Map §5), so a third decimal place is not an equivalent money form (round 1 fix)
     if (spec.exact && !spec.dp && !spec.sf && !spec.money) equiv.push(['extra trailing zero', String(value).includes('.') ? value + '0' : value + '.0']);
   }
@@ -278,7 +288,11 @@ function variants(spec, value) {
       const i = b.length - 1; const base = Number(spec.base) || 16;
       const d = parseInt(b[i], 16); const nd = ((d + 1) % base).toString(16).toUpperCase();
       wrong.push(['last digit changed', { boxes: [...b.slice(0, i), nd] }]);
-      equiv.push(['leading zero added', { boxes: ['0', ...b] }]);
+      if (spec.width) { // the question states the number of digits: leading zeros are required (R1-13)
+        formWrong.push(['leading zero added (fixed width)', { boxes: ['0', ...b] }, 'right-value']);
+        const lz = b.findIndex((x) => x !== '0');
+        if (lz > 0) formWrong.push(['leading zeros dropped (fixed width)', { boxes: b.slice(lz) }, 'right-value']);
+      } else equiv.push(['leading zero added', { boxes: ['0', ...b] }]);
     } else if (k === 'recurring') {
       wrong.push(['repeating block digit changed', { boxes: [b[0], b[1], bump(b[2])] }]);
       formWrong.push(['block written twice', { boxes: [b[0], b[1], b[2] + b[2]] }, 'right-value']);
@@ -337,7 +351,7 @@ async function testOne(key, pid, level, spec, value, prompt = '') {
   }
   for (const [label, w, want] of V.formWrong) {
     S.formN++; const r2 = await safe(spec, value, w);
-    const ok = want === 'right-value' ? r2.verdict === 'right-value' : r2.verdict !== 'correct' && r2.verdict !== 'THREW';
+    const ok = want === 'right-value' ? r2.verdict === 'right-value' : want === 'correct-note' ? r2.verdict === 'correct-note' : r2.verdict !== 'correct' && r2.verdict !== 'THREW';
     if (ok) S.formPass++;
     else failRec(S, { what: `form: ${label} → ${r2.verdict} (want ${want})`, level, pid, value, input: w, verdict: r2.verdict, note: r2.note });
   }

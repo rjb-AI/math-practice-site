@@ -1,0 +1,692 @@
+{
+ "t1": [
+  {
+   "n": 0,
+   "hdr": "Train·1 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 2",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 3"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 2,
+   "kind": "frontier",
+   "prompt": "What is the value of the digit \\(3\\) in \\(423\\)?",
+   "value": "3",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 1,
+   "hdr": "Train·2 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 2",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 7 0 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 2,
+   "kind": "frontier",
+   "prompt": "Round \\(650\\) to the nearest \\(100\\).",
+   "value": "700",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 2,
+   "hdr": "Train·3 of 20",
+   "sub": "A1 · Column addition with carrying · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 7 9 4 3 1"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on."
+     ],
+     "notes": [],
+     "tokens": "[box1] 7 9 4 3 1"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 3,
+   "kind": "frontier",
+   "prompt": "Work out \\(78\\,801 + 629\\).",
+   "value": "79430",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 1003
+   }
+  },
+  {
+   "n": 3,
+   "hdr": "Train·4 of 20",
+   "sub": "A1 · Column addition with carrying · Level 3",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Back on track."
+     ],
+     "notes": [],
+     "tokens": "[box1] 7 1 3 1 6"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 3,
+   "kind": "rescue",
+   "prompt": "Work out \\(70\\,909 + 407\\).",
+   "value": "71316",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 4,
+   "hdr": "Train·5 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 3",
+   "tag": "Stretch One level up. Mistakes here don’t count against you.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 4"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 3,
+   "kind": "stretch",
+   "prompt": "What is the value of the digit \\(4\\) in \\(7\\,504\\)?",
+   "value": "4",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 5,
+   "hdr": "Train·6 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 2",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 4 5 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 2,
+   "kind": "frontier",
+   "prompt": "Round \\(451\\) to the nearest \\(10\\).",
+   "value": "450",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 6,
+   "hdr": "Train·7 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 2",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 9 0 0"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 2,
+   "kind": "frontier",
+   "prompt": "What is the value of the digit \\(9\\) in \\(940\\)?",
+   "value": "900",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 7,
+   "hdr": "Train·8 of 20",
+   "sub": "A1 · Column addition with carrying · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 1 3 2 8 7 5"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on."
+     ],
+     "notes": [],
+     "tokens": "[box1] 1 3 2 8 7 5"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 3,
+   "kind": "frontier",
+   "prompt": "Work out \\(85\\,967 + 46\\,907\\).",
+   "value": "132874",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 1101
+   }
+  }
+ ],
+ "t2": [
+  {
+   "n": 0,
+   "hdr": "Train·9 of 20",
+   "sub": "A1 · Column addition with carrying · Level 3",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Back on track."
+     ],
+     "notes": [],
+     "tokens": "[box1] 6 5 3 7 8"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 3,
+   "kind": "rescue",
+   "prompt": "Work out \\(60\\,538 + 4\\,840\\).",
+   "value": "65378",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s3b-00.png"
+  },
+  {
+   "n": 1,
+   "hdr": "Train·10 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 2",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 9 0"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 2,
+   "kind": "frontier",
+   "prompt": "What is the value of the digit \\(9\\) in \\(898\\)?",
+   "value": "90",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 2,
+   "hdr": "Train·11 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 2",
+   "tag": "",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 6 0 1"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on."
+     ],
+     "notes": [],
+     "tokens": "[box1] 6 0 1"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 2,
+   "kind": "frontier",
+   "prompt": "Round \\(577\\) to the nearest \\(100\\).",
+   "value": "600",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 915
+   },
+   "shot": "s3b-02.png"
+  },
+  {
+   "n": 3,
+   "hdr": "Train·12 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 2",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Back on track."
+     ],
+     "notes": [],
+     "tokens": "[box1] 8 0 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 2,
+   "kind": "rescue",
+   "prompt": "Round \\(761\\) to the nearest \\(100\\).",
+   "value": "800",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s3b-03.png"
+  },
+  {
+   "n": 4,
+   "hdr": "Train·13 of 20",
+   "sub": "A1 · Column addition with carrying · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 3 3 5 4 3"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 3,
+   "kind": "frontier",
+   "prompt": "Work out \\(29\\,806 + 3\\,737\\).",
+   "value": "33543",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 5,
+   "hdr": "Train·14 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 3",
+   "tag": "Stretch One level up. Mistakes here don’t count against you.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 1 3 0 0 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 3,
+   "kind": "stretch",
+   "prompt": "Round \\(13\\,247\\) to the nearest \\(1\\,000\\).",
+   "value": "13000",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 6,
+   "hdr": "Train·15 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 2",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Level 2 learned. Level 3 unlocked."
+     ],
+     "notes": [],
+     "tokens": "[box1] 7 0 0"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 2,
+   "kind": "frontier",
+   "prompt": "What is the value of the digit \\(7\\) in \\(784\\)?",
+   "value": "700",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s3b-06.png"
+  },
+  {
+   "n": 7,
+   "hdr": "Train·16 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 2",
+   "tag": "",
+   "tries": [
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 6 0 1"
+    },
+    {
+     "how": "wrong",
+     "verdict": "✗ Not quite",
+     "events": [
+      "Next: a fresh one of the same kind. Get it right to carry on."
+     ],
+     "notes": [],
+     "tokens": "[box1] 6 0 1"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 2,
+   "kind": "frontier",
+   "prompt": "Round \\(599\\) to the nearest \\(10\\).",
+   "value": "600",
+   "solutionShown": true,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 915
+   },
+   "shot": "s3b-07.png"
+  },
+  {
+   "n": 8,
+   "hdr": "Train·17 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 2",
+   "tag": "Fresh one Get this one right to carry on.",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [
+      "Back on track."
+     ],
+     "notes": [],
+     "tokens": "[box1] 2 0 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 2,
+   "kind": "rescue",
+   "prompt": "Round \\(244\\) to the nearest \\(100\\).",
+   "value": "200",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   },
+   "shot": "s3b-08.png"
+  },
+  {
+   "n": 9,
+   "hdr": "Train·18 of 20",
+   "sub": "A1 · Column addition with carrying · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 3 9 3 6 3"
+    }
+   ],
+   "sub_id": "A1.add",
+   "level": 3,
+   "kind": "frontier",
+   "prompt": "Work out \\(12\\,460 + 26\\,903\\).",
+   "value": "39363",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 10,
+   "hdr": "Train·19 of 20",
+   "sub": "A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 3",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 5 0"
+    }
+   ],
+   "sub_id": "A1.place-value",
+   "level": 3,
+   "kind": "frontier",
+   "prompt": "What is the value of the digit \\(5\\) in \\(2\\,058\\)?",
+   "value": "50",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  },
+  {
+   "n": 11,
+   "hdr": "Train·20 of 20",
+   "sub": "A1 · Round to the nearest 10, 100 or 1 000 · Level 2",
+   "tag": "",
+   "tries": [
+    {
+     "how": "right",
+     "verdict": "✓ Correct",
+     "events": [],
+     "notes": [],
+     "tokens": "[box1] 7 5 0"
+    }
+   ],
+   "sub_id": "A1.round-whole",
+   "level": 2,
+   "kind": "frontier",
+   "prompt": "Round \\(754\\) to the nearest \\(10\\).",
+   "value": "750",
+   "solutionShown": false,
+   "lay": {
+    "where": "feedback",
+    "bad": [],
+    "small": [],
+    "over": [],
+    "hscroll": false,
+    "smallFont": 0,
+    "scrollY": 0,
+    "docH": 660
+   }
+  }
+ ],
+ "before": {
+  "hdr": "Train·9 of 20",
+  "sub": "A1 · Column addition with carrying · Level 3",
+  "tag": "Fresh one Get this one right to carry on."
+ },
+ "after": {
+  "hdr": "Train·9 of 20",
+  "sub": "A1 · Column addition with carrying · Level 3",
+  "tag": "Fresh one Get this one right to carry on."
+ },
+ "afterText": "Train\n·\n9 of 20\n\nA1 · Column addition with carrying · Level 3\n\nFresh one Get this one right to carry on.\n\nHint\nWork out \n60\n \n538\n+\n4\n \n840\n60538+4840.\n0\n▾\n7\n8\n9\n⌫\n4\n5\n6\n−\n1\n2\n3\n.\n←\n0\n→\nCheck\nEnd session",
+ "homeText": "Math practice\n\nNext\n\nA1 Whole-number operations\n\nValue of a digit (the 7 in 3 742 is worth 700) · Level 2\n\n4 of 8 levels this week\n\nContinue training (9 of 20)\nStart a new session\nFree practice\nFluency sprint\nFull problems\nTopics\nSettings",
+ "summary": "Session done\n\n1 level gained\n\nValue of a digit (the 7 in 3 742 is worth 700): Level 2\n\nAccuracy: 16 of 20 right first try (80%)\n\nWeekly target: 5 of 8 levels this week\n\nNext: A1 Whole-number operations · Value of a digit (the 7 in 3 742 is worth 700) · Level 3\n\nTrain again\nHome",
+ "errors": []
+}

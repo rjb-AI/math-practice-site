@@ -41,7 +41,7 @@ function stretchCandidates(f) {
   const up = work.filter((e) => e.level < RULES.levels).map((e) => ({ subskill: e.subskill, level: e.level + 1 }));
   if (up.length) return up;
   // whole working set is on its top level: preview the next sub-skills instead
-  return f.slice(RULES.frontierWidth, RULES.frontierWidth + 2).map((e) => ({ subskill: e.subskill, level: e.level }));
+  return f.slice(RULES.frontierWidth, RULES.frontierWidth + 2).map((e) => ({ subskill: e.subskill, level: e.level, preview: true }));
 }
 
 // Spread the three kinds evenly through the session, then avoid the same sub-skill twice in a row.
@@ -114,7 +114,10 @@ export function buildSession(state, catalog, { size = RULES.sessionSize, now, rn
  * Frontier items never serve a level that is already mastered; stretch stays one above the frontier.
  * Returns null when the item no longer applies (e.g. a jump test that was already finished).
  */
-export function serveItem(state, catalog, item) {
+export function serveItem(state, catalog, item, { exclude } = {}) {
+  // exclude: sub-skills already in the session's working set. When a planned sub-skill is finished mid-session,
+  // its slot goes to the first frontier sub-skill outside that set (R2-14), so the next new sub-skill comes in.
+  const nextFrontier = () => { const f = frontier(state, catalog); return (exclude && f.find((e) => !exclude.has(e.subskill))) || f[0]; };
   const m = masteredOf(state, item.subskill);
   const L = RULES.levels;
   if (item.kind === 'jump-test') {
@@ -125,14 +128,15 @@ export function serveItem(state, catalog, item) {
   if (item.kind === 'frontier') {
     if (item.level > m) return item;
     if (m < L) return { ...item, level: m + 1 };
-    const next = frontier(state, catalog)[0];
+    const next = nextFrontier();
     return next ? { subskill: next.subskill, level: next.level, kind: 'frontier' } : null;
   }
   if (item.kind === 'stretch') {
+    if (item.preview) return item.level > m ? item : (m < L ? { ...item, level: m + 1 } : null); // a first look at the next sub-skill
     if (item.level > m + 1) return item;
     if (m + 2 <= L) return { ...item, level: m + 2 };
     if (m + 1 <= L) return { ...item, level: m + 1 };
-    const next = frontier(state, catalog)[0];
+    const next = nextFrontier();
     return next ? { subskill: next.subskill, level: Math.min(next.level + 1, L), kind: 'stretch' } : null;
   }
   return item;

@@ -370,3 +370,25 @@ test('reviews of sub-skills in the frontier working set wait; a right first try 
   const w = ans(st, { subskill: 'T1.a', level: 2, correct: false, at: T0 });
   assert.equal(w.state.skills['T1.a'].review.stage, 0); // a miss one level up doesn't reset the review
 });
+
+test('round 2: a finished sub-skill hands its slot to a frontier sub-skill outside the working set (R2-14)', () => {
+  const c = cat();
+  let st = E.createState();
+  for (let l = 1; l <= 4; l++) st = run(st, rep(5, { subskill: 'T1.a', level: l, correct: true })).state;
+  const f = E.frontier(st, c);
+  const item = { subskill: 'T1.a', level: 4, kind: 'frontier' };
+  assert.equal(E.serveItem(st, c, item).subskill, f[0].subskill); // default unchanged
+  const ex = new Set([f[0].subskill]);
+  const got = E.serveItem(st, c, item, { exclude: ex });
+  assert.ok(got && !ex.has(got.subskill), 'skips the sub-skill already in the working set');
+});
+
+test('round 2: preview items (whole working set on level 4) are marked preview (R2-12)', () => {
+  const c = cat();
+  let st = E.createState();
+  for (const s of ['T1.a', 'T1.b', 'T1.c']) for (let l = 1; l <= 3; l++) st = run(st, rep(5, { subskill: s, level: l, correct: true })).state;
+  const items = E.buildSession(st, c, { now: at(0), rng: rngOf(3), size: 20 });
+  const st2 = items.filter((x) => x.kind === 'stretch');
+  assert.ok(st2.length > 0);
+  for (const x of st2) assert.equal(x.preview, true);
+});

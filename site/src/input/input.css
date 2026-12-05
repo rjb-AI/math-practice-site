@@ -33,11 +33,11 @@ html, body { background: #121212; color: #FFFFFF; }
 .mi-sign { font-size: 1.2em; min-width: 0.5em; text-align: right; }
 .mi-sign:empty { display: none; }
 .mi-frac { display: inline-flex; flex-direction: column; align-items: stretch; gap: 3px; }
-.mi-frac .mi-box { min-height: 44px; min-width: 64px; }
+.mi-frac .mi-box { min-height: 48px; min-width: 64px; }
 .mi-bar-line { display: block; border-top: 2px solid #FFFFFF; }
 
 /* template super/subscript boxes */
-.mi-box.mi-sup, .mi-box.mi-sub { min-width: 48px; min-height: 44px; font-size: 0.85em; }
+.mi-box.mi-sup, .mi-box.mi-sub { min-width: 48px; min-height: 48px; font-size: 0.85em; }
 .mi-supwrap { align-self: flex-start; }
 .mi-subwrap { align-self: flex-end; }
 
@@ -48,9 +48,14 @@ html, body { background: #121212; color: #FFFFFF; }
 }
 
 /* lists, parts, intervals */
-.mi-items { display: flex; flex-direction: column; gap: 6px; }
-.mi-item { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.mi-itemlabel { font-size: 1rem; min-width: 1.5em; }
+/* list boxes wrap in rows (3–4 per row on a phone) so a long list stays short and the question stays in view (R2-4) */
+.mi-items { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px 10px; }
+.mi-item { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.mi-item .mi-box { min-width: 72px; }
+.mi-itemlabel { font-size: 1rem; min-width: 1.2em; }
+.mi-addrow { display: flex; gap: 8px; }
+.mi-addrow > button { flex: 1 1 0; padding: 0 6px; white-space: nowrap; }
+.mi-addrow [hidden] { display: none; }
 .mi-pieces { display: flex; flex-direction: column; gap: 6px; }
 .mi-part { margin: 0 0 10px; }
 .mi-partlabel { font-size: 1rem; margin: 0 0 4px; }
@@ -62,7 +67,7 @@ html, body { background: #121212; color: #FFFFFF; }
 .mi-brk {
   min-width: 48px; min-height: 52px; font-size: 1.3rem; background: #2A2A2A; border: 2px solid #FFFFFF; border-radius: 6px;
 }
-.mi-add, .mi-small {
+.mi-add, .mi-less, .mi-small {
   min-height: 48px; font-size: 1rem; background: #2A2A2A; border: 1px solid #FFFFFF; border-radius: 8px; padding: 0 12px; margin: 6px 0 0;
 }
 .mi-small { min-width: 48px; margin: 0; padding: 0; }
@@ -82,7 +87,7 @@ html, body { background: #121212; color: #FFFFFF; }
 .mi-toggle {
   min-height: 48px; min-width: 48px; font-size: 1rem; background: #2A2A2A; border: 1px solid #FFFFFF; border-radius: 8px; padding: 0 8px;
 }
-.mi-toggle.mi-chip { border-radius: 24px; min-width: 44px; padding: 0 6px; }
+.mi-toggle.mi-chip { border-radius: 24px; min-width: 48px; padding: 0 6px; }
 .mi-toggle.mi-on::before { content: ""; }
 .mi-note { font-size: 1rem; }
 .mi-inline-check { display: block; width: 100%; min-height: 48px; margin: 8px 0 0; font-size: 1rem; font-weight: 700; background: #0A4A8A; border: 2px solid #FFFFFF; border-radius: 8px; }
@@ -91,15 +96,15 @@ html, body { background: #121212; color: #FFFFFF; }
 .mi-shake .mi-area { animation: mi-shake 0.25s; }
 @keyframes mi-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
-/* ---- keypad: fixed bottom (the only fixed element). strip 44 + 5 rows × 48 + 4 gaps × 4 = 300, + 1-px border ---- */
+/* ---- keypad: fixed bottom (the only fixed element). strip 48 + 5 rows × 48 + 4 gaps × 4 = 304, + 1-px border ---- */
 .mi-pad, .mi-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #1E1E1E; border-top: 1px solid #FFFFFF;
   padding: 0 8px env(safe-area-inset-bottom) 8px; box-sizing: border-box; font-size: 22px; line-height: 1.2;
 }
 .mi-pad[hidden], .mi-bar[hidden] { display: none; }
-.mi-strip { height: 44px; display: flex; align-items: center; gap: 4px; overflow: hidden; white-space: nowrap; }
+.mi-strip { height: 48px; display: flex; align-items: center; gap: 4px; overflow: hidden; white-space: nowrap; }
 .mi-skey {
-  min-width: 44px; height: 44px; font-size: 20px; background: #2E2E2E; border: 1px solid #FFFFFF; border-radius: 8px; padding: 0 8px;
+  min-width: 48px; height: 48px; font-size: 20px; background: #2E2E2E; border: 1px solid #FFFFFF; border-radius: 8px; padding: 0 8px;
 }
 .mi-grid { display: grid; gap: 4px; }
 .mi-key {

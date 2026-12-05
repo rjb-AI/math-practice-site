@@ -144,13 +144,15 @@ function statedAccuracy(spec, e) {
   if (spec.money && (dp === undefined || dp === null)) dp = 2;
   return { dp: typeof dp === 'number' ? dp : dp !== undefined && dp !== null ? Number(dp) : undefined, sf: typeof sf === 'number' ? sf : sf !== undefined && sf !== null ? Number(sf) : undefined };
 }
+// params.exact: the unrounded value of a rounded answer (a string; `exact: true` is the older "exact only" flag)
+const exactParam = (spec) => (typeof spec.exact === 'string' || typeof spec.exact === 'number' ? String(spec.exact) : undefined);
 function decimal(spec, e, t) {
   const acc = statedAccuracy(spec, e);
   let tol = 0;
   if (spec.read) tol = spec.tol ?? (spec.step ? Number(spec.step) / 2 : typeof spec.read === 'number' ? spec.read / 2 : 0);
   if (spec.normal) tol = 0.0001;
   if (spec.tol !== undefined) tol = Number(spec.tol);
-  const opts = { ...acc, money: !!spec.money, roundingSkill: roundingSkill(spec), tol, decimalOnly: true };
+  const opts = { ...acc, money: !!spec.money, roundingSkill: roundingSkill(spec), tol, decimalOnly: true, exactValue: exactParam(spec) };
   return compareNumber(e, t, opts);
 }
 
@@ -365,9 +367,9 @@ function complex(spec, e, t) {
     const tr = polarToRect(T, rad); const close = (a, b) => Math.abs(a - b) <= 0.005 * Math.max(1, Math.abs(a), Math.abs(b));
     return close(E.re.v, tr.re) && close(E.im.v, tr.im) ? rv('Right value. Give it in the form a + bj.') : { verdict: 'wrong' };
   }
-  const opts = spec.exact ? { exact: true, exactFractions: true, simplest: true } : { sf: spec.sf, defaultSf: spec.sf ? undefined : 3, simplest: true };
+  const opts = spec.exact === true ? { exact: true, exactFractions: true, simplest: true } : { sf: spec.sf, defaultSf: spec.sf ? undefined : 3, simplest: true };
   const res = [compareNumber(E.re, T.re, opts), compareNumber(E.im, T.im, opts)];
-  if (spec.exact) for (const [x, y] of [[E.re, T.re], [E.im, T.im]]) if (y.form === 'dec' && x.q && x.q.d !== 1n && sameValue(x, y)) return rv('Right value. Give exact fractions, not decimals.');
+  if (spec.exact === true) for (const [x, y] of [[E.re, T.re], [E.im, T.im]]) if (y.form === 'dec' && x.q && x.q.d !== 1n && sameValue(x, y)) return rv('Right value. Give exact fractions, not decimals.');
   return fold(res);
 }
 

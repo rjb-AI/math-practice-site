@@ -37,9 +37,10 @@ const gNumberLine = {
       ? `Midnight temperatures (°C): ${x.places.map((p, i) => `${p} \\(${x.nums[i]}\\)`).join(', ')}. Write the ${x.nums.length} temperatures in order, ${x.order === 'asc' ? 'coldest' : 'warmest'} first.`
       : `Write these ${x.nums.length} numbers in order, ${word}: ${shown}.`;
     const disp = sorted.join(',\\ ');
+    const up = x.nums.slice().sort((a, b) => a - b); const neg = up.filter((v) => v < 0), pos = up.filter((v) => v > 0), zero = up.includes(0);
     return { prompt, answer: ans(sorted.map(String), disp, { n: sorted.length }), figure: lineFor(x.nums),
-      solution: fin(['On a number line, numbers further left are smaller; a negative with a bigger size is further left (\\(-7 < -3\\))',
-        `Negatives: ${x.nums.filter((v) => v < 0).sort((a, b) => a - b).map((v) => `\\(${v}\\)`).join(' < ')}; then zero and positives`, `${word[0].toUpperCase() + word.slice(1)}: \\(${disp}\\)`], disp) };
+      solution: fin([`On a number line, further left is smaller. The negative with the biggest size, \\(${Math.min(...x.nums)}\\), is furthest left`,
+        `Negatives: ${neg.map((v) => `\\(${v}\\)`).join(' < ')}${zero ? '; then \\(0\\)' : ''}; positives: ${pos.map((v) => `\\(${v}\\)`).join(' < ')}`, `${word[0].toUpperCase() + word.slice(1)}: \\(${disp}\\)`], disp) };
   },
 };
 

@@ -1,7 +1,7 @@
 // A6 Ratio, proportion and rates — generators (Topic Map v5.1 §A6). Calculator from L3.
 // L1 whole-number ratios, two parts → L2 three parts, unit changes → L3 fractions and decimals, inverse → L4 stories, powers.
 import { int, choose, pick } from '../core/rng.js';
-import { F, gcd, key, texQ } from '../core/num.js';
+import { F, gcd, key, texQ, exactKey } from '../core/num.js';
 import { Q, isTerm, dstr, rhu, rsf, dn, dpOf, tx, nt, pt, approx, showQ } from './A4.js';
 
 const NAMES = ['Amir', 'Bea', 'Chen', 'Dana', 'Ella', 'Farah', 'Gus', 'Hana', 'Ivan', 'Jo'];
@@ -159,7 +159,7 @@ const gUnitRate = {
       const rates = inp.packs.map((p) => Q(p.price).div(Q(p.qty)).mul(100)); const bi = rates[0].compare(rates[1]) < 0 ? 0 : 1; const v = rhu(rates[bi], 2);
       return {
         prompt: `Pack A: ${inp.packs[0].qty} g for £${rhu(Q(inp.packs[0].price), 2)}. Pack B: ${inp.packs[1].qty} g for £${rhu(Q(inp.packs[1].price), 2)}. Which pack is the better buy? Give the cost per 100 g of the better buy, in £, to 2 decimal places.`,
-        answer: { value: v, display: `\\pounds${nt(v)}`, params: { dp: 2, money: true } },
+        answer: { value: v, display: `\\pounds${nt(v)}`, params: { dp: 2, money: true, exact: exactKey(rates[bi]) } },
         solution: [`Pack A: ${tx(`${nt(inp.packs[0].price)} \\div ${inp.packs[0].qty} \\times 100 = ${approx(rates[0])}`)}`, `Pack B: ${tx(`${nt(inp.packs[1].price)} \\div ${inp.packs[1].qty} \\times 100 = ${approx(rates[1])}`)}`,
           `Pack ${'AB'[bi]} costs less per 100 g, so it is the better buy: ${tx(nt(v))} to 2 dp.`, `Answer: Pack ${'AB'[bi]}, £${v} per 100 g`],
       };
@@ -167,7 +167,7 @@ const gUnitRate = {
     const t = UR_T[inp.template]; const v = Q(inp.top).div(Q(inp.bottom)).mul(Q(inp.per)); const isM = (k) => (k === 't' ? [0, 2, 5].includes(inp.template) : inp.template === 3);
     const prompt = t[0].replace('{t}', isM('t') ? rhu(Q(inp.top), 2) : pt(inp.top)).replace('{b}', isM('b') ? rhu(Q(inp.bottom), 2) : pt(inp.bottom)) + ` Give your answer to 2 decimal places.`;
     return {
-      prompt, answer: t[1] === 'money' ? { value: rhu(v, 2), display: `\\pounds${nt(rhu(v, 2))}`, params: { dp: 2, money: true } } : { value: rhu(v, 2), display: nt(rhu(v, 2)), params: { dp: 2 } },
+      prompt, answer: t[1] === 'money' ? { value: rhu(v, 2), display: `\\pounds${nt(rhu(v, 2))}`, params: { dp: 2, money: true, exact: exactKey(v) } } : { value: rhu(v, 2), display: nt(rhu(v, 2)), params: { dp: 2, exact: exactKey(v) } },
       solution: [`Divide what you want "per" by the other amount: ${tx(`${nt(inp.top)} \\div ${nt(inp.bottom)}${inp.per !== '1' ? ` \\times ${inp.per}` : ''} = ${approx(v)}`)}`,
         isTerm(v) && dpOf(dstr(v)) <= 2 ? `This is exact; to 2 dp: ${tx(nt(rhu(v, 2)))}` : `Round to 2 decimal places: ${tx(nt(rhu(v, 2)))}`, `Answer: ${tx(nt(rhu(v, 2)))}`],
     };
@@ -185,6 +185,14 @@ const gProportion = {
   inputs: '{a: string, b: string, c: string, d: string; exactly one of them is "x"} meaning a/b = c/d; answer x (fraction, any equivalent form); context: int|null (display only; for stories the equation is a/b = c/x)',
   draw(L, r) {
     if (L === 1) return pick(r, (q) => { const b = int(q, 2, 12), k = int(q, 2, 10), a = int(q, 1, 3 * b); return { a: String(a), b: String(b), c: 'x', d: String(b * k), context: null }; }, (x) => gcd(+x.a, +x.b) === 1 && x.a !== x.b);
+    if (L === 3) { // decimals shown, whole-number answer (R2-17h): a/b = (a·t)/(b·t) with x in a whole-number place
+      return pick(r, (q) => {
+        const a = String(int(q, 2, 30)), b = dn(pick(q, (z) => int(z, 5, 99), (z) => z % 10 !== 0), 1), t = choose(q, ['1.5', '2.5', '0.5', '1.2', '3', '4', '0.4', '0.6']);
+        const all = [a, b, dstr(Q(a).mul(Q(t))), dstr(Q(b).mul(Q(t)))];
+        const spots = [0, 2].filter((i) => !all[i].includes('.')); const i = choose(q, spots); all[i] = 'x';
+        return int(q, 0, 1) ? { a: all[0], b: all[1], c: all[2], d: all[3], context: null } : { a: all[2], b: all[3], c: all[0], d: all[1], context: null };
+      }, (x) => [x.a, x.b, x.c, x.d].filter((s) => s !== 'x').some((s) => s.includes('.')));
+    }
     const pos = int(r, 0, 3);
     return pick(r, (q) => {
       const v = L === 2 ? [int(q, 1, 20), int(q, 1, 20), int(q, 1, 20)].map(String) : L === 3 ? [dn(int(q, 5, 99), 1), String(int(q, 2, 30)), dn(int(q, 5, 150), int(q, 0, 1))] : [String(int(q, 2, 20)), dn(int(q, 11, 99), 1), String(int(q, 3, 40))];
@@ -233,8 +241,9 @@ const gScale = {
     const g = Q(inp.given).mul(CM[inp.givenUnit]); const resCm = inp.dir === 'toReal' ? g.mul(inp.n) : g.div(inp.n); const v = dstr(resCm.div(CM[inp.answerUnit]));
     const nCm = F(inp.n); const repU = inp.n >= 100000 ? 'km' : 'm';
     const scaleTxt = inp.form === 'represents' ? `1 cm represents ${pt(dstr(nCm.div(CM[repU])))} ${repU}` : `${tx(`1 : ${nt(String(inp.n))}`)}`;
-    const thing = ['map', 'plan of a substation', 'site drawing'][inp.context ?? 0];
-    const what = ['a road', 'a cable trench', 'a fence'][inp.context ?? 0];
+    const small = inp.n < 1000; // 1 : 50 is a plan scale, not a map scale (R2-17b)
+    const thing = [small ? 'plan' : 'map', 'plan of a substation', 'site drawing'][inp.context ?? 0];
+    const what = [small ? 'a wall' : 'a road', 'a cable trench', 'a fence'][inp.context ?? 0];
     const prompt = inp.dir === 'toReal'
       ? `A ${inp.context === null ? (inp.n >= 1000 ? 'map' : 'drawing') : thing} has scale ${scaleTxt}. ${inp.context === null ? 'A line' : what[0].toUpperCase() + what.slice(1)} is ${pt(inp.given)} ${inp.givenUnit} long on it. How long is it in real life, in ${inp.answerUnit}?`
       : `A ${inp.context === null ? (inp.n >= 1000 ? 'map' : 'drawing') : thing} has scale ${scaleTxt}. ${inp.context === null ? 'A real distance' : 'In real life ' + what} is ${pt(inp.given)} ${inp.givenUnit}${inp.context === null ? '' : ' long'}. How long is it on the ${inp.context === null ? (inp.n >= 1000 ? 'map' : 'drawing') : thing.split(' ')[0]}, in ${inp.answerUnit}?`;
@@ -277,7 +286,7 @@ const gDirectInverse = {
     const law = inv ? `${yv} = \\frac{k}{${xs}}` : `${yv} = k${xs}`;
     return {
       prompt: `${sentence} When ${tx(`${xv} = ${nt(inp.x1)}${u(xu)}`)}, ${tx(`${yv} = ${nt(inp.y1)}${u(yu)}`)}. Find ${tx(yv)} when ${tx(`${xv} = ${nt(inp.x2)}${u(xu)}`)}. Give your answer to 3 significant figures.`,
-      answer: { value: v, display: `${nt(v)}${u(yu)}`, params: { sf: 3 } },
+      answer: { value: v, display: `${nt(v)}${u(yu)}`, params: { sf: 3, exact: exactKey(y2) } },
       solution: [`Write the rule: ${tx(law)}`,
         `Find k: ${tx(inv ? `k = ${nt(inp.y1)} \\times ${nt(inp.x1)}${pw === 2 ? '^2' : ''} = ${showQ(k)}` : `k = ${nt(inp.y1)} \\div ${nt(inp.x1)}${pw === 2 ? '^2' : ''} = ${showQ(k)}`)}`,
         `Use k: ${tx(inv ? `${yv} = ${showQ(k)} \\div ${nt(inp.x2)}${pw === 2 ? '^2' : ''} = ${approx(y2)}` : `${yv} = ${showQ(k)} \\times ${nt(inp.x2)}${pw === 2 ? '^2' : ''} = ${approx(y2)}`)}`,

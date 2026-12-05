@@ -68,3 +68,6 @@ export const pow10 = (e) => F(10).pow(e);
 export function sform(f) { const e = exp10(f); return { m: f.div(pow10(e)), e }; }
 // A money answer (Topic Map §5: £ has 2 dp and money needs both digits): value and display keep 2 dp.
 export const moneyAnswer = (f) => { const v = roundDp(f, 2); return { value: v, display: `\\pounds ${v}`, params: { money: true } }; };
+// The unrounded value of a rounded answer, for params.exact (CONTRACT §3.1): exact decimal text when it
+// terminates ("12.3456"), otherwise the fraction ("1234/7"). The checker accepts extra digits only if they match it.
+export const exactKey = (f) => (terminates(f) ? decStr(f) : f.toFraction());

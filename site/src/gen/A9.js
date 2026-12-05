@@ -1,5 +1,5 @@
 // A9 Units and measurement (Topic Map v5.1 A9). Contract §3. Calculator from L3.
-import { F } from '../core/num.js';
+import { F, exactKey } from '../core/num.js';
 import { int, choose, pick } from '../core/rng.js';
 import { decStr, roundDp, roundSf, numTex, dtex, sfTex, sform, sfAnswer, dstr, pow10, terminates, shuffle, ans, fin } from './A8.js';
 
@@ -113,7 +113,8 @@ function makeAV(T, sq) { // sq: '²' or '³'
         res = inM.reduce((a, b) => a.mul(b), F(1));
         prompt = sq === '²' ? `A rectangular cross-section measures \\(${numTex(x.dims[0].v)}\\) ${x.dims[0].u} by \\(${numTex(x.dims[1].v)}\\) ${x.dims[1].u}. Work out its area in m². Give your answer in standard form.`
           : `A box is a cuboid with edges \\(${numTex(x.dims[0].v)}\\) ${x.dims[0].u}, \\(${numTex(x.dims[1].v)}\\) ${x.dims[1].u} and \\(${numTex(x.dims[2].v)}\\) ${x.dims[2].u}. Work out its volume in m³. Give your answer in standard form.`;
-        lines.push(`Change every length to metres first: ${x.dims.map((d, i) => `\\(${numTex(d.v)}\\) ${d.u} = \\(${dtex(inM[i])}\\) m`).join(', ')}`);
+        const conv = x.dims.map((d, i) => [d, i]).filter(([d]) => d.u !== 'm').map(([d, i]) => `\\(${numTex(d.v)}\\) ${d.u} = \\(${dtex(inM[i])}\\) m`);
+        lines.push(conv.length ? `Change every length to metres first: ${conv.join(', ')}` : 'All the lengths are already in metres');
         lines.push(`Multiply: \\(${inM.map(dtex).join(' \\times ')} = ${dtex(res)}\\) ${sq === '²' ? 'm²' : 'm³'}`);
       } else {
         res = F(x.q).mul(T[x.from]).div(T[x.to]);
@@ -240,7 +241,7 @@ const gTime = {
     else if (x.kind === 'sum') { const tm = x.parts.reduce((a, [h, m]) => a + h * 60 + m, 0); hrs = F(tm, 60); prompt = `A job takes \\(${x.parts[0][0]}\\) h \\(${x.parts[0][1]}\\) min, then another \\(${x.parts[1][0]}\\) h \\(${x.parts[1][1]}\\) min. What is the total time in hours?`; lines.push(`Total in minutes: \\(${x.parts.map(([h, m]) => `${h} \\times 60 + ${m}`).join(' + ')} = ${tm}\\) min`, `\\(${tm} \\div 60 = ${roundDp(hrs, 4)}\\dots\\) h`); }
     else { hrs = F(x.d, x.v); prompt = `A van travels \\(${x.d}\\) km at an average speed of \\(${x.v}\\) km/h. How long does the journey take, in hours?`; lines.push(`Time = distance ÷ speed`, `\\(${x.d} \\div ${x.v} = ${roundDp(hrs, 4)}\\dots\\) h`); }
     const v = roundDp(hrs, 2);
-    return { prompt: `${prompt} Give your answer to 2 decimal places.`, answer: ans(v, `${v}\\text{ h}`, { dp: 2 }), solution: fin(lines, `${v}\\text{ h}`) };
+    return { prompt: `${prompt} Give your answer to 2 decimal places.`, answer: ans(v, `${v}\\text{ h}`, { dp: 2, exact: exactKey(hrs) }), solution: fin(lines, `${v}\\text{ h}`) };
   },
 };
 
@@ -265,11 +266,20 @@ const gCompound = {
     if (L <= 3) {
       const units = L === 3 ? choose(r, M.conv) : choose(r, M.sets); const find = L === 1 ? 2 : int(r, 0, 2);
       const val = (i) => (L === 1 ? String(int(r, 2, i === 0 ? 900 : 60)) : dstr(int(r, 11, i === 0 ? 9999 : 999), int(r, 1, 2)));
+      if (meas === 'density') { // a solid: density 0.5–11 g/cm³ (wood to lead), mass worked from it to 3 sf (R2-17c)
+        const d = F(int(r, 50, 1100), 100).mul(1000); const vol = val(1); const massBase = d.mul(F(vol).mul(CU[units[1]]));
+        const vals = [roundSf(massBase.div(CU[units[0]]), 3), vol, roundSf(d.div(CU[units[2]]), 3)];
+        return { meas, find, given: [0, 1, 2].filter((i) => i !== find).map((i) => ({ i, v: vals[i], u: units[i] })), ask: units[find] };
+      }
       const given = [0, 1, 2].filter((i) => i !== find).map((i) => ({ i, v: val(i), u: units[i] }));
       return { meas, find, given, ask: units[find] };
     }
     if (meas === 'speed') return { kind: 'avg', legs: [[dstr(int(r, 10, 999), 1), int(r, 10, 150)], [dstr(int(r, 10, 999), 1), int(r, 10, 150)]] };
-    if (meas === 'density') return { kind: 'cuboid', mass_g: String(int(r, 100, 9999)), dims_cm: [dstr(int(r, 10, 200), 1), dstr(int(r, 10, 200), 1), dstr(int(r, 10, 200), 1)] };
+    if (meas === 'density') return pick(r, () => { // mass from a solid's density, 0.5–11 g/cm³ (R2-17c)
+      const dims_cm = [dstr(int(r, 10, 200), 1), dstr(int(r, 10, 200), 1), dstr(int(r, 10, 200), 1)];
+      const V = dims_cm.map((t) => F(t)).reduce((a, b) => a.mul(b));
+      return { kind: 'cuboid', mass_g: roundDp(V.mul(F(int(r, 50, 1100), 100)), 0), dims_cm };
+    }, (u) => +u.mass_g >= 10);
     return { kind: 'weight', mass_kg: String(int(r, 5, 900)), area_cm2: String(int(r, 20, 5000)) };
   },
   build(L, x) {
@@ -302,7 +312,7 @@ const gCompound = {
     }
     const v = roundSf(exact, 3);
     lines.push(`\\(${showQ(exact)}\\) ${ask} is \\(${numTex(v)}\\) to 3 sf`);
-    return { prompt: `${prompt} Give your answer to 3 significant figures.`, answer: ans(v, `${numTex(v)}\\ ${uTex(ask)}`, { sf: 3 }), solution: fin(lines, `${numTex(v)}\\ ${uTex(ask)}`) };
+    return { prompt: `${prompt} Give your answer to 3 significant figures.`, answer: ans(v, `${numTex(v)}\\ ${uTex(ask)}`, { sf: 3, exact: exactKey(exact) }), solution: fin(lines, `${numTex(v)}\\ ${uTex(ask)}`) };
   },
 };
 

@@ -1,7 +1,7 @@
 // A8 Powers, roots, standard form and accuracy (Topic Map v5.1 A8). Contract §3.
 // Calculator: no-calc, except A8.bounds L3+ and A8.tolerance (calc).
 // This file also exports the shared exact-decimal helpers (round half up, sf, standard form) used by A9.
-import { F, key, texQ, decStr, terminates, roundDp, exp10, roundSf, pow10, sform } from '../core/num.js';
+import { F, key, texQ, decStr, terminates, roundDp, exp10, roundSf, pow10, sform, exactKey } from '../core/num.js';
 import { int, choose, pick } from '../core/rng.js';
 
 // ------------------------------------------------------------------ shared exact helpers (rounding now lives in core/num.js)
@@ -179,14 +179,14 @@ const gIndexLaws = {
 };
 
 // ------------------------------------------------------------------ A8.zero-neg-index
-const baseTex = (b) => (/^\d+$/.test(b) ? b : `\\left(${texQ(F(b))}\\right)`);
+const baseTex = (b) => { const k = key(F(b)); return /^\d+$/.test(k) ? k : `\\left(${texQ(F(b))}\\right)`; }; // a whole positive base needs no brackets
 const zniVal = (t) => F(t.b).pow(t.e);
 function zniLine(t) {
   const B = baseTex(t.b), v = zniVal(t);
   if (t.e === 0) return `Anything (except 0) to the power 0 is 1: \\(${B}^{0} = 1\\)`;
   const inv = F(t.b).inverse(); const n = -t.e;
   const invTex = /^-?\d+$/.test(key(inv)) ? (inv.s < 0n ? `(${key(inv)})` : key(inv)) : `\\left(${texQ(inv)}\\right)`;
-  return `A negative power means flip the base: \\(${B}^{${t.e}} = ${n === 1 ? invTex.replace(/^\\left\(|\\right\)$/g, '') : `${invTex}^{${n}}`} = ${texQ(v)}\\)`;
+  return `A negative power means flip the base: \\(${B}^{${t.e}} = ${n === 1 ? '' : `${invTex}^{${n}} = `}${texQ(v)}\\)`;
 }
 const gZeroNeg = {
   version: 1,
@@ -337,7 +337,7 @@ const sfcCtx = [
 ];
 const sfVal = (p) => F(p.m).mul(pow10(p.e));
 const sfcDraw = (r, L, op, ctx) => {
-  let k = 0; const e = () => (ctx ? int(r, ...(k++ % 2 === 0 ? ctx.ea : ctx.eb)) : int(r, L === 1 ? 1 : -6, 9));
+  let k = 0; const e = () => (ctx ? int(r, ...(k++ % 2 === 0 ? ctx.ea : ctx.eb)) : pick(r, () => int(r, L === 1 ? 1 : -6, 9), (z) => z !== 0)); // no × 10^0 operands
   if (L === 1) {
     if (op === '*') return pick(r, () => ({ a: { m: String(int(r, 1, 9)), e: e() }, b: { m: String(int(r, 2, 9)), e: e() }, op }), (u) => +u.a.m * +u.b.m <= 9);
     return pick(r, () => { const b = int(r, 2, 4), q = int(r, 1, 4); return { a: { m: String(b * q), e: e() }, b: { m: String(b), e: int(r, 1, 6) }, op }; }, (u) => +u.a.m <= 9);
@@ -351,7 +351,7 @@ const sfcDraw = (r, L, op, ctx) => {
   if (op === '*') return { a: { m: dstr(int(r, 11, 99), 1), e: e() }, b: { m: dstr(int(r, 11, 99), 1), e: e() }, op };
   if (op === '/') return pick(r, () => { const q = F(int(r, 11, 99), 10), b = F(int(r, 11, 99), 10); return { a: { m: decStr(q.mul(b)), e: e() }, b: { m: decStr(b), e: e() }, op }; },
     (u) => F(u.a.m).compare(10) < 0);
-  const ea = e(); const eb = ctx ? int(r, Math.max(ctx.eb[0], ea - 3), ea - 1) : ea - int(r, 1, 3);
+  const ea = e(); const eb = ctx ? int(r, Math.max(ctx.eb[0], ea - 3), ea - 1) : pick(r, () => ea - int(r, 1, 3), (z) => z !== 0);
   const [hi, lo] = [{ m: dstr(int(r, 11, 99), 1), e: ea }, { m: dstr(int(r, 11, 99), 1), e: eb }];
   return op === '-' || int(r, 0, 1) ? { a: hi, b: lo, op } : { a: lo, b: hi, op };
 };
@@ -416,12 +416,13 @@ const gSigFigs = {
     const v = roundSf(F(x.x), x.sf); const e = exp10(F(x.x)); const place = e - x.sf + 1;
     const placeName = place >= 0 ? `the ${['ones', 'tens', 'hundreds', 'thousands', 'ten-thousands', 'hundred-thousands'][place] || '10^' + place} place` : `${-place} decimal place${place === -1 ? '' : 's'}`;
     const X = numTex(x.x);
+    const nd = Number(F(x.x).abs().mul(pow10(1 - place)).floor().mod(10)); // the deciding digit (just after the last kept place)
     const prompt = x.ctx !== undefined ? `${sigCtx[x.ctx].t} \\(${X}\\) ${sigCtx[x.ctx].u}. Round this to ${x.sf} significant figure${x.sf > 1 ? 's' : ''}.`
       : `Round \\(${X}\\) to ${x.sf} significant figure${x.sf > 1 ? 's' : ''}.`;
     const lines = [`The first significant figure is the first non-zero digit; ${x.sf} sf ends at ${placeName}`,
-      `Look at the next digit: 5 or more rounds up, less than 5 rounds down${place > 0 ? '; fill the places up to the point with zeros' : ''}`,
+      `The next digit is ${nd}: ${nd >= 5 ? '5 or more, so round up' : 'less than 5, so round down'}${place > 0 ? '; fill the places up to the point with zeros' : ''}`,
       `\\(${X} \\approx ${numTex(v)}\\)`];
-    return { prompt, answer: ans(v, numTex(v), { sf: x.sf }), solution: fin(lines, numTex(v)) };
+    return { prompt, answer: ans(v, numTex(v), { sf: x.sf, exact: x.x }), solution: fin(lines, numTex(v)) };
   },
 };
 
@@ -580,9 +581,9 @@ const fpCable = {
       { prompt: `Write the error interval for the length \\(x\\) m.`, subskill: 'A8.bounds', answer: b(al, ah) },
       { prompt: `Write the error interval for the resistance per metre \\(x\\) Ω.`, subskill: 'A8.bounds', answer: b(bl, bh) },
       { prompt: `Multiply the two ${x.which} bounds.`, subskill: 'A4.multiply', answer: ans(decStr(p), dtex(p)) },
-      { prompt: `Round your answer to 3 significant figures.`, subskill: 'A8.sig-figs', answer: ans(v, numTex(v), { sf: 3 }) },
+      { prompt: `Round your answer to 3 significant figures.`, subskill: 'A8.sig-figs', answer: ans(v, numTex(v), { sf: 3, exact: exactKey(p) }) },
     ];
-    return { prompt, steps, answer: ans(v, numTex(v), { sf: 3 }),
+    return { prompt, steps, answer: ans(v, numTex(v), { sf: 3, exact: exactKey(p) }),
       solution: [`Length: \\(${dtex(al)} \\le x < ${dtex(ah)}\\)`, `Resistance per metre: \\(${dtex(bl)} \\le x < ${dtex(bh)}\\)`,
         `${up ? 'Upper' : 'Lower'} bound of the resistance: \\(${up ? dtex(ah) : dtex(al)} \\times ${up ? dtex(bh) : dtex(bl)} = ${dtex(p)}\\)`, `Answer: \\(${numTex(v)}\\) Ω`] };
   },

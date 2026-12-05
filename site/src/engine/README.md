@@ -44,6 +44,8 @@ The engine decides what you practise next and records how you did. It is plain J
 
 The three kinds are spread evenly through the session, and the same sub-skill never appears twice in a row when that can be avoided.
 
+Round 2: when the whole working set is on Level 4, the stretch items preview the next sub-skills and carry `preview: true` (the app labels them "Preview"). `serveItem(state, catalog, item, {exclude})` gives a finished sub-skill's planned slot to the first frontier sub-skill outside `exclude`, so the next new sub-skill comes in. The app keeps a Train session at exactly 20 problems: anything from `nextUp` (rescue, detour, jump test) uses one of the 20 slots.
+
 ## How the app uses it
 
 ```js

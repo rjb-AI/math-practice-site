@@ -1,6 +1,6 @@
 // Settings: weekly target, export (copy text), import (paste), reset. No alert/confirm/prompt: inline confirmations only.
 import { h, clear, jumpLinks } from './dom.js';
-import { ctx, persist, weeklyInfo, setWeeklyTarget } from './ctx.js';
+import { ctx, persist, weeklyInfo, setWeeklyTarget, dropActive } from './ctx.js';
 
 export function settingsScreen(view) {
   ctx.cleanup?.();
@@ -30,14 +30,14 @@ export function settingsScreen(view) {
     let s;
     try { s = ctx.engine.importState(text); } catch (e) { s = null; console.warn('import failed', e); }
     if (!s || typeof s !== 'object') { impMsg.textContent = 'This isn’t a progress export. Nothing was changed.'; return; }
-    persist(s); ctx.active = {}; imp.value = '';
+    persist(s); dropActive(); imp.value = '';
     impMsg.textContent = 'Progress restored.';
   }
 
   function askReset() {
     clear(resetBox).append(h('div.card.fb.bad',
       h('p.verdict', 'Erase all progress?'), h('p', 'Levels, reviews and the weekly count go back to zero. Export first if you might want them back.'),
-      h('button.btn.danger', { onclick: () => { persist(ctx.engine.createState()); ctx.active = {}; clear(resetBox).append(h('p.inline-msg', 'Progress erased.')); } }, 'Yes, erase everything'),
+      h('button.btn.danger', { onclick: () => { persist(ctx.engine.createState()); dropActive({ erase: true }); clear(resetBox).append(h('p.inline-msg', 'Progress erased.')); } }, 'Yes, erase everything'),
       h('button.btn', { onclick: () => clear(resetBox) }, 'Keep my progress')));
   }
 

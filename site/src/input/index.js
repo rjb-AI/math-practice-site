@@ -425,31 +425,30 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
       const r = h('div', 'mi-item');
       r.append(h('span', 'mi-itemlabel', { text: labels ? `${labels[i]} =` : `${i + 1}.`, 'aria-hidden': 'true' }), w.el);
       const it = { w, el: r };
-      if (fixed === null && i > 0) {
-        const rm = h('button', 'mi-small', { type: 'button', text: '✕', 'aria-label': `Remove item ${i + 1}` });
-        rm.addEventListener('click', () => { items.splice(items.indexOf(it), 1); r.remove(); renumber(); structureChanged(); });
-        r.append(rm);
-      }
+      // round 2 (R2-4): no ✕ on each item, so 3 items fit in a row on a phone; "Remove last" sits beside "+ add another"
       items.push(it);
       box.append(r);
       return it;
     };
-    const renumber = () => { if (!labels) items.forEach((it, i) => { it.el.firstChild.textContent = `${i + 1}.`; }); };
     for (let i = 0; i < (fixed || 1); i++) add();
     wrap.append(box);
+    let less = null;
+    const paintLess = () => { if (less) less.hidden = items.length < 2; };
     if (fixed === null) {
       const more = h('button', 'mi-add', { type: 'button', text: '+ add another' });
-      more.addEventListener('click', () => { const it = add(); structureChanged(it.el.querySelector('.mi-box')); });
-      wrap.append(more);
+      more.addEventListener('click', () => { const it = add(); paintLess(); structureChanged(it.el.querySelector('.mi-box')); });
+      less = h('button', 'mi-less', { type: 'button', text: '− remove last', 'aria-label': 'Remove the last item' });
+      less.addEventListener('click', () => { if (items.length > 1) { items.pop().el.remove(); paintLess(); structureChanged(); } });
+      const row2 = h('div', 'mi-addrow'); row2.append(more, less); wrap.append(row2); paintLess();
     }
     return {
       el: wrap,
       get: () => { const v = items.map((it) => it.w.get()); return v.includes(null) ? null : v; },
       set: (v) => {
-        if (fixed === null) { while (items.length < v.length) add(); while (items.length > v.length) items.pop().el.remove(); }
+        if (fixed === null) { while (items.length < v.length) add(); while (items.length > v.length) items.pop().el.remove(); paintLess(); }
         v.forEach((x, i) => items[i] && items[i].w.set(x));
       },
-      clear: () => { if (fixed === null) while (items.length > 1) items.pop().el.remove(); items.forEach((it) => it.w.clear()); },
+      clear: () => { if (fixed === null) while (items.length > 1) items.pop().el.remove(); paintLess(); items.forEach((it) => it.w.clear()); },
     };
   }
 
@@ -608,6 +607,12 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
   // While answering, the whole answer area (boxes + worded buttons) sits 8 px above the keypad when it fits;
   // otherwise the box with the cursor is kept in view.
   function keepVisible(el) {
+    // a long list may scroll inside itself (the page sets a max-height): bring the box into view there first
+    const sc = el.closest && el.closest('.mi-items');
+    if (sc && sc.scrollHeight > sc.clientHeight + 1) {
+      const cr = sc.getBoundingClientRect(), er = el.getBoundingClientRect();
+      if (er.top < cr.top) sc.scrollTop += er.top - cr.top - 4; else if (er.bottom > cr.bottom) sc.scrollTop += er.bottom - cr.bottom + 4;
+    }
     const padTop = pad.hidden ? (bar.hidden ? innerHeight : bar.getBoundingClientRect().top) : pad.getBoundingClientRect().top;
     const a = area.getBoundingClientRect();
     const r = a.height <= padTop - 8 ? a : el.getBoundingClientRect();
