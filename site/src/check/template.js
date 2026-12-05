@@ -242,6 +242,33 @@ function exprKindForm(pattern, eb, tb) {
   return null;
 }
 
+// Factor brackets whose boxes hold letters (_(_ + _) for 3x(2x + 3)): the number check above only sees whole
+// numbers, so x(6x + 9) or 3(2x² + 3x) slipped through. A bracket that is a factor (not a numerator, not under
+// √, ^ or a function) must keep no common factor when the expected one has none.
+function bracketFactorForm(ctx, pattern, eb, tb, fns) {
+  const { math, expr } = ctx;
+  if (!expr || !expr.bracketCommonFactor) return null;
+  const roles = patternBoxes(pattern);
+  for (let a = 0; a < pattern.length; a++) {
+    if (pattern[a] !== '(') continue;
+    let d = 0, b = a;
+    for (; b < pattern.length; b++) { if (pattern[b] === '(') d++; else if (pattern[b] === ')' && --d === 0) break; }
+    if (b >= pattern.length) continue;
+    const before = pattern.slice(0, a).trimEnd();
+    if (/(√|\^|[A-Za-z]{2,})$/.test(before) || pattern.slice(b + 1).trim().startsWith('/') || pattern.slice(b + 1).trim().startsWith('^')) continue;
+    const idx = roles.map((r, i) => i).filter((i) => roles[i].i > a && roles[i].i < b);
+    if (!idx.length) continue;
+    const inner = pattern.slice(a + 1, b);
+    if (!/[+−-]/.test(inner.replace(/^\s*[−-]/, ''))) continue; // a single term: nothing to take out
+    const node = (boxes) => { try { return expr.parseInput(math, fillPattern(inner, idx.map((i) => boxes[i])), fns).node; } catch (err) { return null; } };
+    const E = node(eb), T = node(tb);
+    if (!E || !T) continue;
+    if (!expr.bracketFractional(E) && expr.bracketFractional(T)) return 'Right value. Use whole numbers in the brackets.';
+    if (!expr.bracketCommonFactor(E) && expr.bracketCommonFactor(T)) return 'Right value. Take the highest common factor out of the bracket.';
+  }
+  return null;
+}
+
 /**
  * ctx: {math, expr} — math.js and ./expr.js, present when the template needs expressions.
  */
@@ -268,7 +295,7 @@ export function checkTemplate(ctx, spec, expected, input) {
         let tNode; try { tNode = expr.parseInput(math, tText, fns).node; } catch (err) { if (err.unreadable) return { verdict: 'wrong', note: err.message, unreadable: true }; throw err; }
         const eq = expr.equivalent(math, eNode, tNode);
         if (!eq.equal) return { verdict: 'wrong' };
-        const msg = exprKindForm(pattern, eb, tb);
+        const msg = exprKindForm(pattern, eb, tb) || bracketFactorForm(ctx, pattern, eb, tb, fns);
         return msg ? rv(msg) : { verdict: 'correct' };
       }
       default: throw new Error('template: unknown kind ' + kind);

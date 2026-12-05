@@ -1,0 +1,8 @@
+{
+  "B21.frac-index": "Root first (bottom of the index), then power (top); a minus sign flips it.",
+  "B21.surd-add": "Simplify each surd to a multiple of the same √, then add the multiples.",
+  "B21.surd-mult": "Multiply every term by every term; √a × √a = a; collect the two kinds.",
+  "B21.rationalise": "Multiply top and bottom by the √ on the bottom, then simplify.",
+  "B21.rationalise-conj": "Multiply top and bottom by the conjugate: a + √b pairs with a − √b.",
+  "B21.radical-eq": "Get the root alone, square both sides, solve, then check every answer."
+}

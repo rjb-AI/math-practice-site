@@ -57,7 +57,7 @@
   "scn": "R3-3",
   "check": "390x660: long list: summary row or question and boxes in view; no sideways scroll; nothing pinned at top",
   "pass": true,
-  "detail": "{\"g3\":{\"vh\":660,\"vw\":390,\"padH\":305,\"padTop\":355,\"prompt\":{\"top\":55,\"bottom\":146},\"sum\":null,\"boxes\":{\"top\":237,\"bottom\":347},\"hscroll\":false},\"hscroll\":false,\"bad\":[]}"
+  "detail": "{\"g3\":{\"vh\":660,\"vw\":390,\"padH\":305,\"padTop\":355,\"prompt\":{\"top\":24,\"bottom\":146},\"sum\":null,\"boxes\":{\"top\":237,\"bottom\":347},\"hscroll\":false},\"hscroll\":false,\"bad\":[]}"
  },
  {
   "scn": "R3-2",
@@ -105,7 +105,7 @@
   "scn": "R3-3",
   "check": "zoom200-195x330: question (or its summary row) and boxes visible above/beside the keypad, before and after typing",
   "pass": true,
-  "detail": "{\"g1\":{\"vh\":330,\"vw\":195,\"padH\":162,\"padTop\":168,\"prompt\":{\"top\":-123,\"bottom\":29},\"sum\":{\"top\":52,\"bottom\":100},\"boxes\":{\"top\":108,\"bottom\":160},\"hscroll\":false},\"g2\":{\"vh\":330,\"vw\":195,\"padH\":162,\"padTop\":168,\"prompt\":{\"top\":-123,\"bottom\":29},\"sum\":{\"top\":52,\"bottom\":100},\"boxes\":{\"top\":108,\"bottom\":160},\"hscroll\":false},\"verdict\":\"✓ Correct\"}"
+  "detail": "{\"g1\":{\"vh\":330,\"vw\":195,\"padH\":162,\"padTop\":168,\"prompt\":{\"top\":-120,\"bottom\":32},\"sum\":{\"top\":55,\"bottom\":103},\"boxes\":{\"top\":111,\"bottom\":163},\"hscroll\":false},\"g2\":{\"vh\":330,\"vw\":195,\"padH\":162,\"padTop\":168,\"prompt\":{\"top\":-123,\"bottom\":29},\"sum\":{\"top\":52,\"bottom\":100},\"boxes\":{\"top\":108,\"bottom\":160},\"hscroll\":false},\"verdict\":\"✓ Correct\"}"
  },
  {
   "scn": "R3-3",

@@ -1,0 +1,9 @@
+{
+  "B17.quad-a1": "Find two numbers that multiply to c and add to b.",
+  "B17.quad-a": "Find two numbers that multiply to ac and add to b; split the middle term and group.",
+  "B17.dots": "a² − b² = (a + b)(a − b): square-root each term.",
+  "B17.perfect-square": "Square-root the first and last terms; the middle sign goes in the bracket.",
+  "B17.cubes": "a³ ± b³ = (a ± b)(a² ∓ ab + b²).",
+  "B17.grouping": "Pair the terms, take a factor out of each pair, then take out the shared bracket.",
+  "B17.fully": "Take out the highest common factor first, then factorise what is left."
+}

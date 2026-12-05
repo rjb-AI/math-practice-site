@@ -1,0 +1,9 @@
+{
+  "B11.notation": "3a means 3 × a; a² means a × a, not 2a. Powers first, then multiply.",
+  "B11.write-expr": "\"5 less than x\" is x − 5. Put a sum in brackets before multiplying it.",
+  "B11.collect": "Add only like terms: same letters and same powers. 3x − x = 2x, not 3.",
+  "B11.substitute": "Put negatives in brackets, then powers, then ×, then + and −.",
+  "B11.expand-single": "Multiply every term inside by the term outside; mind the signs.",
+  "B11.common-factor": "Take out the HCF of the numbers and letters; check by expanding.",
+  "B11.show-that": "Take out the common factor so the bracket shows the pattern you need."
+}

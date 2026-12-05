@@ -6,7 +6,9 @@
 // Each answer box is filled by pressing keys that exist on the keypad that box shows; choice/toggle
 // widgets are "clicked". The composed value then goes through check(). The mirror follows index.js
 // line by line (build(), listWidget fixed-count rule, templateWidget, digitsTemplate = ONE box split per digit,
-// stackedFraction); if index.js changes, update the mirror.
+// stackedFraction, intervalWidget, worded-answer buttons); if index.js changes, update the mirror.
+// Algebra release: expressions are typed the way a learner does it on the algebra pad: a/b, ^, √, |x| and the
+// function keys open a slot, and → leaves it (keysForExpr parses the value and emits those keys).
 import fs from 'node:fs';
 import { rngFor } from '../../src/core/rng.js';
 import { problemId } from '../../src/core/ids.js';
@@ -15,18 +17,19 @@ import { TOPIC_FILES } from '../../src/gen/index.js';
 import * as M from '../../src/input/model.js';
 import { check } from '../../src/check/index.js';
 import Fr from '../../vendor/fraction.js';
+import { InputError, keysForExpr, keysForNumber } from './keys.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split('=').slice(1).join('=') : d; };
 const NS = Number(arg('seeds', '100'));
 const TOPICS = arg('topics', Object.keys(TOPIC_FILES).join(',')).split(',');
 const JSON_OUT = arg('json', null);
+const SAMPLES = args.includes('--samples'); // print one typed key sequence per sub-skill (L4, first seed)
 const SITE = new URL('../../', import.meta.url);
 const skills = JSON.parse(fs.readFileSync(new URL('data/skills.json', SITE)));
 const fpData = new Map((skills.fullProblems || []).map((f) => [f.id, f]));
 
 // ---------------------------------------------------------------- virtual input (mirror of index.js)
-class InputError extends Error { constructor(m) { super(m); this.inputError = true; } }
 
 function resolveIn(spec, level) { // index.js resolve()
   if (spec && spec.typeByLevel) {
@@ -74,13 +77,14 @@ function mountVirtual(spec) {
       return { kind: 'template', slots: boxes, get: () => { const v = boxes.map((b) => b.get()); return v.includes(null) ? null : { boxes: v }; } };
     }
     const forms = Array.isArray(pattern) ? pattern : [pattern === 'shown' || !pattern ? '_' : pattern];
-    const boxOpts = kind === 'expr' ? null : { frac: true };
+    const algBoxes = kind === 'expr' || s.alg === true; // index.js: params {alg: true} gives a boxes template algebra boxes
+    const boxOpts = algBoxes ? null : { frac: true };
     const built = forms.map((p) => {
       const slots = [];
       for (const it of M.parsePattern(p)) {
         if (it.text) continue;
         if (it.choice) { slots.push(toggleW(it.choice)); continue; }
-        slots.push(kind === 'expr' ? algBox('box') : numBox('box', { ...boxOpts }));
+        slots.push(algBoxes ? algBox('box') : numBox('box', { ...boxOpts }));
       }
       return slots;
     });
@@ -95,6 +99,12 @@ function mountVirtual(spec) {
     const add = () => { const w = build(itemSpec, true); items.push(w); return w; };
     for (let i = 0; i < (fixed || 1); i++) add();
     return { kind: 'list', fixed, items, add: () => { if (fixed !== null) throw new InputError(`list has a fixed ${fixed} boxes and no "+ add another" button`); return add(); }, get: () => { const v = items.map((w) => w.get()); return v.includes(null) ? null : v; } };
+  };
+  const intervalW = () => { // index.js intervalWidget: ( / [ toggle, lower box, upper box, ) / ] toggle; "+ ∪ another piece"
+    const pieces = [];
+    const add = () => { const p = { left: '(', right: ')', lo: numBox('lower end', { frac: true, inf: true }), hi: numBox('upper end', { frac: true, inf: true }) }; pieces.push(p); return p; };
+    add();
+    return { kind: 'interval', pieces, add, get: () => M.composeInterval(pieces.map((p) => ({ left: p.left, right: p.right, lo: p.lo.get(), hi: p.hi.get() }))) };
   };
   const partsW = (s) => {
     const parts = s.parts.map((p, i) => ({ key: String.fromCharCode(97 + i), w: build(resolveIn(p.spec, level), false) }));
@@ -112,6 +122,7 @@ function mountVirtual(spec) {
       case 'list': return listW(s);
       case 'expression': return algBox('expr');
       case 'template': return templateW(s);
+      case 'interval': return intervalW();
       case 'point': case 'vector': { const bs = Array.from({ length: Number(s.dim || 2) }, () => numBox('c', { frac: true })); return { kind: 'coords', bs, get: () => { const v = bs.map((b) => b.get()); return v.includes(null) ? null : v; } }; }
       default: return numBox('?', { frac: true });
     }
@@ -128,33 +139,10 @@ function padKeys(f, vars) {
   if (f.kind === 'fracpad') return new Set(flat(M.padLayout('fraction', {})));
   return new Set(flat(M.padLayout('number', f.opts || {})));
 }
-// Key sequence a learner presses to type `str` into a num/alg box.
-function keysFor(str, f) {
-  const s = String(str);
-  const keys = [];
-  for (let i = 0; i < s.length; i++) {
-    const c = s[i];
-    if (c === '/') {
-      // number box: "a/b" → [a/b] top → bottom; rebuild: move the typed top inside the slot isn't possible,
-      // so a learner presses a/b first. We emit: (sign) a/b top → bottom →
-      throw new Error('slash handled by caller');
-    }
-    if (c === '-') keys.push('−');
-    else if (c === '*') keys.push('×');
-    else if (c === ' ') continue;
-    else keys.push(c);
-  }
-  return keys;
-}
-function keysForNumber(str, f) {
-  const s = String(str);
-  const m = /^(-?)([^/]+)\/([^/]+)$/.exec(s);
-  if (m) return [...(m[1] ? ['−'] : []), 'a/b', ...keysFor(m[2], f), '→', ...keysFor(m[3], f), '→'];
-  return keysFor(s, f);
-}
+// ---- keys for one box: tests/integration/keys.mjs (algebra boxes leave ^ / √ / a/b slots with →)
 function typeInto(v, f, str) {
   M.setCursor(v.ed, v.fields.indexOf(f), 'end'); // tap the box
-  const keys = keysForNumber(str, f);
+  const keys = f.kind === 'alg' ? keysForExpr(str) : keysForNumber(str);
   const avail = padKeys(f, v.vars);
   for (const k of keys) if (!avail.has(k)) throw new InputError(`key "${k}" is not on the ${f.kind === 'alg' ? 'algebra' : f.kind === 'fracpad' ? 'fraction' : 'number'} pad for this box (needed for "${str}")`);
   for (const k of keys) M.applyKey(v.ed, k);
@@ -197,6 +185,11 @@ function enter(v, w, value) {
       return value.boxes.map((x, i) => (x === '' ? '∅' : enter(v, slots[i], x))).join(' | ');
     }
     case 'coords': return value.map((x, i) => enter(v, w.bs[i], x)).join(' , ');
+    case 'interval': {
+      const ps = M.parseInterval(value);
+      while (w.pieces.length < ps.length) w.add(); // "+ ∪ another piece"
+      return ps.map((q, i) => { const p = w.pieces[i]; p.left = q.left; p.right = q.right; return `${q.left} ${enter(v, p.lo, q.lo)} , ${enter(v, p.hi, q.hi)} ${q.right}`; }).join(' ∪ ');
+    }
     case 'parts': return w.parts.map((p) => enter(v, p.w, value[p.key])).join(' ; ');
     default: throw new InputError('unknown widget ' + w.kind);
   }
@@ -219,6 +212,37 @@ const bump = (s, d = 1) => { // last digit ±1 on a numeric string
 function variants(spec, value) {
   const wrong = [], equiv = [], formWrong = [];
   const t = spec.type;
+  // a worded answer ("no solution"): another word or a number is wrong; it is never reversed or bumped as a list
+  if (typeof value === 'string' && (spec.special || []).includes(value)) {
+    const other = spec.special.find((w) => w !== value);
+    if (other) wrong.push(['the other word', other]);
+    wrong.push(['a number instead of the word', t === 'list' ? ['0'] : t === 'interval' ? '(0, 1)' : '0']);
+    return { wrong, equiv, formWrong };
+  }
+  if (Array.isArray(spec.special) && spec.special.length && value !== null && typeof value !== 'object') wrong.push([`the word "${spec.special[0]}"`, spec.special[0]]);
+  else if (Array.isArray(spec.special) && spec.special.length && Array.isArray(value)) wrong.push([`the word "${spec.special[0]}"`, spec.special[0]]);
+  if (t === 'interval') {
+    const ps = M.parseInterval(value);
+    const fin = ps.findIndex((p) => !/inf/.test(p.lo) || !/inf/.test(p.hi));
+    const show = (L) => L.map((p) => `${p.left}${p.lo}, ${p.hi}${p.right}`).join(' U ');
+    if (fin >= 0) {
+      const p = ps[fin];
+      const end = !/inf/.test(p.hi) ? 'hi' : 'lo';
+      const q = { ...p, [end]: bump(p[end]) };
+      wrong.push(['an end +1 in its last digit', show(ps.map((x, i) => (i === fin ? q : x)))]);
+      const flip = end === 'hi' ? { ...p, right: p.right === ')' ? ']' : ')' } : { ...p, left: p.left === '(' ? '[' : '(' };
+      wrong.push(['a bracket flipped', show(ps.map((x, i) => (i === fin ? flip : x)))]);
+      // exact ends are compared exactly (algebra release, item 3): one more decimal place that changes the value is wrong
+      if (/^-?\d+(\.\d+)?$/.test(p[end]) && p[end].includes('.')) wrong.push(['an extra digit on a decimal end', show(ps.map((x, i) => (i === fin ? { ...p, [end]: p[end] + '1' } : x)))]);
+      if (/^-?\d+$/.test(p[end])) equiv.push(['an end written with .0', show(ps.map((x, i) => (i === fin ? { ...p, [end]: p[end] + '.0' } : x)))]);
+    }
+    if (ps.length > 1) equiv.push(['pieces in the other order', show([...ps].reverse())]);
+    if (ps.some((p) => /inf/.test(p.hi))) formWrong.push(['square bracket at ∞', show(ps.map((p) => (/inf/.test(p.hi) ? { ...p, right: ']' } : p))), 'right-value']);
+  }
+  if (t === 'expression' && typeof value === 'string') {
+    wrong.push(['plus 1', `${value} + 1`]);
+    if (!/[A-Za-z]/.test(value.replace(/\b(sqrt|pi|abs|log|ln)\b/g, ''))) {} else wrong.push(['times 2', `2*(${value})`]);
+  }
   if (t === 'integer') { wrong.push(['off by one', String(BigInt(value) + 1n)]); formWrong.push(['as fraction n/1', `${value}/1`, 'right-value']); }
   if (t === 'decimal') {
     if (spec.sf !== undefined && /^\d+$/.test(String(value))) { // a rounded whole number: change the last significant digit
@@ -339,6 +363,7 @@ async function testOne(key, pid, level, spec, value, prompt = '') {
     failRec(S, { what: 'cannot enter', level, pid, value, spec: brief(spec), note: err.inputError ? err.message : 'THREW ' + err.message });
     return;
   }
+  if (!S.sample || level === 4 && S.sample.level !== 4) S.sample = { level, value, tokens: rt.tokens, got: rt.got };
   const r = rt.got === null ? { verdict: 'INCOMPLETE', note: 'getValue() returned null (cannot submit)' } : await safe(spec, value, rt.got);
   if (r.verdict === 'correct') S.rtPass++;
   else failRec(S, { what: r.verdict === 'INCOMPLETE' ? 'cannot submit' : `round-trip → ${r.verdict}`, level, pid, value, tokens: rt.tokens, got: rt.got, verdict: r.verdict, note: r.note, spec: brief(spec) });
@@ -401,6 +426,7 @@ for (const [k, S] of stats) {
   rows.push(`${flag} ${k.padEnd(48)} rt ${S.rtPass}/${S.n}  wrong-rejected ${S.wrongPass}/${S.wrongN}  form ${S.formPass}/${S.formN}  equiv ${S.equivPass}/${S.equivN}${S.moneyN ? `  money-flag-missing ${S.moneyN}` : ''}`);
 }
 console.log(rows.join('\n'));
+if (SAMPLES) { console.log('\n---- typed samples ----'); for (const [k, S] of stats) if (S.sample) console.log(`${k}: ${JSON.stringify(S.sample.value)} ⇒ keys [${S.sample.tokens}] ⇒ ${JSON.stringify(S.sample.got)}`); }
 console.log(`\nTOTAL round-trip ${totPass}/${tot}; wrong rejected ${wP}/${wN}; form checks ${fP}/${fN}; equivalents accepted ${eP}/${eN}  (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
 console.log('\n---- failures (max 2 samples per failure kind and level) ----');
 for (const [k, S] of stats) {

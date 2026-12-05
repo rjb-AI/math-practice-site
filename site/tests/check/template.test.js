@@ -165,3 +165,28 @@ table2('digits with a stated width', [
   [{ type: 'template', pattern: 'digits(8)', base: 2, width: 8 }, bw('0', '0', '0', '0', '1', '0', '1', '1'), bw('1', '0', '1', '0'), 'wrong'],
   [{ type: 'template', pattern: 'digits(4)', base: 2 }, bw('0', '1', '0', '1'), bw('1', '0', '1'), 'correct'], // no width: zeros optional
 ]);
+
+// Algebra release, item 4: factorise templates whose boxes hold letters must take out the HIGHEST common factor
+table2('factorise template with letters: highest common factor', [
+  [X('_(_ + _)'), b('3x', '2x', '3'), b('3x', '2x', '3'), 'correct'],
+  [X('_(_ + _)'), b('3x', '2x', '3'), b('3x', '3', '2x'), 'correct'],
+  [X('_(_ + _)'), b('3x', '2x', '3'), b('x', '6x', '9'), 'right-value', /highest common factor/],
+  [X('_(_ + _)'), b('3x', '2x', '3'), b('3', '2x^2', '3x'), 'right-value', /highest common factor/],
+  [X('_(_ + _)'), b('3x', '2x', '3'), b('x', '6x', '8'), 'wrong'],
+  [X('_(_ + _)'), b('3xy', '2x', '5y'), b('xy', '6x', '15y'), 'right-value', /highest common factor/],
+  [X('_(_ + _)'), b('3xy', '2x', '5y'), b('3x', '2xy', '5y^2'), 'right-value', /highest common factor/],
+  [X('_(_ + _)'), b('3xy', '2x', '5y'), b('6xy', 'x', '5y/2'), 'right-value', /whole numbers/],
+  [X('_(_ − _)'), b('4a', 'a', '3b'), b('2a', '2a', '6b'), 'right-value', /highest common factor/],
+  [X('_(_ + _)'), b('2', 'x^2 - 8*x', '7'), b('2', 'x^2 - 8x', '7'), 'correct'], // a bracket with a common x inside that the expected keeps too
+]);
+
+// Algebra release, item 6: a boxes template whose boxes hold polynomials (params {alg: true} gives algebra-keypad boxes)
+const QR = B('quotient _, remainder _', { alg: true, vars: ['x'] });
+table2('boxes template with algebra boxes (quotient, remainder)', [
+  [QR, b('x^2 + 5*x + 3', '2'), b('x^2+5*x+3', '2'), 'correct'],
+  [QR, b('x^2 + 5*x + 3', '2'), b('3 + 5*x + x^2', '2'), 'correct'],
+  [QR, b('x^2 + 5*x + 3', '2'), b('x^2+5*x+4', '2'), 'wrong'],
+  [QR, b('x^2 + 5*x + 3', '2'), b('x^2+5*x+3', '-2'), 'wrong'],
+  [QR, b('2*x^2 - 4*x + 1', '-x - 1'), b('2*x^2-4*x+1', '-x-1'), 'correct'],
+  [QR, b('2*x^2 - 4*x + 1', '-x - 1'), b('2*x^2-4*x+1', '-x+1'), 'wrong'],
+]);

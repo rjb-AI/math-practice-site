@@ -1,0 +1,6 @@
+{
+  "B22.mod-eq": "|A| = b means A = b or A = −b; no solution if b < 0; check if x is on both sides.",
+  "B22.mod-less": "|A| < b means −b < A < b: the values between.",
+  "B22.mod-greater": "|A| > b means A < −b or A > b: the values outside.",
+  "B22.mod-graph": "The vertex is where the inside is 0; substitute x to find any other point."
+}

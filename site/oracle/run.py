@@ -56,6 +56,16 @@ def norm_str(s):
     return ' '.join(str(s).replace('−', '-').split())
 
 
+def custom(exp, got, spec, path):
+    """Generic hook: an expected value with an `oracle_check(got, spec, path)` method (see
+    oracle/alg.py) does its own comparison; it returns None or a message."""
+    msg = exp.oracle_check(got, spec if isinstance(spec, dict) else {}, path)
+    if msg:
+        if msg.startswith('UNCLEAR'):
+            raise Unclear(f'{path}: {msg[8:]}')
+        raise Mismatch(f'{path}: {msg}')
+
+
 # ---------------------------------------------------------------- comparison
 def expect_scalar(exp, got, typ, spec, path):
     """exp: oracle value (Rational/int or canonical string); got: generator value."""
@@ -108,6 +118,8 @@ def expect_scalar(exp, got, typ, spec, path):
 
 def generic(exp, got, path):
     """Compare without a spec (full-problem lines): numbers by value + canonical-ish form."""
+    if hasattr(exp, 'oracle_check'):
+        return custom(exp, got, {}, path)
     if isinstance(exp, dict) and 'boxes' in exp and isinstance(got, dict):
         return generic(exp['boxes'], got.get('boxes'), path + '.boxes')
     if isinstance(exp, (list, tuple)):
@@ -142,6 +154,8 @@ def generic(exp, got, path):
 
 def compare(exp, got, spec, level, path='value'):
     spec = resolve_spec(spec, level)
+    if hasattr(exp, 'oracle_check'):
+        return custom(exp, got, spec, path)
     typ = spec.get('type')
     if typ is None:
         return generic(exp, got, path)
@@ -158,6 +172,11 @@ def compare(exp, got, spec, level, path='value'):
             return
         return expect_scalar(exp, got, 'choice', spec, path)
     if typ == 'list':
+        special = [norm_str(x) for x in (spec.get('special') or [])]
+        if isinstance(exp, str) and norm_str(exp) in special or isinstance(got, str) and norm_str(got) in special:
+            if not (isinstance(exp, str) and isinstance(got, str) and norm_str(exp) == norm_str(got)):
+                raise Mismatch(f'{path}: special answer {got!r} != {exp!r}')
+            return
         if not isinstance(got, list):
             raise Mismatch(f'{path}: expected a list, got {json.dumps(got)}')
         exp = list(exp)

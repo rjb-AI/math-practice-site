@@ -1,0 +1,8 @@
+{
+  "B13.solve": "Solve like an equation but keep the sign; write the answer as an interval.",
+  "B13.flip": "Multiplying or dividing by a negative flips the inequality sign.",
+  "B13.double": "Do the same to all three parts; dividing by a negative flips both signs.",
+  "B13.notation": "≤ or ≥ gives a square bracket, < or > a round one; always ( or ) at ∞.",
+  "B13.integers": "Check each end: < leaves the end out, ≤ keeps it. 0 is a whole number.",
+  "B13.number-line": "Filled circle for ≤ or ≥, open circle for < or >; shade the side that fits."
+}

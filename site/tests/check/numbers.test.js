@@ -127,7 +127,8 @@ table('fraction', [
   [FA, '3/4', '75/100', 'correct'],
   [FA, '7/4', '1 3/4', 'correct'], // mixed numbers also accepted
   [FA, '7/4', '14/8', 'correct'],
-  [FA, '-1/2', '1/-2', 'correct'],
+  [FA, '-1/2', '1/-2', 'right-value', /minus sign/], // Topic Map §5: −3/4 or (−3)/4 only (algebra release)
+  [FA, '-1/2', '(1)/(-2)', 'right-value', /minus sign/],
   [FA, '3/4', '3/5', 'wrong'],
   [{ type: 'fraction', simplest: true, special: ["doesn't exist"] }, "doesn't exist", "doesn’t exist", 'correct'],
   [{ type: 'fraction', simplest: true, special: ["doesn't exist"] }, '2/3', "doesn't exist", 'wrong'],

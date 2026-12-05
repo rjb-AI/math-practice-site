@@ -336,7 +336,10 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
     if (digitsPattern(spec)) return digitsTemplate(spec, label);
     if (pattern && typeof pattern === 'object' && !Array.isArray(pattern)) return gridTemplate(spec, label, pattern);
     const forms = Array.isArray(pattern) ? pattern : [pattern === 'shown' || !pattern ? '_' : pattern];
-    const boxOpts = kind === 'expr' ? null : { frac: true };
+    // algebra-keypad boxes: kind expr, or a boxes template with params {alg: true} (e.g. "quotient _, remainder _"
+    // with a polynomial in each box; algebra release, item 6)
+    const algBoxes = kind === 'expr' || spec.alg === true;
+    const boxOpts = algBoxes ? null : { frac: true };
     const wrap = h('div', 'mi-template');
     const built = forms.map((p, fi) => {
       const items = M.parsePattern(p);
@@ -348,7 +351,7 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
         n++;
         const L = `${label}${forms.length > 1 ? `, form ${fi + 1}` : ''}, box ${n}${kind === 'recurring' && n === 2 ? ' (leave empty if no digits come before the repeating block)' : ''}`;
         if (it.choice) { const w = toggleWidget(it.choice, L, it.prefix ? 'mi-toggle mi-chip' : 'mi-toggle'); slots.push(w); line.append(w.el); continue; }
-        const w = kind === 'expr' ? algBox(L, it.sup ? 'mi-sup' : it.sub ? 'mi-sub' : '') : numBox(L, { ...boxOpts, cls: it.sup ? 'mi-sup' : it.sub ? 'mi-sub' : '' });
+        const w = algBoxes ? algBox(L, it.sup ? 'mi-sup' : it.sub ? 'mi-sub' : '') : numBox(L, { ...boxOpts, cls: it.sup ? 'mi-sup' : it.sub ? 'mi-sub' : '' });
         if (it.sup || it.sub) w.el.classList.add(it.sup ? 'mi-supwrap' : 'mi-subwrap');
         slots.push(w);
         line.append(w.el);

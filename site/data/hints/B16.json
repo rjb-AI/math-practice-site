@@ -1,0 +1,7 @@
+{
+  "B16.add-sub": "Remove the brackets (a minus flips every sign in its bracket), then collect like terms.",
+  "B16.double-brackets": "Multiply every term in one bracket by every term in the other, then collect.",
+  "B16.special-products": "(a + b)² = a² + 2ab + b²; (a + b)(a − b) = a² − b².",
+  "B16.triple-brackets": "Expand two brackets first, then multiply that answer by the third bracket.",
+  "B16.long-division": "Divide the leading terms, multiply back, subtract, repeat; write 0 for missing powers."
+}

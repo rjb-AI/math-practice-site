@@ -402,6 +402,19 @@ function commonFactor(num, den) {
   return false;
 }
 
+// A bracket's contents still share a factor: a whole number above 1 or a letter in every term (x(6x + 9),
+// 3(2x² + 3x)). Used by factorise templates such as _(_ + _) (algebra release, item 4).
+export function bracketCommonFactor(node) {
+  const p = toPoly(node);
+  if (!p || p.size < 2 || !allInt(p)) return false;
+  return contentOf(p) > 1n || commonMonomial(p);
+}
+// The bracket is a polynomial with a coefficient that is not a whole number (x + 5y/2).
+export function bracketFractional(node) {
+  const p = toPoly(node);
+  return !!p && !allInt(p);
+}
+
 // ---------- form checks ----------
 export const MSG = {
   simplify: 'Right value. Now simplify it.',

@@ -1,0 +1,258 @@
+ok  A1.place-value                                   rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A1.round-whole                                   rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A1.add                                           rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A1.subtract                                      rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A1.times-tables                                  rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A1.long-mult                                     rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A1.long-div                                      rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A1.order-ops                                     rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A1.fp-crate step 1 (A1.long-mult)                rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A1.fp-crate step 2 (A1.subtract)                 rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A1.fp-crate step 3 (A1.subtract)                 rt 100/100  wrong-rejected 100/100  form 100/100  equiv 0/0
+ok  A2.divisibility                                  rt 400/400  wrong-rejected 713/713  form 0/0  equiv 0/0
+ok  A2.list-factors                                  rt 400/400  wrong-rejected 800/800  form 0/0  equiv 400/400
+ok  A2.prime-test                                    rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A2.prime-factorise                               rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A2.hcf                                           rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A2.lcm                                           rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A2.fp-hcf-lcm step 1 (A2.prime-factorise)        rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A2.fp-hcf-lcm step 2 (A2.prime-factorise)        rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A2.fp-hcf-lcm step 3 (A2.hcf)                    rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A2.fp-hcf-lcm step 4 (A2.lcm)                    rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A3.equivalent                                    rt 400/400  wrong-rejected 400/400  form 200/200  equiv 0/0
+ok  A3.simplify                                      rt 400/400  wrong-rejected 400/400  form 570/570  equiv 0/0
+ok  A3.improper-to-mixed                             rt 400/400  wrong-rejected 400/400  form 800/800  equiv 0/0
+ok  A3.mixed-to-improper                             rt 400/400  wrong-rejected 400/400  form 716/716  equiv 0/0
+ok  A3.reciprocal                                    rt 400/400  wrong-rejected 400/400  form 556/556  equiv 0/0
+ok  A3.common-denom                                  rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A3.compare                                       rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A3.order                                         rt 400/400  wrong-rejected 400/400  form 400/400  equiv 400/400
+ok  A3.add-like                                      rt 400/400  wrong-rejected 400/400  form 576/576  equiv 0/0
+ok  A3.add-unlike                                    rt 400/400  wrong-rejected 400/400  form 551/551  equiv 0/0
+ok  A3.add-mixed                                     rt 400/400  wrong-rejected 400/400  form 766/766  equiv 0/0
+ok  A3.multiply                                      rt 400/400  wrong-rejected 400/400  form 636/636  equiv 0/0
+ok  A3.divide                                        rt 400/400  wrong-rejected 400/400  form 573/573  equiv 0/0
+ok  A3.of-amount                                     rt 400/400  wrong-rejected 400/400  form 156/156  equiv 119/119
+ok  A3.express-as-fraction                           rt 400/400  wrong-rejected 400/400  form 631/631  equiv 0/0
+ok  A3.fp-add-mixed step 1 (A3.common-denom)         rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A3.fp-add-mixed step 2 (A3.equivalent)           rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A3.fp-add-mixed step 3 (A3.add-like)             rt 400/400  wrong-rejected 400/400  form 123/123  equiv 400/400
+ok  A3.fp-add-mixed step 4 (A3.add-mixed)            rt 155/155  wrong-rejected 155/155  form 310/310  equiv 0/0
+ok  A3.fp-add-mixed step 4 (A3.improper-to-mixed)    rt 245/245  wrong-rejected 245/245  form 490/490  equiv 0/0
+ok  A3.fp-add-mixed step 5 (A3.add-mixed)            rt 245/245  wrong-rejected 245/245  form 490/490  equiv 0/0
+ok  A3.fp-sub-mixed step 1 (A3.common-denom)         rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A3.fp-sub-mixed step 2 (A3.equivalent)           rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A3.fp-sub-mixed step 3 (A3.add-like)             rt 163/163  wrong-rejected 163/163  form 59/59  equiv 163/163
+ok  A3.fp-sub-mixed step 4 (A3.add-mixed)            rt 163/163  wrong-rejected 163/163  form 326/326  equiv 0/0
+ok  A3.fp-sub-mixed step 3 (A3.add-mixed)            rt 237/237  wrong-rejected 237/237  form 0/0  equiv 0/0
+ok  A3.fp-sub-mixed step 4 (A3.add-like)             rt 237/237  wrong-rejected 237/237  form 53/53  equiv 237/237
+ok  A3.fp-sub-mixed step 5 (A3.add-mixed)            rt 237/237  wrong-rejected 237/237  form 474/474  equiv 0/0
+ok  A3.fp-mult-div-mixed step 1 (A3.mixed-to-improper) rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  A3.fp-mult-div-mixed step 2 (A3.divide)          rt 400/400  wrong-rejected 400/400  form 533/533  equiv 0/0
+ok  A3.fp-mult-div-mixed step 3 (A3.improper-to-mixed) rt 251/251  wrong-rejected 251/251  form 502/502  equiv 0/0
+ok  A3.fp-of-amount-word step 1 (A3.of-amount)       rt 400/400  wrong-rejected 400/400  form 100/100  equiv 0/0
+ok  A3.fp-of-amount-word step 2 (A1.subtract)        rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A3.fp-of-amount-word step 3 (A3.of-amount)       rt 400/400  wrong-rejected 400/400  form 100/100  equiv 0/0
+ok  A3.fp-of-amount-word step 4 (A1.subtract)        rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A3.fp-of-amount-word step 5 (A3.of-amount)       rt 100/100  wrong-rejected 100/100  form 0/0  equiv 0/0
+ok  A3.fp-of-amount-word step 6 (A1.subtract)        rt 100/100  wrong-rejected 100/100  form 100/100  equiv 0/0
+ok  A4.place-value                                   rt 400/400  wrong-rejected 400/400  form 0/0  equiv 400/400
+ok  A4.order                                         rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A4.frac-to-dec                                   rt 400/400  wrong-rejected 400/400  form 0/0  equiv 400/400
+ok  A4.frac-to-recurring                             rt 400/400  wrong-rejected 400/400  form 800/800  equiv 0/0
+ok  A4.dec-to-frac                                   rt 400/400  wrong-rejected 400/400  form 800/800  equiv 0/0
+ok  A4.recurring-to-frac                             rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A4.add-sub                                       rt 400/400  wrong-rejected 400/400  form 0/0  equiv 375/375
+ok  A4.multiply                                      rt 400/400  wrong-rejected 400/400  form 11/11  equiv 370/370
+ok  A4.divide                                        rt 400/400  wrong-rejected 400/400  form 472/472  equiv 200/200
+ok  A4.round-dp                                      rt 400/400  wrong-rejected 400/400  form 981/981  equiv 0/0
+ok  A4.fp-pens step 1 (A4.divide)                    rt 400/400  wrong-rejected 400/400  form 486/486  equiv 200/200
+ok  A4.fp-pens step 2 (A4.divide)                    rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A4.fp-pens step 3 (A4.multiply)                  rt 400/400  wrong-rejected 400/400  form 182/182  equiv 0/0
+ok  A4.fp-pens step 4 (A4.add-sub)                   rt 400/400  wrong-rejected 400/400  form 182/182  equiv 0/0
+ok  A5.convert                                       rt 400/400  wrong-rejected 400/400  form 200/200  equiv 300/300
+ok  A5.percent-of                                    rt 400/400  wrong-rejected 400/400  form 681/681  equiv 0/0
+ok  A5.as-percent                                    rt 400/400  wrong-rejected 400/400  form 670/670  equiv 0/0
+ok  A5.multiplier                                    rt 400/400  wrong-rejected 400/400  form 712/712  equiv 0/0
+ok  A5.percent-change                                rt 400/400  wrong-rejected 400/400  form 516/516  equiv 0/0
+ok  A5.reverse                                       rt 400/400  wrong-rejected 400/400  form 675/675  equiv 0/0
+ok  A5.simple-interest                               rt 400/400  wrong-rejected 400/400  form 845/845  equiv 0/0
+ok  A5.repeated-change                               rt 400/400  wrong-rejected 400/400  form 889/889  equiv 0/0
+ok  A5.percent-error                                 rt 400/400  wrong-rejected 400/400  form 645/645  equiv 0/0
+ok  A5.fp-vat step 1 (A5.reverse)                    rt 400/400  wrong-rejected 400/400  form 800/800  equiv 0/0
+ok  A5.fp-vat step 2 (A4.add-sub)                    rt 400/400  wrong-rejected 400/400  form 180/180  equiv 0/0
+ok  A6.simplify-ratio                                rt 400/400  wrong-rejected 800/800  form 400/400  equiv 0/0
+ok  A6.ratio-fraction                                rt 400/400  wrong-rejected 400/400  form 501/501  equiv 0/0
+ok  A6.share                                         rt 400/400  wrong-rejected 400/400  form 379/379  equiv 0/0
+ok  A6.unit-rate                                     rt 400/400  wrong-rejected 400/400  form 846/846  equiv 0/0
+ok  A6.proportion                                    rt 400/400  wrong-rejected 400/400  form 100/100  equiv 136/136
+ok  A6.scale                                         rt 400/400  wrong-rejected 400/400  form 0/0  equiv 400/400
+ok  A6.direct-inverse                                rt 400/400  wrong-rejected 400/400  form 404/404  equiv 0/0
+ok  A6.fp-concrete step 1 (A6.ratio-fraction)        rt 400/400  wrong-rejected 400/400  form 530/530  equiv 0/0
+ok  A6.fp-concrete step 2 (A3.of-amount)             rt 400/400  wrong-rejected 400/400  form 100/100  equiv 0/0
+ok  A7.number-line                                   rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A7.add-sub                                       rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A7.mult-div                                      rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A7.abs                                           rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A7.signed-fractions                              rt 400/400  wrong-rejected 400/400  form 691/691  equiv 0/0
+ok  A7.fp-temperature step 1 (A7.mult-div)           rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A7.fp-temperature step 2 (A7.add-sub)            rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A7.fp-temperature step 3 (A7.add-sub)            rt 100/100  wrong-rejected 100/100  form 100/100  equiv 0/0
+ok  A8.powers                                        rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A8.neg-base                                      rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A8.index-laws                                    rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A8.zero-neg-index                                rt 400/400  wrong-rejected 400/400  form 524/524  equiv 0/0
+ok  A8.roots                                         rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A8.surd-simplify                                 rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A8.standard-form                                 rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A8.standard-form-calc                            rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A8.sig-figs                                      rt 400/400  wrong-rejected 400/400  form 292/292  equiv 0/0
+ok  A8.estimate                                      rt 400/400  wrong-rejected 400/400  form 0/0  equiv 400/400
+ok  A8.bounds                                        rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A8.tolerance                                     rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A8.fp-cable-bound step 1 (A8.bounds)             rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A8.fp-cable-bound step 2 (A8.bounds)             rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A8.fp-cable-bound step 3 (A4.multiply)           rt 400/400  wrong-rejected 400/400  form 0/0  equiv 400/400
+ok  A8.fp-cable-bound step 4 (A8.sig-figs)           rt 400/400  wrong-rejected 400/400  form 482/482  equiv 0/0
+ok  A9.metric                                        rt 400/400  wrong-rejected 400/400  form 0/0  equiv 400/400
+ok  A9.area-units                                    rt 400/400  wrong-rejected 400/400  form 200/200  equiv 200/200
+ok  A9.volume-units                                  rt 400/400  wrong-rejected 400/400  form 200/200  equiv 200/200
+ok  A9.si-prefix                                     rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A9.eng-notation                                  rt 400/400  wrong-rejected 800/800  form 0/0  equiv 381/381
+ok  A9.time                                          rt 400/400  wrong-rejected 400/400  form 458/458  equiv 0/0
+ok  A9.compound-measures                             rt 400/400  wrong-rejected 400/400  form 398/398  equiv 0/0
+ok  A9.unit-analysis                                 rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  A9.fp-current-density step 1 (A9.area-units)     rt 400/400  wrong-rejected 400/400  form 200/200  equiv 200/200
+ok  A9.fp-current-density step 2 (A8.standard-form-calc) rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A10.bin-to-dec                                   rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  A10.dec-to-bin                                   rt 400/400  wrong-rejected 400/400  form 654/654  equiv 0/0
+ok  A10.hex-dec                                      rt 400/400  wrong-rejected 400/400  form 200/200  equiv 200/200
+ok  A10.bin-hex                                      rt 400/400  wrong-rejected 400/400  form 277/277  equiv 212/212
+ok  A10.bin-add                                      rt 400/400  wrong-rejected 400/400  form 550/550  equiv 0/0
+ok  A10.fp-hex-add step 1 (A10.bin-hex)              rt 400/400  wrong-rejected 400/400  form 573/573  equiv 0/0
+ok  A10.fp-hex-add step 2 (A10.bin-add)              rt 400/400  wrong-rejected 400/400  form 795/795  equiv 0/0
+ok  A10.fp-hex-add step 3 (A10.bin-to-dec)           rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  F56.product-rule                                 rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  F56.factorial                                    rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  F56.permutations                                 rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  F56.combinations                                 rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  F56.repeats                                      rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  F56.fp-team step 1 (F56.combinations)            rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  F56.fp-team step 2 (F56.combinations)            rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  F56.fp-team step 3 (F56.product-rule)            rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  B11.notation                                     rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B11.write-expr                                   rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B11.collect                                      rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B11.substitute                                   rt 400/400  wrong-rejected 400/400  form 200/200  equiv 200/200
+ok  B11.expand-single                                rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B11.common-factor                                rt 400/400  wrong-rejected 346/346  form 0/0  equiv 0/0
+ok  B11.show-that                                    rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B11.fp-simplify-sub step 1 (B11.expand-single)   rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B11.fp-simplify-sub step 2 (B11.expand-single)   rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B11.fp-simplify-sub step 3 (B11.collect)         rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B11.fp-simplify-sub step 4 (B11.substitute)      rt 400/400  wrong-rejected 400/400  form 200/200  equiv 200/200
+ok  B12.one-step                                     rt 400/400  wrong-rejected 400/400  form 100/100  equiv 124/124
+ok  B12.two-step                                     rt 400/400  wrong-rejected 400/400  form 158/158  equiv 152/152
+ok  B12.both-sides                                   rt 400/400  wrong-rejected 400/400  form 136/136  equiv 136/136
+ok  B12.brackets                                     rt 400/400  wrong-rejected 400/400  form 163/163  equiv 179/179
+ok  B12.fractions                                    rt 400/400  wrong-rejected 400/400  form 204/204  equiv 181/181
+ok  B12.form-solve                                   rt 400/400  wrong-rejected 400/400  form 0/0  equiv 400/400
+ok  B12.rearrange                                    rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B12.fp-fractions step 1 (A3.common-denom)        rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  B12.fp-fractions step 2 (B12.fractions)          rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B12.fp-fractions step 3 (B12.brackets)           rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B12.fp-fractions step 4 (B12.both-sides)         rt 400/400  wrong-rejected 400/400  form 124/124  equiv 152/152
+ok  B13.solve                                        rt 400/400  wrong-rejected 800/800  form 158/158  equiv 247/247
+ok  B13.flip                                         rt 400/400  wrong-rejected 800/800  form 156/156  equiv 251/251
+ok  B13.double                                       rt 400/400  wrong-rejected 800/800  form 0/0  equiv 348/348
+ok  B13.notation                                     rt 400/400  wrong-rejected 800/800  form 140/140  equiv 350/350
+ok  B13.integers                                     rt 400/400  wrong-rejected 800/800  form 0/0  equiv 400/400
+ok  B13.number-line                                  rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  B13.fp-list step 1 (B13.solve)                   rt 400/400  wrong-rejected 800/800  form 0/0  equiv 219/219
+ok  B13.fp-list step 2 (B13.flip)                    rt 400/400  wrong-rejected 800/800  form 0/0  equiv 219/219
+ok  B13.fp-list step 3 (B13.integers)                rt 400/400  wrong-rejected 738/738  form 0/0  equiv 338/338
+ok  B14.gradient-2pts                                rt 400/400  wrong-rejected 400/400  form 518/518  equiv 0/0
+ok  B14.gradient-graph                               rt 400/400  wrong-rejected 400/400  form 486/486  equiv 0/0
+ok  B14.rate                                         rt 400/400  wrong-rejected 400/400  form 468/468  equiv 0/0
+ok  B14.m-and-c                                      rt 400/400  wrong-rejected 285/285  form 0/0  equiv 0/0
+ok  B14.point-gradient                               rt 400/400  wrong-rejected 311/311  form 0/0  equiv 0/0
+ok  B14.two-points                                   rt 400/400  wrong-rejected 245/245  form 0/0  equiv 0/0
+ok  B14.intercepts                                   rt 400/400  wrong-rejected 0/0  form 400/400  equiv 0/0
+ok  B14.parallel-perp                                rt 400/400  wrong-rejected 400/400  form 491/491  equiv 0/0
+ok  B14.plot-line                                    rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  B14.fp-perpendicular step 1 (B14.m-and-c)        rt 400/400  wrong-rejected 338/338  form 0/0  equiv 0/0
+ok  B14.fp-perpendicular step 2 (B14.parallel-perp)  rt 400/400  wrong-rejected 400/400  form 655/655  equiv 0/0
+ok  B14.fp-perpendicular step 3 (B14.point-gradient) rt 400/400  wrong-rejected 228/228  form 0/0  equiv 0/0
+ok  B15.substitution                                 rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  B15.elimination                                  rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  B15.graphical                                    rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  B15.special                                      rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B15.form                                         rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  B15.three-unknowns                               rt 400/400  wrong-rejected 400/400  form 346/346  equiv 77/77
+ok  B15.fp-loops step 1 (B15.elimination)            rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  B16.add-sub                                      rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B16.double-brackets                              rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B16.special-products                             rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B16.triple-brackets                              rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B16.long-division                                rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B16.fp-expand step 1 (B16.double-brackets)       rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B16.fp-expand step 2 (B16.special-products)      rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B16.fp-expand step 3 (B16.add-sub)               rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B17.quad-a1                                      rt 400/400  wrong-rejected 300/300  form 0/0  equiv 0/0
+ok  B17.quad-a                                       rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B17.dots                                         rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B17.perfect-square                               rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B17.cubes                                        rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B17.grouping                                     rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B17.fully                                        rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B17.fp-fully step 1 (B11.common-factor)          rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B17.fp-fully step 2 (B17.dots)                   rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B17.fp-fully step 3 (B17.fully)                  rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B18.factor-solve                                 rt 400/400  wrong-rejected 773/773  form 0/0  equiv 417/417
+ok  B18.sqrt-method                                  rt 400/400  wrong-rejected 800/800  form 0/0  equiv 434/434
+ok  B18.complete-square                              rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B18.formula                                      rt 400/400  wrong-rejected 800/800  form 0/0  equiv 400/400
+ok  B18.discriminant                                 rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  B18.turning-point                                rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  B18.sketch                                       rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  B18.form-solve                                   rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B18.fp-complete-square step 1 (B11.common-factor) rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B18.fp-complete-square step 2 (B18.complete-square) rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B18.fp-complete-square step 3 (B18.sqrt-method)  rt 400/400  wrong-rejected 800/800  form 0/0  equiv 400/400
+ok  B18.fp-complete-square step 4 (A8.surd-simplify) rt 200/200  wrong-rejected 200/200  form 0/0  equiv 0/0
+ok  B19.quad-ineq                                    rt 400/400  wrong-rejected 800/800  form 179/179  equiv 535/535
+ok  B19.quad-ineq-graph                              rt 400/400  wrong-rejected 800/800  form 201/201  equiv 601/601
+ok  B19.line-quadratic                               rt 400/400  wrong-rejected 350/350  form 0/0  equiv 350/350
+ok  B19.line-circle                                  rt 400/400  wrong-rejected 356/356  form 0/0  equiv 356/356
+ok  B19.tangency                                     rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B19.fp-line-circle step 1 (B19.line-circle)      rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B19.fp-line-circle step 2 (B18.factor-solve)     rt 400/400  wrong-rejected 800/800  form 0/0  equiv 400/400
+ok  B19.fp-line-circle step 3 (B11.substitute)       rt 400/400  wrong-rejected 400/400  form 200/200  equiv 200/200
+ok  B19.fp-line-circle step 4 (B11.substitute)       rt 400/400  wrong-rejected 400/400  form 200/200  equiv 200/200
+ok  B20.simplify                                     rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B20.mult-div                                     rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B20.add-sub                                      rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B20.solve                                        rt 400/400  wrong-rejected 612/612  form 0/0  equiv 266/266
+ok  B20.parallel-resistors                           rt 400/400  wrong-rejected 400/400  form 251/251  equiv 0/0
+ok  B20.fp-solve step 1 (B20.add-sub)                rt 400/400  wrong-rejected 800/800  form 0/0  equiv 0/0
+ok  B20.fp-solve step 2 (B17.quad-a)                 rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B20.fp-solve step 3 (B18.factor-solve)           rt 400/400  wrong-rejected 800/800  form 0/0  equiv 615/615
+ok  B20.fp-solve step 4 (B20.solve)                  rt 400/400  wrong-rejected 800/800  form 0/0  equiv 615/615
+ok  B21.frac-index                                   rt 400/400  wrong-rejected 400/400  form 295/295  equiv 0/0
+ok  B21.surd-add                                     rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B21.surd-mult                                    rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B21.rationalise                                  rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B21.rationalise-conj                             rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B21.radical-eq                                   rt 400/400  wrong-rejected 808/808  form 0/0  equiv 79/79
+ok  B21.fp-rationalise step 1 (B21.rationalise-conj) rt 400/400  wrong-rejected 400/400  form 400/400  equiv 0/0
+ok  B21.fp-rationalise step 2 (B21.surd-mult)        rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B21.fp-rationalise step 3 (B21.rationalise-conj) rt 400/400  wrong-rejected 400/400  form 0/0  equiv 0/0
+ok  B22.mod-eq                                       rt 400/400  wrong-rejected 1136/1136  form 0/0  equiv 453/453
+ok  B22.mod-less                                     rt 400/400  wrong-rejected 860/860  form 0/0  equiv 288/288
+ok  B22.mod-greater                                  rt 400/400  wrong-rejected 855/855  form 400/400  equiv 689/689
+ok  B22.mod-graph                                    rt 400/400  wrong-rejected 0/0  form 0/0  equiv 0/0
+ok  B22.fp-shaft step 1 (B22.mod-less)               rt 400/400  wrong-rejected 1100/1100  form 0/0  equiv 100/100
+
+TOTAL round-trip 98533/98533; wrong rejected 112087/112087; form checks 57101/57101; equivalents accepted 18664/18664  (20.1 s)
+
+---- failures (max 2 samples per failure kind and level) ----

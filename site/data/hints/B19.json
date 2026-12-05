@@ -1,0 +1,7 @@
+{
+  "B19.quad-ineq": "Find the roots, sketch the parabola, then pick between or outside the roots.",
+  "B19.quad-ineq-graph": "Read the x-values where the curve meets the line; then above or below it.",
+  "B19.line-quadratic": "Set the curve equal to the line, solve for x, then find y from the line.",
+  "B19.line-circle": "Put the line's y into x² + y² = r², solve the quadratic, then find each y.",
+  "B19.tangency": "Combine into one quadratic = 0; b² − 4ac > 0 crosses, = 0 touches, < 0 misses."
+}

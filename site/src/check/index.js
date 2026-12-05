@@ -164,7 +164,9 @@ function fraction(spec, e, t) {
   if (tv.form === 'dec') return Number.isInteger(tv.v) ? { verdict: 'correct' } : rv('Right value. Give it as a fraction.');
   if (tv.form === 'expr') return rv('Right value. Give it as a fraction.');
   if (tv.form === 'frac') {
-    if (tv.botNeg) return any ? { verdict: 'correct' } : rv('Right value. Put the minus sign at the front.');
+    // Topic Map §5: negative fractions are written −3/4 (input accepts −3/4 or (−3)/4); a minus on the bottom is
+    // the right value in the wrong form, even where any equivalent fraction is accepted (algebra release, item 2)
+    if (tv.botNeg) return rv('Right value. Put the minus sign at the front.');
     if (!any && (gcdB(tv.num, tv.den) !== 1n || (tv.den === 1n && !tv.emptyBottom))) return rv('Right value. Now simplify it.');
     return { verdict: 'correct' };
   }
@@ -405,12 +407,14 @@ function interval(spec, e, t) {
   const E = mergeIntervals(parseIntervals(e)), Traw = parseIntervals(t), T = mergeIntervals(Traw);
   if (Traw.some((iv) => val(iv.lo) > val(iv.hi))) return { verdict: 'wrong' };
   if (E.length !== T.length) return { verdict: 'wrong' };
-  const opts = { dp: spec.dp, sf: spec.sf, defaultSf: spec.dp || spec.sf ? undefined : 3 };
+  // Exact endpoints (integers, fractions, terminating decimals) are compared exactly unless the spec states a
+  // rounding (dp/sf), like template boxes; the 3 sf default is only for endpoints that are not exact (surds).
+  const stated = spec.dp !== undefined && spec.dp !== null ? { dp: spec.dp } : spec.sf !== undefined && spec.sf !== null ? { sf: spec.sf } : {};
   const res = [];
   for (let i = 0; i < E.length; i++) {
     for (const [a, b] of [[E[i].lo, T[i].lo], [E[i].hi, T[i].hi]]) {
-      if (typeof a === 'number' || typeof b === 'number') { res.push(a === b || (typeof a !== 'number' && false) ? { verdict: 'correct' } : { verdict: 'wrong' }); continue; }
-      res.push(compareNumber(a, b, opts));
+      if (typeof a === 'number' || typeof b === 'number') { res.push(a === b ? { verdict: 'correct' } : { verdict: 'wrong' }); continue; }
+      res.push(compareNumber(a, b, { ...stated, defaultSf: stated.dp !== undefined || stated.sf !== undefined || a.q ? undefined : 3 }));
     }
     const finite = (z) => typeof z !== 'number';
     if ((finite(E[i].lo) && E[i].loC !== T[i].loC) || (finite(E[i].hi) && E[i].hiC !== T[i].hiC)) res.push({ verdict: 'wrong' });

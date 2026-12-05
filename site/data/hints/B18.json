@@ -1,0 +1,10 @@
+{
+  "B18.factor-solve": "Get 0 on one side, factorise, then set each bracket equal to 0.",
+  "B18.sqrt-method": "Get the square on its own, square-root both sides with ±, then solve.",
+  "B18.complete-square": "Take out a; halve the x coefficient: x² + bx = (x + b/2)² − (b/2)².",
+  "B18.formula": "x = (−b ± √(b² − 4ac)) / 2a, with a, b, c from the equation = 0.",
+  "B18.discriminant": "b² − 4ac > 0: two roots; = 0: one repeated root; < 0: no real roots.",
+  "B18.turning-point": "x = −b/2a, then substitute to find y.",
+  "B18.sketch": "Find the vertex (complete the square or −b/2a), then put x = 0 for the y-intercept.",
+  "B18.form-solve": "Write the equation from the context, solve it, and keep the root that makes sense."
+}

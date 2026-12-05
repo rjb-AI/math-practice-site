@@ -1,0 +1,11 @@
+{
+  "B14.gradient-2pts": "Gradient = change in y ÷ change in x, both in the same order.",
+  "B14.gradient-graph": "Read both points using the axis scales, then change in y ÷ change in x.",
+  "B14.rate": "Gradient = change up ÷ change across, in the axes' units (e.g. m ÷ s = m/s).",
+  "B14.m-and-c": "Rearrange to y = mx + c first; m multiplies x, c is the number alone.",
+  "B14.point-gradient": "Put m and the point into y = mx + c and solve for c.",
+  "B14.two-points": "Find m from the two points, then put one point in y = mx + c for c.",
+  "B14.intercepts": "Put y = 0 for the x-intercept and x = 0 for the y-intercept.",
+  "B14.parallel-perp": "Parallel: same gradient. Perpendicular: −1 ÷ m (flip and change sign).",
+  "B14.plot-line": "Work out y at two x values, plot both points and join them."
+}

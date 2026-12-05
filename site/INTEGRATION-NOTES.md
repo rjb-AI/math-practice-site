@@ -13,3 +13,16 @@
 - DONE (round 1): A7.number-line returns a blank numberLine figure (ticks, 0 on it, no points so the order isn't given away).
 - A8.standard-form only one direction.
 - Checker: B12.rearrange must pass params {domain:'positive'}; generators must give concrete template patterns; graph-reading decimals need step. Fully-factored check misses some quartics. Host must serve .mjs as JavaScript.
+
+## Algebra release (B) integration items
+- DONE (algebra release): roundtrip.mjs has the interval widget (brackets, ∪ pieces, ±∞).
+- DONE (algebra release): fraction with the minus on the bottom (3/−4) is right-value under any spec (Topic Map §5: −3/4 or (−3)/4); checker, test and contract agree.
+- DONE (algebra release): the mirror presses → to leave ^, √, a/b slots (tests/integration/keys.mjs); B11/B12 values now use natural order and sqrt(…).
+- DONE (algebra release): factorise templates flag a bracket that keeps a common factor (number or letter) or a non-whole coefficient.
+- PARTLY DONE (algebra release): B11.show-that L3 14 → 25, L4 14 → 38. B12.rearrange left at 5–6 formulas per level: the oracle keeps a fixed formula table, so new formulas need the oracle owner.
+- DONE (algebra release): see above.
+- PARTLY DONE (algebra release): boxes templates can have algebra-keypad boxes (params {alg: true}; input, mirror, checker, contract). B16.long-division keeps per-coefficient boxes (reasons in qa/algebra-release.md).
+- PARTLY DONE (algebra release): B17.cubes L1–2 10 → 20 (number term may come first). dots/perfect-square and B16.special-products not changed.
+- DONE (algebra release): exact interval endpoints compared exactly; B22 {sf: 12} removed.
+- DONE (algebra release): all three; roundtrip covers all 23 topics.
+- PARTLY DONE (algebra release): B21.frac-index L1 18 → 24, B22.mod-eq L1 15 → 39. mod-less/greater not changed. Also fixed: B14.rate L2 drew flat lines (gradient 0).

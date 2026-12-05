@@ -20,17 +20,18 @@ const TARGETS = [
   ['A2.divisibility', 2, 'multi choice'], ['A2.list-factors', 1, 'unordered list (+ add another)'], ['A3.order', 1, 'ordered list count shown'],
   ['A1.long-div', 2, 'boxes template'], ['A9.eng-notation', 1, 'prefix template'], ['A8.surd-simplify', 1, 'surd template'],
   ['A4.round-dp', 2, 'decimal dp asked'],
+  // algebra release: typed with real keypad clicks (^, √ and a/b slots left with →; interval brackets, ∪ pieces, ±∞)
+  ['B16.double-brackets', 2, 'expanded expression'], ['B17.fully', 2, 'factorised expression'],
+  ['B19.quad-ineq', 1, 'interval (quadratic inequality)'], ['B15.elimination', 2, 'simultaneous-equation point'],
+  ['B21.surd-mult', 2, 'surd template _ + _√_'], ['B22.mod-greater', 2, 'modulus inequality (union of intervals)'],
+  ['B12.rearrange', 4, 'formula with √ and a/b'],
 ];
+let K = null; // tests/integration/keys.mjs (the same key sequences as roundtrip.mjs)
 
 // Turn (spec, value) into UI actions, following the widget order of src/input/index.js.
 function plan(spec, value) {
   const A = []; let box = 0;
-  const typeStr = (s, alg) => { // keys for one num/alg box
-    const m = /^(-?)([^/]+)\/([^/]+)$/.exec(s);
-    const ks = (t) => [...t].map((c) => (c === '-' ? '−' : c));
-    if (m) return [...(m[1] ? ['−'] : []), 'a/b', ...ks(m[2]), '→', ...ks(m[3]), '→'];
-    return ks(s);
-  };
+  const typeStr = (s, alg) => (alg ? K.keysForExpr(s) : K.keysForNumber(s)); // keys for one num/alg box
   const one = (s, alg) => { A.push({ box: box++ }); for (const k of typeStr(String(s), alg)) A.push({ key: k }); };
   const stacked = (s, mixed) => {
     let t = String(s); const neg = t.startsWith('-'); if (neg) t = t.slice(1);
@@ -43,6 +44,17 @@ function plan(spec, value) {
   };
   const t = spec.type;
   if (t === 'integer' || t === 'decimal' || t === 'angle') one(value);
+  else if (t === 'expression') one(value, true);
+  else if (t === 'point' || t === 'vector') for (const v of value) one(v);
+  else if (t === 'interval') {
+    const ps = String(value).split(/\s*U\s*/).map((q) => /^([[(])\s*(.*?)\s*,\s*(.*?)\s*([\])])$/.exec(q.trim()));
+    for (let i = 1; i < ps.length; i++) A.push({ add: true }); // "+ ∪ another piece"
+    ps.forEach((m, i) => {
+      if (m[1] === '[') A.push({ brk: 2 * i, text: '[' }); // the toggles start as ( and )
+      if (m[4] === ']') A.push({ brk: 2 * i + 1, text: ']' });
+      one(m[2]); one(m[3]);
+    });
+  }
   else if (t === 'fraction') stacked(value, false);
   else if (t === 'mixed-number') stacked(value, true);
   else if (t === 'choice') for (const v of [].concat(value)) A.push({ choice: (spec.options || []).indexOf(v), text: v });
@@ -60,6 +72,7 @@ function plan(spec, value) {
 }
 
 async function main() {
+  K = await import(path.join(SITE, 'tests/integration/keys.mjs'));
   const srv = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], { cwd: SITE, stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 900));
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
@@ -86,6 +99,7 @@ async function main() {
         const log = [];
         for (const a of acts) {
           if (a.box !== undefined) { const n = await page.locator('.answer-boxes .mi-box').count(); if (a.box >= n) throw new Error(`needs box ${a.box + 1} but the page shows ${n}`); await page.locator('.answer-boxes .mi-box').nth(a.box).click(); log.push(`[box${a.box + 1}]`); }
+          else if (a.brk !== undefined) { await page.locator('.answer-boxes .mi-brk').nth(a.brk).click(); log.push(`[${a.text}]`); }
           else if (a.add) { await page.locator('.answer-boxes .mi-add').click(); log.push('[+add]'); }
           else if (a.choice !== undefined) { if (a.choice < 0) throw new Error(`no option ${a.text}`); await page.locator('.answer-boxes .mi-choice').nth(a.choice).click(); log.push(`[opt ${a.text}]`); }
           else if (a.chip) { await page.locator(`.answer-boxes .mi-toggle[aria-label="${a.chip}"]`).click(); log.push(`[chip ${a.chip}]`); }

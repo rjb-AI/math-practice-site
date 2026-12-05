@@ -1,0 +1,8 @@
+{
+  "B15.substitution": "Make one letter the subject, put it into the other equation, solve, then substitute back.",
+  "B15.elimination": "Match one letter's coefficients, add or subtract to remove it, then substitute back.",
+  "B15.graphical": "The solution is the point where the two lines cross; read both coordinates.",
+  "B15.special": "Same gradient: parallel (no solution) or the same line (infinitely many).",
+  "B15.form": "Write one equation for each fact, using x and y as named, then solve them.",
+  "B15.three-unknowns": "Use one equation to remove x from the other two, solve those two, then back-substitute."
+}

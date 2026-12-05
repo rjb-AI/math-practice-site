@@ -1,0 +1,7 @@
+{
+  "B20.simplify": "Factorise the top and the bottom fully, then cancel common factors.",
+  "B20.mult-div": "Flip the second fraction if dividing, factorise everything, then cancel.",
+  "B20.add-sub": "Use a common bottom, adjust each top, combine, then simplify the top.",
+  "B20.solve": "Multiply every term by the common bottom, solve, reject roots that make a bottom 0.",
+  "B20.parallel-resistors": "R = R₁R₂/(R₁ + R₂); for more, add 1/R for each and flip the total."
+}

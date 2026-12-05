@@ -1,0 +1,9 @@
+{
+  "B12.one-step": "Do the opposite operation to both sides: + ↔ −, × ↔ ÷.",
+  "B12.two-step": "Undo the + or − first, then the × or ÷.",
+  "B12.both-sides": "Move the letter terms to one side and numbers to the other; change signs.",
+  "B12.brackets": "Expand every term in each bracket first, then solve as usual.",
+  "B12.fractions": "Multiply every term by the lowest common denominator to clear fractions.",
+  "B12.form-solve": "Write the rule as an equation (line 180°, point 360°, triangle 180°), solve.",
+  "B12.rearrange": "Undo the operations on the new subject in reverse order; root a square last."
+}
