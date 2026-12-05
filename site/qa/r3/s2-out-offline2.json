@@ -1,0 +1,20 @@
+[
+ {
+  "scn": "offline2",
+  "check": "session plan topics / loaded before going offline",
+  "pass": null,
+  "detail": "{\"items\":\"A4,A4,A7,A4,A4,A4,A7,A4,A4,A7,A4,A4,A4,A7,A4,A4,A7,A4,A7,A4\",\"loaded0\":[\"A4\"]}"
+ },
+ {
+  "scn": "offline2",
+  "check": "what the learner sees offline",
+  "pass": null,
+  "detail": "[\"Train·2 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·3 of 20\",\"Train·3 of 20 ✓ Correct\",\"Train·4 of 20 ✓ Correct\",\"Train·5 of 20 ✓ Correct\",\"Train·6 of 20 ✓ Correct\",\"Train·7 of 20 ✓ Correct\",\"Train·8 of 20 ✓ Correct\",\"Train·9 of 20 ✓ Correct\",\"Train·10 of 20 ✓ Correct\",\"Train·11 of 20 ✓ Correct\",\"Train·12 of 20 ✓ Correct\",\"Train·13 of 20 ✓ Correct\",\"Train·14 of 20 ✓ Correct\",\"Train·15 of 20 ✓ Correct\",\"Train·16 of 20 ✓ Correct\",\"Train·17 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·18 of 20\"]"
+ },
+ {
+  "scn": "offline2",
+  "check": "end screen",
+  "pass": null,
+  "detail": "Train · 18 of 20 A7 · Put integers in order on a number line · Level 1 Making a problem… Session options"
+ }
+]

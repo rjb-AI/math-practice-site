@@ -392,3 +392,31 @@ test('round 2: preview items (whole working set on level 4) are marked preview (
   assert.ok(st2.length > 0);
   for (const x of st2) assert.equal(x.preview, true);
 });
+
+test('migrate repairs damaged sub-skill records and settings, and reports what it fixed (R3-4)', () => {
+  const repairs = [];
+  const s = E.migrate({ v: 1, settings: { weeklyTarget: 'abc' }, pending: { rescue: { subskill: 'T1.a', level: 9 }, detour: 5, jump: null },
+    skills: { a: { mastered: 'two', hist: null, review: 5 }, b: { mastered: 9, placed: -1, hist: { 1: 'yes', 2: [true, 'x', false], 7: [true] }, review: { level: 3 } }, c: { mastered: 2 } },
+    log: [{ at: 1, subskill: 'a', level: 1, how: 'level' }, 'junk'], coast: 7, stats: [] }, repairs);
+  assert.deepEqual(s.skills.a, { mastered: 0, placed: 0, hist: {}, review: null });
+  assert.deepEqual(s.skills.b, { mastered: 4, placed: 0, hist: { 2: [true, false] }, review: null });
+  assert.deepEqual(s.skills.c, { mastered: 2, placed: 0, hist: {}, review: null });       // older shape: filled in quietly
+  assert.equal(s.settings.weeklyTarget, 8);
+  assert.equal(s.pending.rescue, null); assert.equal(s.pending.detour, null);
+  assert.equal(s.log.length, 1); assert.deepEqual(s.coast, { streak: 0, last: [] });
+  assert.ok(repairs.includes('weekly target') && repairs.includes('b: placed') && repairs.includes('pending rescue'));
+  const ok = []; E.migrate(E.createState(), ok); assert.deepEqual(ok, []);                  // a good state needs no repair
+  assert.equal(E.importState('{"v":1,"settings":{"weeklyTarget":99}}').settings.weeklyTarget, 40);
+});
+
+test('loadStateInfo: ok, repaired, and unreadable (kept as a backup)', () => {
+  const mem = {}; globalThis.localStorage = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); } };
+  try {
+    assert.equal(E.loadStateInfo().status, 'none');
+    E.saveState(E.createState()); assert.equal(E.loadStateInfo().status, 'ok');
+    mem[E.STORAGE_KEY] = JSON.stringify({ v: 1, skills: { x: { mastered: 'two' } } });
+    const r = E.loadStateInfo(); assert.equal(r.status, 'repaired'); assert.equal(r.state.skills.x.mastered, 0);
+    mem[E.STORAGE_KEY] = '{"v":2}';
+    const u = E.loadStateInfo(); assert.equal(u.status, 'unreadable'); assert.equal(u.state, null); assert.equal(mem[E.BACKUP_KEY], '{"v":2}');
+  } finally { delete globalThis.localStorage; }
+});

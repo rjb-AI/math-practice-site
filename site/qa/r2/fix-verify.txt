@@ -53,16 +53,17 @@ PASS R2-15 375x550 A4.order L4: every key and box ≥ 48 px
 PASS R2-4 375x550 A4.order: the summary row expands on tap
 PASS R2-16 375x550 A4.order: tapping a box already in view never moves it under the finger (5 boxes) 
 PASS R2-4 375x550 A4.order: the active box is above the keypad after each tap 
-PASS R2-4 375x550 A6.share L3: question in view (prompt), 2 boxes in 1 row(s)
-PASS R2-4 375x550 A6.share L3: boxes above the keypad with the question (2 of 2; the rest scroll into view when tapped)
+PASS R2-4 375x550 A6.share L3: question in view (summary row), 3 boxes in 1 row(s)
+PASS R2-4 375x550 A6.share L3: boxes above the keypad with the question (3 of 3; the rest scroll into view when tapped)
 PASS R2-15 375x550 A6.share L3: every key and box ≥ 48 px 
-PASS R2-16 375x550 A6.share: tapping a box already in view never moves it under the finger (2 boxes) 
+PASS R2-4 375x550 A6.share: the summary row expands on tap
+PASS R2-16 375x550 A6.share: tapping a box already in view never moves it under the finger (3 boxes) 
 PASS R2-4 375x550 A6.share: the active box is above the keypad after each tap 
-PASS R2-4 375x550 A2.list-factors L4: question in view (summary row), 8 boxes in 3 row(s)
-PASS R2-4 375x550 A2.list-factors L4: boxes above the keypad with the question (8 of 8; the rest scroll into view when tapped)
+PASS R2-4 375x550 A2.list-factors L4: question in view (summary row), 12 boxes in 5 row(s)
+PASS R2-4 375x550 A2.list-factors L4: boxes above the keypad with the question (6 of 12; the rest scroll into view when tapped)
 PASS R2-15 375x550 A2.list-factors L4: every key and box ≥ 48 px 
 PASS R2-4 375x550 A2.list-factors: the summary row expands on tap
-PASS R2-16 375x550 A2.list-factors: tapping a box already in view never moves it under the finger (8 boxes) 
+PASS R2-16 375x550 A2.list-factors: tapping a box already in view never moves it under the finger (12 boxes) 
 PASS R2-4 375x550 A2.list-factors: the active box is above the keypad after each tap 
 PASS R2-4 375x550 A3.add-mixed L3: question in view (prompt), 3 boxes in 3 row(s)
 PASS R2-4 375x550 A3.add-mixed L3: boxes above the keypad with the question (3 of 3; the rest scroll into view when tapped)
@@ -78,7 +79,7 @@ PASS R2-4 375x550 A2.prime-factorise: the active box is above the keypad after e
 PASS R2-9 390x660 A6.share: worked solution (211) comes before Next (484)
 PASS R2-9 390x660 A6.share: card top in view (8); focus on "Next"
 PASS R2-8 390x660 A6.share: You/Answer stacked, nothing clipped
-PASS R2-9 390x660 A10.dec-to-bin: worked solution (246) comes before Next (585)
+PASS R2-9 390x660 A10.dec-to-bin: worked solution (246) comes before Next (555)
 PASS R2-9 390x660 A10.dec-to-bin: card top in view (8); focus on "Next"
 PASS R2-8 390x660 A10.dec-to-bin: You/Answer stacked, nothing clipped
 PASS R2-9 390x660 A7.number-line: worked solution (211) comes before Next (549)
@@ -87,7 +88,7 @@ PASS R2-8 390x660 A7.number-line: You/Answer stacked, nothing clipped
 PASS R2-9 375x550 A6.share: worked solution (211) comes before Next (484)
 PASS R2-9 375x550 A6.share: card top in view (8); focus on "Next"
 PASS R2-8 375x550 A6.share: You/Answer stacked, nothing clipped
-PASS R2-9 375x550 A10.dec-to-bin: worked solution (211) comes before Next (549)
+PASS R2-9 375x550 A10.dec-to-bin: worked solution (246) comes before Next (555)
 PASS R2-9 375x550 A10.dec-to-bin: card top in view (8); focus on "Next"
 PASS R2-8 375x550 A10.dec-to-bin: You/Answer stacked, nothing clipped
 PASS R2-9 375x550 A7.number-line: worked solution (340) comes before Next (707)

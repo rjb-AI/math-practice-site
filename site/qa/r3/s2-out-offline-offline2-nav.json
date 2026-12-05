@@ -1,0 +1,134 @@
+[
+ {
+  "scn": "offline",
+  "check": "Train on a loaded topic keeps working offline",
+  "pass": true,
+  "detail": "✓ Correct | ✓ Correct | ✓ Correct | ✓ Correct"
+ },
+ {
+  "scn": "offline",
+  "check": "a topic not yet loaded (A5) → clear message",
+  "pass": true,
+  "detail": "Free practice · 0 done · 0 right first try A5 · Percentage of an amount · Level 1 Practice doesn’t count as progress. L1 L2 L3 L4 Couldn’t make this one. You’re offline, and A5 Percentages hasn’t been"
+ },
+ {
+  "scn": "offline",
+  "check": "#topics renders offline",
+  "pass": true,
+  "detail": "Topics A B C D E F Levels gained per sub-skill (4 each). Free practice never counts as progress. Test out of a"
+ },
+ {
+  "scn": "offline",
+  "check": "#settings renders offline",
+  "pass": true,
+  "detail": "Settings Weekly target Export Import Reset Weekly target New levels to gain each week. − 8 + Save target Expor"
+ },
+ {
+  "scn": "offline",
+  "check": "#sprint renders offline",
+  "pass": true,
+  "detail": "Fluency sprint Sprints use levels you’ve already learned. Train first, then come back to build speed. Train Ho"
+ },
+ {
+  "scn": "offline",
+  "check": "#full?list=1 renders offline",
+  "pass": true,
+  "detail": "Full problems Multi-step problems, answered one step at a time. A wrong step can send you to drill it. A1 A2 A"
+ },
+ {
+  "scn": "offline",
+  "check": "#home renders offline",
+  "pass": true,
+  "detail": "Math practice Next A1 Whole-number operations Value of a digit (the 7 in 3 742 is worth 700) · Level 1 0 of 8 "
+ },
+ {
+  "scn": "offline",
+  "check": "back online: A5 loads without a reload",
+  "pass": true,
+  "detail": "Free practice · 0 done · 0 right first try A5 · Reverse percentage: find the original · Level 1 Practice doesn’t count as progress. L1 L2 L3 L4 Hint After a 50 "
+ },
+ {
+  "scn": "offline",
+  "check": "back online: placement / topics list still shows A5",
+  "pass": null,
+  "detail": "Math practice Next A1 Whole-number operations Value of a digit (the 7 in 3 742 is worth 700) · Level 1 0 of 8 levels thi"
+ },
+ {
+  "scn": "offline",
+  "check": "reload offline",
+  "pass": null,
+  "detail": "page.reload: net::ERR_INTERNET_DISCONNECTED"
+ },
+ {
+  "scn": "offline",
+  "check": "reload while offline shows the app",
+  "pass": false,
+  "detail": "Tap the dino to play\n\nTry:\n\nChecking the network cables, modem, and router\nReconnecting to Wi-Fi\nERR_INTERNET_DISCONNECT"
+ },
+ {
+  "scn": "offline",
+  "check": "page errors",
+  "pass": null,
+  "detail": "[\"warning: Could not make problem {subskill: A5.percent-of, level: 1, kind: practice} TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8852/src/gen/A5.js\"]"
+ },
+ {
+  "scn": "offline2",
+  "check": "session plan topics / loaded before going offline",
+  "pass": null,
+  "detail": "{\"items\":\"A4,A4,A7,A4,A4,A4,A7,A4,A4,A7,A4,A4,A4,A7,A4,A4,A7,A4,A7,A4\",\"loaded0\":[\"A4\"]}"
+ },
+ {
+  "scn": "offline2",
+  "check": "what the learner sees offline",
+  "pass": null,
+  "detail": "[\"Train·2 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·3 of 20\",\"Train·3 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·4 of 20\",\"Train·4 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·5 of 20\",\"Train·5 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·6 of 20\",\"Train·6 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·7 of 20\",\"Train·7 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·8 of 20\",\"Train·8 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·9 of 20\",\"Train·9 of 20 ✓ Correct\",\"Train·10 of 20 ✓ Correct\",\"Train·11 of 20 ✓ Correct\",\"Train·12 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·13 of 20\",\"Train·13 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·14 of 20\",\"Train·14 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·15 of 20\",\"Train·15 of 20 ✓ Correct\",\"ERR You’re offline, and A7 Negative numbers hasn’t been download @Train·16 of 20\"]"
+ },
+ {
+  "scn": "offline2",
+  "check": "end screen",
+  "pass": null,
+  "detail": "Train · 16 of 20 A4 · Divide decimals · Level 4 Hint Cloth costs £0.19 per metre. How many metres can you buy for £37.10? Give your answer to 2 decimal places. 0 ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 . ← 0 → Check Session options"
+ },
+ {
+  "scn": "nav",
+  "check": "Back mid-problem then Forward: same problem, same count",
+  "pass": true,
+  "detail": "back went to #home; Train·2 of 20 → Train·2 of 20"
+ },
+ {
+  "scn": "nav",
+  "check": "after one wrong try, Back/Forward keeps the try count",
+  "pass": true,
+  "detail": "{\"msg\":\"You’ve had one try at this one already.\",\"verdict\":\"✓ Correct\",\"firstTriesRecorded\":1}"
+ },
+ {
+  "scn": "nav",
+  "check": "Back/Forward on the feedback card moves on once",
+  "pass": null,
+  "detail": "Train·2 of 20 → Train·3 of 20"
+ },
+ {
+  "scn": "nav",
+  "check": "hash → practice mid-problem, Back → same Train problem",
+  "pass": true,
+  "detail": "Free practice · 0 done · 0 right first try A2 · Hi | Train·3 of 20 → Train·3 of 20"
+ },
+ {
+  "scn": "nav",
+  "check": "test-out: Back/Forward mid-test",
+  "pass": null,
+  "detail": "Test out of A2·2 of 6 → Test out of A2·2 of 6"
+ },
+ {
+  "scn": "nav",
+  "check": "odd hashes",
+  "pass": true,
+  "detail": "{\"#nonsense\":\"Math practice Next A1 Whole-number operations Value of a digit (the 7 in 3 742 is worth 70\",\"#practice?sub=Z9.nope\":\"Free practice Pick a sub-skill from Topics to practise. Topics\",\"#practice?sub=A1.add&level=99\":\"Free practice · 0 done · 0 right first try A1 · Column addition with carrying · Level 4 Pr\",\"#full?id=A1.nope\":\"Full problems Multi-step problems, answered one step at a time. A wrong step can send you \",\"#placement?testout=Z9\":\"No test-out for this topic yet. Train\",\"#topics?t=Q1\":\"Topics A B C D E F Levels gained per sub-skill (4 each). Free practice never counts as pro\",\"#train?new=1&x=%E0%A4\":\"Train · 1 of 20 A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 1 Hint What is\",\"#sprint?sub=A9.time\":\"Fluency sprint Sprints use levels you’ve already learned. Train first, then come back to b\"}"
+ },
+ {
+  "scn": "nav",
+  "check": "errors",
+  "pass": true,
+  "detail": "[\"warning: Error: Unknown topic Z9\\n    at Module.testOutItems (http://127.0.0.1:8852/src/engine/record.js:192:17)\\n    at testOutScreen (http://127.0.0.1:8852/src/ui/session.js:103:28)\\n    at Module.placementScre\"]"
+ }
+]

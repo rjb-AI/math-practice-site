@@ -63,7 +63,7 @@ b { font-weight: 700; }
 .inline-msg { min-height: 0; }
 .inline-msg:empty { display: none; }
 .your { margin: 4px 0; }
-.chips { display: flex; gap: 8px; margin: 6px 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
 .chip { min-width: 48px; min-height: 48px; border: 1px solid #FFFFFF; border-radius: 24px; background: #2A2A2A; color: #FFFFFF; font: inherit; font-size: 1rem; }
 .chip.on { background: #0A4A8A; border: 2px solid #5AB0FF; font-weight: 700; }
 .foot { margin: 16px 0 8px; }
@@ -123,7 +123,35 @@ section { margin-bottom: 12px; }
 .qsum[hidden] { display: none; }
 .qsum-k { font-weight: 700; color: #5AB0FF; flex: none; }
 .qsum-t { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.qsum-h { flex: none; text-decoration: underline; }
-.qsum.open { flex-wrap: wrap; justify-content: space-between; }
+.qsum-h { flex: none; color: #5AB0FF; }
+.qsum.open { flex-wrap: wrap; justify-content: flex-start; }
 .qsum.open .qsum-t { order: 3; flex-basis: 100%; white-space: normal; overflow: visible; }
 .qsum:focus-visible { outline: 3px solid #FFE066; outline-offset: 2px; }
+
+/* R3-3: landscape on a short screen: the page column sits left of the keypad while answering (input.css) */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 560px) {
+  body.answering main { max-width: none; margin: 0; padding-right: calc(min(50vw, 440px) + 16px); }
+}
+
+/* R3-2, R3-4: notices in the page flow (never pinned) */
+.card.warn { border: 2px solid #FFB347; }
+.card.warn p { margin: 4px 0; }
+.warnline { margin: 0 0 6px; padding-left: 8px; border-left: 4px solid #FFB347; }
+.export textarea[hidden] { display: none; }
+
+/* R3-1: session options at the end of the page; ending needs "Yes, end it" */
+details.menu { border: 1px solid #FFFFFF; border-radius: 8px; background: #1A1A1A; margin: 8px 0; }
+details.menu > summary { list-style: none; min-height: 48px; padding: 10px 12px; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; font-weight: 400; }
+details.menu > summary::-webkit-details-marker { display: none; }
+details.menu > summary::before { content: "▸"; margin-right: 8px; }
+details.menu[open] > summary::before { content: "▾"; }
+details.menu > .btn, details.menu .menu-confirm { margin: 0 12px 10px; width: calc(100% - 24px); }
+details.menu .menu-confirm:empty { display: none; }
+details.menu .menu-confirm .card { margin: 0; }
+.btn[hidden] { display: none; }
+
+/* R3-9: large text (200%): buttons wrap to one column, the question row wraps, long math scrolls inside the card */
+.grid2 { grid-template-columns: repeat(auto-fit, minmax(min(9em, 100%), 1fr)); }
+.problem .prompt .katex-display { overflow-x: auto; overflow-y: hidden; }
+/* very narrow (200% zoom on a phone): the chevron alone marks the question row, so its text has room */
+@media (max-width: 300px) { .qsum:not(.open) .qsum-k { display: none; } }

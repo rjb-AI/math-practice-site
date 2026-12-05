@@ -1,6 +1,6 @@
 // Home: the frontier, the weekly target, a big Train button, then the other modes.
 import { h, put } from './dom.js';
-import { ctx, frontierList, weeklyInfo, topicOf, topicName, subName, activeTrain, placementState, totalLevels, nextPlacementTopic, dueReviewCount } from './ctx.js';
+import { ctx, frontierList, weeklyInfo, topicOf, topicName, subName, activeTrain, placementState, totalLevels, nextPlacementTopic, dueReviewCount, SAVE_NOTICE } from './ctx.js';
 import { weekBar } from './session.js';
 
 export function homeScreen(view) {
@@ -22,8 +22,16 @@ export function homeScreen(view) {
       h('p.big', `${topicOf(f.subskill)} ${topicName(topicOf(f.subskill))}`),
       h('p', subName(f.subskill), ' · ', h('b', `Level ${f.level}`)))
     : h('section.card.frontier', h('p.k', 'Next'), h('p', 'Nothing left on your path in the built topics. Free practice and sprints stay open.'));
+  // notices sit in the page flow, never pinned: progress not being saved (R3-2), repaired or dropped data (R3-4/5)
+  const save = ctx.saveFailed ? h('section.card.warn', { role: 'note', 'aria-label': 'Progress not saved' },
+    h('p', h('b', SAVE_NOTICE)), h('a.btn', { href: '#settings?go=export' }, 'Settings → Export')) : null;
+  const notes = ctx.notices.length ? h('section.card.warn', { role: 'note', 'aria-label': 'Saved data' },
+    [...new Set(ctx.notices)].map((t) => h('p', t)),
+    h('button.btn', { type: 'button', onclick: (e) => { ctx.notices.length = 0; e.currentTarget.closest('section').remove(); } }, 'OK')) : null;
   put(view,
     h('h1.title', 'Math practice'),
+    save,
+    notes,
     placement,
     frontier,
     due ? h('p', `${due} review${due === 1 ? '' : 's'} due: ${due === 1 ? 'it’s' : 'they’re'} mixed into Train.`) : null,

@@ -1,0 +1,26 @@
+[
+ {
+  "scn": "slow:slow-3g",
+  "check": "what shows while loading",
+  "pass": null,
+  "detail": "{\"snaps\":[\"1s: Loading… 0%\",\"3s: Loading the app… 2%\",\"6s: Loading the app… 2%\",\"10s: Loading the topics… 32% Still loading. The connection seems slow.\"],\"train\":[\"Train · 1 of 20 A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 1 Ma\"]}"
+ },
+ {
+  "scn": "slow:slow-3g",
+  "check": "time to Home / to first problem (cold, no cache)",
+  "pass": null,
+  "detail": "Home 25.9 s (1030 KB), first problem +1.4 s (total 1056 KB)"
+ },
+ {
+  "scn": "slow:fast-3g",
+  "check": "what shows while loading",
+  "pass": null,
+  "detail": "{\"snaps\":[\"1s: Loading the app… 2%\",\"3s: Loading the topics… 36%\",\"6s: Getting ready… 75%\",\"10s: Math practice Start with a quick placement Skip what you already know. Next stop\"],\"train\":[\"Train · 1 of 20 A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 1 Hi\"]}"
+ },
+ {
+  "scn": "slow:fast-3g",
+  "check": "time to Home / to first problem (cold, no cache)",
+  "pass": null,
+  "detail": "Home 10.1 s (1030 KB), first problem +0.7 s (total 1082 KB)"
+ }
+]

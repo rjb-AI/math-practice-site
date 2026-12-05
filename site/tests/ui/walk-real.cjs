@@ -139,7 +139,7 @@ async function run(browser, W, H) {
     if (c.kind === 'stretch' && !stretchSeen) { stretchSeen = true; await shot('09-stretch'); }
     if (!(await answer(true))) { await page.click('button:text-is("End session")'); break; }
     const t = await page.textContent('.fb');
-    if (/learned/.test(t) && !levelUpSeen) { levelUpSeen = true; await shot('10-level-up'); }
+    if (/learned|Jump test passed/.test(t) && !levelUpSeen) { levelUpSeen = true; await shot('10-level-up'); }
     await page.click('.fb button:text-is("Next")');
   }
   await page.waitForSelector('h1:text("Session done")');

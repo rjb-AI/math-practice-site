@@ -120,3 +120,18 @@ html, body { background: #121212; color: #FFFFFF; }
 .mi-bar .mi-key { flex: 1 1 0; }
 .mi-spacer { height: 0; }
 @media (prefers-reduced-motion: reduce) { .mi-shake .mi-area { animation: none; } }
+
+/* ---- short screens (R3-3) ---- */
+/* Short and not side by side (browser zoom 200%, small windows): keys shrink with the height, never below 36 px,
+   and number/fraction pads fold the strip and Check into a 5th column (index.js), so the keypad stays near half
+   the screen. */
+@media (max-height: 479px) {
+  .mi-pad.mi-compact { --kh: clamp(36px, calc((50vh - 20px) / 4), 48px); }
+  .mi-pad.mi-compact .mi-strip, .mi-pad.mi-compact .mi-key, .mi-pad.mi-compact .mi-skey { height: var(--kh); }
+}
+.mi-pad .mi-key.mi-tall { height: auto; writing-mode: vertical-rl; letter-spacing: 1px; }
+/* Landscape on a short screen (844×390, a 200% zoomed laptop): the keypad takes the right half, full-size keys,
+   and the question and boxes use the left half (app.css), so neither covers the other. Still fixed at the bottom. */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 560px) {
+  .mi-pad, .mi-bar { left: auto; width: min(50vw, 440px); border-left: 1px solid #FFFFFF; }
+}

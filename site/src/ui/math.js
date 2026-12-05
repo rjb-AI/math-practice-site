@@ -1,6 +1,6 @@
 // Renders plain text with inline math \( … \) (and display math \[ … \]) through KaTeX.
 // Text outside math is escaped; **bold** is supported. KaTeX errors fall back to plain text (logged as a warning).
-import katex from '../../vendor/katex/katex.js';
+import katex from '../../vendor/katex/katex.min.js'; // esbuild --minify of katex.js (same output, 268 KB instead of 603 KB; R3-7)
 import { esc } from './dom.js';
 
 const MATH = /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g;

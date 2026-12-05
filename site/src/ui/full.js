@@ -1,9 +1,13 @@
 // Full problems: multi-step, answered step by step. A wrong step offers "Drill this step" (free practice on that sub-skill).
-import { h, clear, jumpLinks, valueText } from './dom.js';
+import { h, clear, jumpLinks, valueText, sessionMenu, armTapGuard } from './dom.js';
 import { mathHTML, texHTML } from './math.js';
 import { askAnswer } from './answer.js';
 import { ctx, record, makeFullProblem, figureSVG, frontierList, topicOf, topicName, subName } from './ctx.js';
 import { loadingCard, errorCard } from './session.js';
+
+// Leaving drops the steps done so far, so it sits in a small menu and asks first (R3-1)
+const leaveMenu = () => h('div.foot', sessionMenu({ summary: 'Problem options', label: 'Leave this problem', ask: 'Leave this problem?', detail: 'The steps you’ve done on it aren’t kept.', yes: 'Yes, leave it',
+  onYes: () => { delete ctx.active.full; location.hash = '#full?list=1'; } }));
 
 export function fullScreen(view, params) {
   if (params.fp) return startOrResume(view, params.fp, +params.level || 0, !!params.new);
@@ -54,6 +58,7 @@ function defaultLevel(fpId) {
 }
 
 async function run(view, s) {
+  armTapGuard(); // R3-1: a double tap on "Next step" must not land on the new step
   ctx.cleanup?.();
   const { fp } = s;
   const card = h('div.card.problem', h('div.prompt', { html: mathHTML(fp.prompt) }));
@@ -74,7 +79,7 @@ async function run(view, s) {
       h(`div.card.fb.${r.firstTry ? 'ok' : 'bad'}`, h('p.verdict', r.firstTry ? '✓ Right first try' : r.solved ? '✓ Right on the second try' : '✗ Not solved'),
         h('p', 'Answer: ', h('span', { html: st.answer.display ? texHTML(st.answer.display) : valueText(st.answer.value, st.spec) })),
         h('button.btn.primary', { onclick: () => { s.step++; run(view, s); } }, s.step + 1 < fp.steps.length ? 'Next step' : 'See the answer')),
-      h('div.foot', h('button.btn', { onclick: () => { delete ctx.active.full; location.hash = '#full?list=1'; } }, 'Leave this problem')));
+      leaveMenu());
     return;
   }
   const area = h('div.answer-area'), fbEl = h('div.fbwrap', { 'aria-live': 'polite' }), spacer = h('div.kp-spacer');
@@ -83,7 +88,7 @@ async function run(view, s) {
     stepP,
     h('p.sub', `Drills: ${subName(st.subskill)}`),
     area, fbEl,
-    h('div.foot', h('button.btn', { onclick: () => { delete ctx.active.full; location.hash = '#full?list=1'; } }, 'Leave this problem')),
+    leaveMenu(),
     spacer);
   const ans = askAnswer(area, fbEl, {
     spec: st.spec, answer: st.answer, tries: 2, spacer, summary: st.prompt, promptEl: stepP,

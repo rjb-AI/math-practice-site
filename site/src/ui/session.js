@@ -1,14 +1,15 @@
 // Session screens: Train (engine-built), Free practice (endless, one sub-skill), Test-out (short check per topic).
 // Train serves the engine's pending items first (nextUp: rescue, prerequisite detour, jump test), then the
 // planned list, each refreshed with serveItem just before it is shown.
-import { h, clear } from './dom.js';
+import { h, clear, put, armTapGuard, sessionMenu } from './dom.js';
 import { mathHTML } from './math.js';
 import { askAnswer } from './answer.js';
 import {
   ctx, record, evType, makeProblem, hintFor, figureSVG, frontierList, weeklyInfo, frontierLabel,
   topicOf, topicName, subName, workingLevel, persist, saveTrainSession, dropTrainSession, activeTrain, setPlacement,
-  topicPlaced, nextPlacementTopic,
+  topicPlaced, nextPlacementTopic, isNetworkError, SAVE_NOTICE,
 } from './ctx.js';
+import { exportWidget } from './settings.js';
 import { rngFor } from '../core/rng.js';
 
 const KIND_TAG = {
@@ -42,6 +43,7 @@ function newSession(o) {
 export const TRAIN_SIZE = 20; // a Train session is always exactly 20 problems (R2-2)
 export function trainScreen(view, params) {
   let sess = params.new ? null : activeTrain();
+  const restored = !!sess;
   if (!sess) {
     let items = [];
     try {
@@ -61,7 +63,19 @@ export function trainScreen(view, params) {
     saveTrainSession(sess);
     if (params.new) history.replaceState(null, '', '#train');
   }
-  runSession(view, sess);
+  // a restored session that still trips over something: drop it and start a new one (R3-5)
+  runSession(view, sess).catch((e) => {
+    console.warn('Train session failed', e);
+    if (ctx.active.train === sess) delete ctx.active.train;
+    dropTrainSession();
+    if (restored) { ctx.notices.push('Your last Train session couldn’t be restored, so a new one has started. Your levels are safe.'); return trainScreen(view, { new: '1' }); }
+    clear(view).append(errorCard('Something went wrong in this session.', String(e.message || e), [h('a.btn.primary', { href: '#train?new=1' }, 'Start a new session'), h('a.btn', { href: '#home' }, 'Home')]));
+  });
+}
+
+// One line in the page flow (never pinned) when this device isn't keeping progress (R3-2).
+export function saveNoticeLine() {
+  return ctx.saveFailed ? h('p.warnline', { role: 'note' }, 'Progress isn’t being saved on this device.') : null;
 }
 
 // ---------- Free practice ----------
@@ -82,6 +96,9 @@ export function practiceScreen(view, params) {
 
 // ---------- Test-out ----------
 export function testOutScreen(view, topic, extra = {}) {
+  // Back then Forward (or leaving and coming back) carries on the same test-out instead of starting over (R3-10)
+  const a = ctx.active.testout;
+  if (a && !a.done && a.topic === topic && !!a.placement === !!extra.placement && (a.back || null) === (extra.back || null)) { runSession(view, a); return; }
   let items;
   try { items = ctx.engine.testOutItems(ctx.catalog, topic); } catch (e) { items = []; console.warn(e); }
   if (!items.length) {
@@ -159,25 +176,59 @@ async function runSession(view, sess) {
   const spacer = h('div.kp-spacer');
   const probBox = h('div', loadingCard('Making a problem'));
   clear(view).append(...header(view, sess, item), probBox, area, fbEl, footer(view, sess), spacer);
+  armTapGuard(); // a second tap of a double tap on Next / Try again lands on this new screen: ignore it (R3-1)
 
   let p = sess.cur.problem;
   if (!p) {
     try { p = sess.cur.problem = await makeProblem(item.subskill, item.level); if (sess.mode === 'train') saveTrainSession(sess); }
     catch (e) {
       console.warn('Could not make problem', item, e);
+      if (!view.contains(probBox)) return;
+      const t = topicOf(item.subskill);
+      const offline = isNetworkError(e);
+      const offMsg = `You’re offline, and ${t} ${topicName(t)} hasn’t been downloaded to this device yet.`;
+      const retry = () => h('button.btn.primary', { onclick: () => runSession(view, sess) }, 'Try again');
       if (sess.mode === 'practice' || sess.cur.pending) {
         // an engine-pending item would come straight back if skipped: let the learner move past it for this session
-        clear(probBox).append(errorCard('Couldn’t make this one.', `${subName(item.subskill)}, Level ${item.level}, isn’t available yet.`,
-          [sess.cur.pending ? h('button.btn.primary', { onclick: () => { sess.stuck = true; sess.cur = null; runSession(view, sess); } }, 'Skip it')
-            : h('a.btn', { href: '#topics' }, 'Topics')]));
+        clear(probBox).append(errorCard('Couldn’t make this one.', offline ? offMsg + ' It loads once you’re back online.' : `${subName(item.subskill)}, Level ${item.level}, isn’t available yet.`,
+          [offline ? retry() : null,
+            sess.cur.pending ? h(`button.btn${offline ? '' : '.primary'}`, { onclick: () => { sess.stuck = true; sess.cur = null; runSession(view, sess); } }, 'Skip it')
+              : h('a.btn', { href: '#topics' }, 'Topics')]));
         return;
       }
-      clear(probBox).append(errorCard('Couldn’t make this one. Here’s another.'));
+      if (offline && sess.mode === 'train') {
+        // offline (R3-6): serve a planned item from a topic that is already loaded instead of dropping this one
+        // (a planned slot can be served as another sub-skill, so test what serveItem would give; and stop after one
+        // pass over the list, so a session whose remaining topics are all missing ends instead of going round)
+        const servesLoaded = (x, k) => {
+          try {
+            const rest = new Set(sess.items.slice(k + 1).filter((y) => y.kind === 'frontier').map((y) => y.subskill));
+            const it = ctx.engine.serveItem(ctx.state, ctx.catalog, x, { exclude: rest });
+            return !!it && ctx.mods.has(topicOf(it.subskill));
+          } catch { return false; }
+        };
+        sess.offSwaps = (sess.offSwaps || 0) + 1;
+        const j = sess.offSwaps > sess.items.length ? -1 : sess.items.findIndex((x, k) => k > sess.i && servesLoaded(x, k));
+        if (j > 0) {
+          [sess.items[sess.i], sess.items[j]] = [sess.items[j], sess.items[sess.i]];
+          sess.cur = null; saveTrainSession(sess);
+          if (sess.offTold === t) return runSession(view, sess); // said once per topic: swap quietly after that
+          sess.offTold = t;
+          clear(probBox).append(errorCard(offMsg, 'Here’s one from a topic that is.'));
+          setTimeout(() => { if (view.contains(probBox)) runSession(view, sess); }, 1200);
+          return;
+        }
+        clear(probBox).append(errorCard(offMsg, 'The rest of this session needs it. Try again once you’re back online, or end the session here; your answers so far are saved.',
+          [retry(), h('button.btn', { onclick: () => finish(view, sess) }, 'End the session here')]));
+        return;
+      }
+      clear(probBox).append(errorCard(offline ? offMsg : 'Couldn’t make this one. Here’s another.', offline ? 'Here’s another.' : null));
       setTimeout(() => { if (view.contains(probBox)) { sess.i++; sess.cur = null; runSession(view, sess); } }, 900);
       return;
     }
   }
   if (!view.contains(probBox)) return; // navigated away while loading
+  sess.offSwaps = 0;
 
   const card = h('div.card.problem', h('div.prompt', { html: mathHTML(p.prompt) }));
   clear(probBox).append(card);
@@ -196,12 +247,14 @@ async function runSession(view, sess) {
   }
   if (!view.contains(probBox)) return;
 
+  const curRef = sess.cur;
   const ans = askAnswer(area, fbEl, {
     spec: p.spec, answer: p.answer, solution: p.solution, tries: sess.tries, spacer,
     priorAttempts: sess.cur.tried?.attempts || 0, summary: p.prompt,
     nextLabel: 'Next',
     onAttempt: (r) => onAttempt(sess, item, r),
-    onNext: () => advance(view, sess),
+    // only the card built for this problem may move on (two clicks queued on one Next skip nothing, R3-13)
+    onNext: () => { if (sess.cur === curRef && !sess.done) advance(view, sess); },
   });
   ctx.cleanup = () => { ans.destroy(); ctx.cleanup = null; };
 }
@@ -221,6 +274,7 @@ function header(view, sess, item) {
   out.push(h('p.hdr', h('b', sess.title), h('span', '·'), h('span', count)));
   out.push(h('p.sub', `${t} · ${subName(item.subskill)} · Level ${item.level}`));
   if (sess.mode === 'practice') out.push(h('p.tagline', 'Practice doesn’t count as progress.'));
+  else if (ctx.saveFailed) out.push(saveNoticeLine());
   if (tag) out.push(h('p.tagline', h('span.tag.' + kind, tag[0]), ' ', tag[1]));
   if (sess.mode === 'practice') {
     out.push(h('div.chips', { role: 'group', 'aria-label': 'Level' }, [1, 2, 3, 4].map((L) =>
@@ -234,7 +288,8 @@ function footer(view, sess) {
   const f = h('div.foot');
   if (sess.back) f.append(h('a.btn.primary', { href: '#' + sess.back }, sess.back === 'full' ? 'Back to your problem' : 'Back to your session'));
   if (sess.mode === 'practice') f.append(h('a.btn', { href: '#topics' }, 'Pick another'), h('a.btn', { href: '#home' }, 'Home'));
-  else f.append(h('button.btn', { onclick: () => finish(view, sess) }, sess.mode === 'testout' ? 'Stop the test' : 'End session'));
+  else if (sess.mode === 'testout') f.append(sessionMenu({ label: 'Stop the test', ask: 'Stop this test-out?', detail: 'Nothing changes: the topic stays as it is.', yes: 'Yes, stop it', onYes: () => finish(view, sess) }));
+  else f.append(sessionMenu({ label: 'End session', ask: 'End this session?', detail: 'Answers so far are kept. The rest of the 20 problems are dropped.', yes: 'Yes, end it', onYes: () => finish(view, sess) }));
   return f;
 }
 
@@ -313,7 +368,7 @@ function finish(view, sess) {
   const nf = frontierList()[0];
   const w = weeklyInfo();
   const n = s.levelUps.length;
-  clear(view).append(
+  put(view,
     h('h1', sess.mode === 'practice' ? 'Practice done' : 'Session done'),
     h('div.card.summary',
       sess.mode === 'train' ? h('p.big', `${n} level${n === 1 ? '' : 's'} gained`) : h('p', 'Practice doesn’t count as progress.'),
@@ -322,10 +377,17 @@ function finish(view, sess) {
       h('p', 'Weekly target: ', h('b', `${w.gained} of ${w.target} levels this week`)),
       weekBar(w),
       nf ? h('p', 'Next: ', h('b', frontierLabel(nf))) : h('p', 'No frontier left in the built topics.')),
+    saveNoticeCard(),
     h('a.btn.primary.big', { href: '#train?new=1' }, 'Train again'),
     h('a.btn', { href: '#home' }, 'Home'),
   );
   scrollTo(0, 0);
+}
+
+// Storage blocked or full (R3-2): say so at the end of a session and offer the export right here.
+export function saveNoticeCard() {
+  if (!ctx.saveFailed) return null;
+  return h('section.card.warn', { 'aria-label': 'Progress not saved' }, h('p', h('b', SAVE_NOTICE)), exportWidget({ compact: true }));
 }
 
 function levelsBySub(ups) {
@@ -350,13 +412,14 @@ function testOutResult(view, sess) {
     h('a.btn', { href: '#train?new=1' }, `Start here: train from ${next}`)];
   else if (sess.placement) buttons = [h('a.btn.primary.big', { href: '#train?new=1' }, passed ? 'Start training' : `Start training at ${sess.topic}`), h('a.btn', { href: '#home' }, 'Home')];
   else buttons = [h('a.btn.primary', { href: '#train?new=1' }, 'Train'), h('a.btn', { href: '#topics' }, 'Topics')];
-  clear(view).append(
+  put(view,
     h('h1', `Test-out: ${sess.topic} ${topicName(sess.topic)}`),
     h(`div.card.fb.${passed ? 'ok' : 'bad'}`,
       h('p.verdict', h('span.icon', { 'aria-hidden': 'true' }, passed ? '✓' : '✗'), passed ? ' Passed' : ' Not this time'),
       h('p', `${right} of ${total} right${sess.stats.results.length < total ? ` (${total - sess.stats.results.length} not answered)` : ''}.`),
       h('p', passed ? 'Levels 1 to 3 of every sub-skill here are marked as placed. Training moves past them; reviews will check they stick.'
         : sess.placement ? 'Nothing changed. This is where your training starts.' : 'Nothing changed. Training will cover this topic.')),
+    saveNoticeCard(),
     ...buttons,
   );
   scrollTo(0, 0);

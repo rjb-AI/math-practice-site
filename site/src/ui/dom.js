@@ -60,3 +60,58 @@ export function valueText(v, spec) {
   }
   return String(v);
 }
+
+// ---------- double-tap guard (R3-1) ----------
+// A tap that changes the screen (Next, Try again, Check, a link) is often followed by a second tap of the same
+// double tap. For 400 ms after the screen changes, a tap that lands within 32 px of the tap that changed it is
+// ignored when it is a touch or pen tap, or the second click of a mouse double-click. Taps elsewhere, and
+// separate single mouse clicks, go through, so quick deliberate use is never blocked.
+const GUARD_MS = 400, GUARD_PX = 32;
+let lastTap = { x: -1e4, y: -1e4, t: -1e4, type: 'mouse' };
+let guard = { until: 0, x: 0, y: 0 };
+const tnow = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+if (typeof document !== 'undefined') {
+  document.addEventListener('pointerdown', (e) => { lastTap = { x: e.clientX, y: e.clientY, t: tnow(), type: e.pointerType || 'mouse' }; }, true);
+  document.addEventListener('click', (e) => {
+    if (tnow() >= guard.until || !e.isTrusted) return;
+    const near = Math.hypot(e.clientX - guard.x, e.clientY - guard.y) <= GUARD_PX;
+    const type = e.pointerType || lastTap.type;
+    if (near && (type !== 'mouse' || e.detail > 1)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+}
+// Call when a tap has just changed the screen (a feedback card, a new problem, Try again).
+export function armTapGuard(ms = GUARD_MS) {
+  if (tnow() - lastTap.t > 700) return; // the change didn't come from a tap
+  guard = { until: tnow() + ms, x: lastTap.x, y: lastTap.y };
+}
+
+// Scroll so `el` sits above the bottom keypad (when one covers it), never past its own top.
+export function revealAboveKeypad(el) {
+  requestAnimationFrame(() => {
+    const r = el.getBoundingClientRect();
+    const pad = [...document.querySelectorAll('.mi-pad, .mi-bar')].find((e) => !e.hidden && getComputedStyle(e).display !== 'none');
+    const pr = pad && pad.getBoundingClientRect();
+    const limit = pr && pr.left < r.right && pr.right > r.left ? pr.top : innerHeight;
+    const dy = Math.min(r.bottom - (limit - 8), r.top - 8);
+    if (dy > 0) scrollBy(0, dy);
+  });
+}
+
+// ---------- session menu (R3-1) ----------
+// The way out of a session sits in a small collapsible menu at the end of the page, never where Next or
+// Try again appear, and needs a second tap on an inline "Yes" (no confirm() dialogs: blocked in the host).
+export function sessionMenu({ label, ask, detail, yes, no = 'Keep going', onYes, summary = 'Session options' }) {
+  const box = h('div.menu-confirm');
+  const endBtn = h('button.btn', { type: 'button', onclick: () => {
+    endBtn.hidden = true;
+    const keep = h('button.btn', { type: 'button', onclick: () => { clear(box); endBtn.hidden = false; endBtn.focus(); } }, no);
+    clear(box).append(h('div.card.fb.bad', { role: 'group', 'aria-label': ask },
+      h('p.verdict', ask), detail ? h('p', detail) : null,
+      h('button.btn.danger', { type: 'button', onclick: onYes }, yes), keep));
+    keep.focus({ preventScroll: true });
+    revealAboveKeypad(d);
+  } }, label);
+  const d = h('details.menu', h('summary', summary), endBtn, box);
+  d.addEventListener('toggle', () => { if (!d.open) { clear(box); endBtn.hidden = false; } else revealAboveKeypad(d); });
+  return d;
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "scn": "learner:empty",
+  "check": "Home load (ms to Home rendered, 3 reloads) and text",
+  "pass": null,
+  "detail": "{\"stateChars\":0,\"times\":[179,106,106],\"home\":\"Math practice Start with a quick placement Skip what you already know. Next stop: A1 Whole-number operations. Test out of it in 6 problems, or start training there. Start the placement Next A1 Whole-number operations Value of a digit (the 7 in 3 742 is worth 7\"}"
+ },
+ {
+  "scn": "learner:60-days",
+  "check": "Home load (ms to Home rendered, 3 reloads) and text",
+  "pass": null,
+  "detail": "{\"stateChars\":15152,\"times\":[166,146,129],\"home\":\"Math practice Next A4 Decimals Divide decimals · Level 2 3 reviews due: they’re mixed into Train. 8 of 8 levels this week Target met. Anything more is extra ground. Train Free practice Fluency sprint Full problems Topics Settings\"}"
+ },
+ {
+  "scn": "learner:60-days",
+  "check": "one more Train session",
+  "pass": true,
+  "detail": "{\"served\":20,\"kinds\":{\"frontier\":12,\"Review\":2,\"Fresh\":4,\"Stretch\":2},\"topics\":[\"A4\",\"A3\",\"A7\"],\"summary\":\"Session done 1 level gained Divide decimals: Level 2 Accuracy: 16 of 20 right first try (80%) Weekly target: 9 of 8 levels this week Next: A4 Decimals · Divide decimals · Level 3 Train again Home\",\"frontier\":[\"A4.divide@3\",\"A4.round-dp@2\",\"A7.number-line@1\",\"A7.add-sub@1\"],\"stateChars\":15232,\"errors\":[]}"
+ },
+ {
+  "scn": "learner:2-years-log",
+  "check": "Home load (ms to Home rendered, 3 reloads) and text",
+  "pass": null,
+  "detail": "{\"stateChars\":130300,\"times\":[258,152,103],\"home\":\"Math practice Next A4 Decimals Divide decimals · Level 2 3 reviews due: they’re mixed into Train. 8 of 8 levels this week Target met. Anything more is extra ground. Train Free practice Fluency sprint Full problems Topics Settings\"}"
+ },
+ {
+  "scn": "learner:2-years-log",
+  "check": "one more Train session",
+  "pass": true,
+  "detail": "{\"served\":20,\"kinds\":{\"frontier\":12,\"Review\":3,\"Fresh\":3,\"Stretch\":2},\"topics\":[\"A4\",\"A7\",\"A3\"],\"summary\":\"Session done 2 levels gained Divide decimals: Levels 2–3 Accuracy: 16 of 20 right first try (80%) Weekly target: 10 of 8 levels this week Next: A4 Decimals · Divide decimals · Level 4 Train again Home\",\"frontier\":[\"A4.divide@4\",\"A4.round-dp@2\",\"A7.number-line@1\",\"A7.add-sub@1\"],\"stateChars\":130391,\"errors\":[]}"
+ }
+]

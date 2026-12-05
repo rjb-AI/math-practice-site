@@ -1,0 +1,44 @@
+[
+ {
+  "scn": "dbl",
+  "check": "double-tap Check (real taps): one answer recorded",
+  "pass": true,
+  "detail": "[\"Train·1 of 20: double-tap Check → first tries recorded +1, cards 1\",\"Train·2 of 20: double-tap Check → first tries recorded +1, cards 1\",\"Train·3 of 20: double-tap Check → first tries recorded +1, cards 1\"]"
+ },
+ {
+  "scn": "dbl",
+  "check": "double-tap Next (real taps): moves one problem on",
+  "pass": true,
+  "detail": "Train·4 of 20; Next button at y=293–341; after: Train · 5 of 20 A1 · Round to the nearest 10, 100 or 1 000 · Level 1 Hint Round 93 93 to t"
+ },
+ {
+  "scn": "dbl",
+  "check": "where \"End session\" sits on the next problem",
+  "pass": null,
+  "detail": "End session at y=324–372"
+ },
+ {
+  "scn": "dbl",
+  "check": "double-tap Try again (real taps): back to the boxes",
+  "pass": true,
+  "detail": "Train·5 of 20; Try again at y=293–341; after: Train · 5 of 20 A1 · Round to the nearest 10, 100 or 1 000 · Level 1 Hint Round 93 93 to t"
+ },
+ {
+  "scn": "dbl",
+  "check": "same Next element clicked twice in one task",
+  "pass": null,
+  "detail": "Train·5 of 20 → Train·6 of 20 (served 5)"
+ },
+ {
+  "scn": "dbl",
+  "check": "Check clicked 3× in one task: one answer recorded",
+  "pass": true,
+  "detail": "rescue: +1; cards 1"
+ },
+ {
+  "scn": "dbl",
+  "check": "errors",
+  "pass": true,
+  "detail": "[]"
+ }
+]

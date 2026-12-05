@@ -13,8 +13,14 @@
 </head>
 <body>
 <main id="view" aria-live="off">
-  <div class="card skeleton" aria-busy="true"><p>Loading…</p><div class="sk-line"></div><div class="sk-line short"></div></div>
+  <div class="card skeleton" aria-busy="true">
+    <p id="boot-text">Loading… 0%</p>
+    <div class="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="boot-bar" class="fill" style="width:0%"></div></div>
+    <p id="boot-slow" hidden></p>
+    <button id="boot-retry" class="btn" type="button" hidden>Try again</button>
+  </div>
 </main>
+<script src="src/boot.js"></script>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

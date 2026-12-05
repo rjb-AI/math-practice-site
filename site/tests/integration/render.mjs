@@ -2,7 +2,7 @@
 // options) renders with vendor/katex/katex.js (throwOnError) and every figure renders via src/figure renderFigure.
 // Usage: node tests/integration/render.mjs [--seeds=50]
 import fs from 'node:fs';
-import katex from '../../vendor/katex/katex.js';
+import katex from '../../vendor/katex/katex.min.js'; // the build the site ships (R3-7)
 import { rngFor } from '../../src/core/rng.js';
 import { problemId } from '../../src/core/ids.js';
 import { TOPIC_FILES } from '../../src/gen/index.js';

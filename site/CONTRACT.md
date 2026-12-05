@@ -7,10 +7,10 @@ Product: the lean MVP in `../plan/MVP Plan.md` (read sections 2–4). Content so
 ## 1. Ground rules
 
 - Plain ES modules, no build step, no framework. Relative imports only (`./`, `../`), so the site runs from any static host (Claude artifact now, Netlify later). Node 22 runs the same files for tests.
-- No network at run time. Libraries live in `vendor/` (already there: `vendor/fraction.js`, `vendor/katex/`).
+- No network at run time. Libraries live in `vendor/` (already there: `vendor/fraction.js`, `vendor/katex/`). The site imports `vendor/katex/katex.min.js`, an `esbuild --minify` copy of `katex.js` (same output; round 3, R3-7).
 - **Exact arithmetic** in all generation logic: `src/core/num.js` (fraction.js) or integers. Floats only for display or measured values that the spec says are rounded.
 - **Determinism:** a problem is fully fixed by `(sub-skill id, version, level, seed)`. `draw` uses only the `rng` it is given; `build` is a pure function of `(level, inputs)`.
-- Page style (user's rules): dark only, `#121212` background set explicitly on html and body, text `#FFFFFF` at full opacity, root font 20px, nothing `position: sticky/fixed` at the top (the bottom keypad is the only fixed element), jump links on long pages, 48px keys/targets.
+- Page style (user's rules): dark only, `#121212` background set explicitly on html and body, text `#FFFFFF` at full opacity, root font 20px, nothing `position: sticky/fixed` at the top (the bottom keypad is the only fixed element), jump links on long pages, 48px keys/targets. One exception (round 3, R3-3): on screens under 480 CSS px tall that are not in the landscape layout (in practice, browser zoom), keypad keys shrink with the height down to 36 px so the keypad stays near half the screen.
 - Never put the user's name in anything public-facing.
 
 ## 2. Folder ownership (write only inside yours)
@@ -93,7 +93,7 @@ prepare(spec) → Promise; checkSync(spec, expectedValue, input) → result     
 ```js
 mountInput(container, spec, { onChange(value), onSubmit(value) }) → { getValue(), setValue(v), clear(), focus(), destroy() }
 ```
-Renders the answer boxes for the spec and the bottom keypad (fixed bottom, 48px keys, no system keyboard: `inputmode="none"` / readonly boxes). `getValue()` returns the `value` shape of §3.1 (strings), or `null` while incomplete. The caller passes a fully resolved spec (nested `typeByLevel` resolved) with `spec.level` set. Extra shapes (agreed with the input module): template with a pattern array → `{form, boxes}`; matrix → `boxes` flat, row by row (needs `params.rows/cols`); worded answer → the string itself; interval union → `" U "`; parts keys `a`, `b`, `c`. Keys `log` → `log10()`, `ln` → `ln()` (the checker reads learner input with `log` = base 10 and `ln` = natural log; generator values keep math.js syntax, where `log` = ln). Reference layout: the mock-up in `/home/claude/scratch-design/mock.html` and Build Plan v5 §9 (simplify to the MVP: no graph input).
+Renders the answer boxes for the spec and the bottom keypad (fixed bottom, 48px keys, no system keyboard: `inputmode="none"` / readonly boxes). Short screens (round 3, R3-3; `KP_SIDE`, `KP_SHORT` exported): landscape with height ≤ 560 px and width ≥ 480 px puts the keypad in the right half (`min(50vw, 440px)`, still fixed at the bottom) and the page column to its left while answering (`body.answering main`); height < 480 px otherwise gives a compact keypad (class `mi-compact`, keys 36–48 px; number and fraction pads fold the strip keys and a tall Check into a 5th column). The keypad lays itself out again on resize. `getValue()` returns the `value` shape of §3.1 (strings), or `null` while incomplete. The caller passes a fully resolved spec (nested `typeByLevel` resolved) with `spec.level` set. Extra shapes (agreed with the input module): template with a pattern array → `{form, boxes}`; matrix → `boxes` flat, row by row (needs `params.rows/cols`); worded answer → the string itself; interval union → `" U "`; parts keys `a`, `b`, `c`. Keys `log` → `log10()`, `ln` → `ln()` (the checker reads learner input with `log` = base 10 and `ln` = natural log; generator values keep math.js syntax, where `log` = ln). Reference layout: the mock-up in `/home/claude/scratch-design/mock.html` and Build Plan v5 §9 (simplify to the MVP: no graph input).
 
 ## 6. Engine API (`src/engine/index.js`, pure functions, no DOM)
 
@@ -106,8 +106,11 @@ buildSession(state, catalog, {size = 20, now, rng, mode = 'train'}) → [{subski
 frontier(state, catalog) → [{subskill, level}]
 weekly(state, now) → {target, gained}
 testOut(state, catalog, topic, results) → {state, passed}
-saveState(state) / loadState() / exportState(state) → string / importState(string)  // localStorage with try/catch; export is gzip-free JSON text
+saveState(state) → bool / loadState() / exportState(state) → string / importState(string, repairs?)  // localStorage with try/catch; export is gzip-free JSON text
+loadStateInfo() → {state, status: 'none'|'ok'|'repaired'|'unreadable', repairs, error?}   // round 3: what was on the device
+migrate(raw, repairs?)                                  // round 3: repairs damaged parts; pushes a note per repair into repairs
 ```
+`migrate` (round 3, R3-4) rebuilds each sub-skill record as `{mastered: 0..4, placed: 0..4, hist: {"1".."4": boolean[]}, review: valid or null}`, drops pending items without a sub-skill id and a level 1–4, clamps `weeklyTarget` to 1–40, and resets malformed `coast`, `session`, `stats` and `log` entries. Unknown sub-skill ids are kept (dropped only at use). A valid state passes through unchanged. An unreadable stored copy (not JSON, newer version) is kept under `BACKUP_KEY` before the app starts fresh.
 `serveItem(state, catalog, item, {exclude})`: a finished frontier slot goes to the first frontier sub-skill not in `exclude` (the session's working set). Stretch items that preview the next sub-skill carry `preview: true`. The app's Train session is always exactly 20 problems: rescue, detour and jump-test problems take slots from the 20; the session (items, position, stats, current problem) is saved in localStorage and dropped after 24 h. Rules: MVP Plan §2 and §3 (5 of last 6 → level up; coasting detector 10 in a row or ≥ 90% of last 20 → 3-problem jump test; 2–3 stretch per session; stuck rescue after 2 wrong, capped at 3 failed rescue problems (then move on, sub-skill due for review tomorrow, event `rescue-ended`); spaced review at 1, 3, 7, 21 days; session mix 60/25/15; weekly target default 8; free practice never counts as progress). Defaults live in one exported `RULES` object.
 
 ## 7. Figure API (`src/figure/index.js`)
@@ -119,7 +122,16 @@ Spec types (MVP): `numberLine`, `angleAtPoint`, `parallelLines`, `triangle` (sid
 
 ## 8. UI (app agent)
 
-Screens: Home (Train, Free practice, Fluency sprint, Full problems, Topics, Settings, weekly target, frontier), Session (one problem at a time, keypad at bottom, feedback card, worked solution on reveal, stuck rescue, stretch label), Topics list (status per sub-skill: levels gained), Settings (weekly target, export/import progress). First visit: Home leads with a placement walk (`#placement`) that offers each built topic's test-out in study order. Hash routes `#home`, `#train`, `#placement`, `#practice`, `#sprint`, `#full`, `#topics`, `#settings`. KaTeX from `vendor/katex/`. The UI only calls the APIs in §4–7 and `src/gen/index.js`; until a module exists, code against the documented API.
+Screens: Home (Train, Free practice, Fluency sprint, Full problems, Topics, Settings, weekly target, frontier), Session (one problem at a time, keypad at bottom, feedback card, worked solution on reveal, stuck rescue, stretch label), Topics list (status per sub-skill: levels gained), Settings (weekly target, export/import progress). First visit: Home leads with a placement walk (`#placement`) that offers each built topic's test-out in study order. Hash routes `#home`, `#train`, `#placement`, `#practice`, `#sprint`, `#full`, `#topics`, `#settings` (`#settings?go=export` scrolls to Export).
+
+Round 3 additions:
+- **Leaving a session** (R3-1): "End session" (Train), "Stop the test" (test-out) and "Leave this problem" (full problems) sit in a collapsible "Session options" menu at the end of the page and need a second tap on an inline "Yes, …" button (`dom.js sessionMenu`). No `confirm()`.
+- **Double-tap guard** (R3-1, `dom.js armTapGuard`): armed whenever a tap changes the screen (feedback card, Try again, new problem, route change). For 400 ms, a tap within 32 px of the tap that caused the change is ignored when it is a touch or pen tap, or the second click of a mouse double-click. A feedback card's Next acts only for the problem it was built for.
+- **Storage** (R3-2): start-up probes localStorage; `persist()` returns `saveState`'s result. Once a save fails in a visit, `ctx.saveFailed` stays true and the page says "Progress isn’t being saved on this device. Use Settings → Export to keep a copy." on Home, in the session header (short form), in Settings and at the end of a session or test-out, which also offers "Copy export". The placement flag is kept in memory too. Notices are in the page flow, never pinned.
+- **Saved data notices** (R3-4, R3-5): repaired or unreadable progress and a dropped Train session give a one-off notice on Home ("OK" dismisses it). The saved Train session carries `fmt: 2` and is checked for shape (`ctx.validTrainSession`); a restored session that still fails is dropped and a new one starts.
+- **Start-up** (R3-7, R3-8): `index.html` loads the classic script `src/boot.js` before `main.js`. It shows a progress bar that `main.js` drives (`window.__mp.progress`), "Still loading" after 8 s, a "Try again" button after 25 s, and, if a module script can't be fetched (e.g. a sandboxed iframe without same-origin on a host without CORS), "This page couldn’t start here" with "Try again" and "Open it in its own tab".
+- **Offline** (R3-6): a topic whose code can't be fetched because of the connection says so ("You’re offline, and A7 … hasn’t been downloaded to this device yet"), isn't marked broken, and Train serves planned items from loaded topics first.
+- **Test-out** (R3-10): Back/Forward or leaving and coming back resumes the same test-out (in memory, not across a reload). KaTeX from `vendor/katex/`. The UI only calls the APIs in §4–7 and `src/gen/index.js`; until a module exists, code against the documented API.
 
 ## 9. Tests
 

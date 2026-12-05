@@ -2,11 +2,17 @@
 // mountInput(container, spec, {onChange, onSubmit}) → {getValue, setValue, clear, focus, destroy}
 // Pure editing logic lives in ./model.js; this file is DOM only. Needs vendor/katex/katex.min.css and
 // ./input.css on the page.
-import katex from '../../vendor/katex/katex.js';
+import katex from '../../vendor/katex/katex.min.js'; // esbuild --minify of katex.js (same output, 268 KB instead of 603 KB; R3-7)
 import * as M from './model.js';
 import { digitsPattern } from '../core/spec.js';
 
 let activeMount = null; // only the active mount shows its keypad
+// Short screens (R3-3). Landscape on a short screen: the keypad sits in the right half beside the question
+// (input.css, KP_SIDE). Short and not side by side (browser zoom, small windows): compact keys, and Check moves
+// into the strip when the strip has room, so the keypad keeps to about 55% of the height.
+export const KP_SIDE = '(orientation: landscape) and (min-width: 480px) and (max-height: 560px)';
+export const KP_SHORT = '(max-height: 479px)';
+const mq = (q) => typeof matchMedia === 'function' && matchMedia(q).matches;
 let uid = 0;
 
 const h = (tag, cls, attrs = {}) => {
@@ -547,26 +553,38 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
     bar.hidden = !show || !padHidden;
     space.style.height = !show ? '0px' : padHidden ? 'calc(48px + env(safe-area-inset-bottom))' : 'calc(301px + env(safe-area-inset-bottom))';
     if (!p) return;
-    const key = p.name + JSON.stringify(p.opts);
+    const L = M.padLayout(p.name, p.opts);
+    const compact = mq(KP_SHORT) && !mq(KP_SIDE);
+    // compact number/fraction pads: no strip; its keys and a tall Check form a 5th column (4 rows instead of 6)
+    const side = compact && L.strip.length <= 2 && L.rows.length === 4;
+    const key = p.name + JSON.stringify(p.opts) + (compact ? ':compact' : '');
     if (key === padKey) return;
     padKey = key;
-    const L = M.padLayout(p.name, p.opts);
     pad.innerHTML = '';
+    pad.classList.toggle('mi-compact', compact);
     const strip = h('div', 'mi-strip');
-    for (const k of L.strip) strip.append(keyBtn(k, 'mi-skey'));
+    if (!side) for (const k of L.strip) strip.append(keyBtn(k, 'mi-skey'));
     const grid = h('div', 'mi-grid');
-    grid.style.gridTemplateColumns = `repeat(${L.cols}, 1fr)`;
-    for (const r of L.rows) for (const k of r) {
-      const b = Array.isArray(k) ? keyBtn(k[0], 'mi-key') : keyBtn(k, 'mi-key');
-      if (Array.isArray(k)) b.style.gridColumn = `span ${k[1]}`;
-      if (k === 'xy' || k === '123') b.classList.add('mi-layer');
-      grid.append(b);
-    }
+    grid.style.gridTemplateColumns = side ? `repeat(${L.cols}, 1fr) 1.2fr` : `repeat(${L.cols}, 1fr)`;
     const chk = keyBtn('Check', 'mi-key mi-check');
-    chk.style.gridColumn = '1 / -1';
-    grid.append(chk);
-    pad.append(strip, grid);
+    L.rows.forEach((r, i) => {
+      for (const k of r) {
+        const b = Array.isArray(k) ? keyBtn(k[0], 'mi-key') : keyBtn(k, 'mi-key');
+        if (Array.isArray(k)) b.style.gridColumn = `span ${k[1]}`;
+        if (k === 'xy' || k === '123') b.classList.add('mi-layer');
+        grid.append(b);
+      }
+      if (!side) return;
+      if (i < L.strip.length) grid.append(keyBtn(L.strip[i], 'mi-key mi-fn'));
+      else if (i === L.strip.length) { chk.style.gridRow = `span ${L.rows.length - i}`; chk.classList.add('mi-tall'); grid.append(chk); }
+    });
+    if (!side) { chk.style.gridColumn = '1 / -1'; grid.append(chk); }
+    pad.append(...(side ? [] : [strip]), grid);
+    if (side) grid.style.paddingTop = '4px';
   }
+  // the screen turned or was resized past a breakpoint: lay the keypad out again
+  const onResize = () => { const k = padKey; padKey = ''; if (activeMount === api) { renderPad(); if (!padKey) padKey = k; } };
+  addEventListener('resize', onResize);
   function keyBtn(k, cls) {
     const b = h('button', cls, { type: 'button', 'data-k': k, 'aria-label': M.keyName(k), text: k });
     if (k.length > 2 && /^[a-z]/.test(k)) b.classList.add('mi-fn');
@@ -613,8 +631,10 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
       const cr = sc.getBoundingClientRect(), er = el.getBoundingClientRect();
       if (er.top < cr.top) sc.scrollTop += er.top - cr.top - 4; else if (er.bottom > cr.bottom) sc.scrollTop += er.bottom - cr.bottom + 4;
     }
-    const padTop = pad.hidden ? (bar.hidden ? innerHeight : bar.getBoundingClientRect().top) : pad.getBoundingClientRect().top;
     const a = area.getBoundingClientRect();
+    const kp = pad.hidden ? (bar.hidden ? null : bar.getBoundingClientRect()) : pad.getBoundingClientRect();
+    // a keypad beside the answer area (landscape, R3-3) covers none of it
+    const padTop = !kp || kp.left >= a.right - 1 || kp.right <= a.left + 1 ? innerHeight : kp.top;
     const r = a.height <= padTop - 8 ? a : el.getBoundingClientRect();
     if (r.bottom > padTop - 8) window.scrollBy(0, r.bottom - (padTop - 8));
     else if (r.top < 0) window.scrollBy(0, r.top - 8);
@@ -709,6 +729,7 @@ export function mountInput(container, spec, { onChange = () => {}, onSubmit = ()
     },
     destroy() {
       document.removeEventListener('keydown', onKey);
+      removeEventListener('resize', onResize);
       if (activeMount === api) activeMount = null;
       root.remove();
     },

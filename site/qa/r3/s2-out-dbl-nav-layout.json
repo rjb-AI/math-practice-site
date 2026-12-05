@@ -1,0 +1,122 @@
+[
+ {
+  "scn": "dbl",
+  "check": "double-tap Check (real taps): one answer recorded",
+  "pass": true,
+  "detail": "[\"Train·1 of 20: double-tap Check → first tries recorded +1, cards 1\",\"Train·2 of 20: double-tap Check → first tries recorded +1, cards 1\",\"Train·3 of 20: double-tap Check → first tries recorded +1, cards 1\"]"
+ },
+ {
+  "scn": "dbl",
+  "check": "double-tap Next (real taps): moves one problem on",
+  "pass": true,
+  "detail": "Train·4 of 20; Next button at y=359–407; after: Train · 5 of 20 A1 · Round to the nearest 10, 100 or 1 000 · Level 1 Hint Round 63 63 to t"
+ },
+ {
+  "scn": "dbl",
+  "check": "where \"End session\" sits on the next problem",
+  "pass": null,
+  "detail": "End session at y=324–372"
+ },
+ {
+  "scn": "dbl",
+  "check": "double-tap Try again (real taps): back to the boxes",
+  "pass": true,
+  "detail": "Train·5 of 20; Try again at y=293–341; after: Train · 5 of 20 A1 · Round to the nearest 10, 100 or 1 000 · Level 1 Hint Round 63 63 to t"
+ },
+ {
+  "scn": "dbl",
+  "check": "same Next element clicked twice in one task",
+  "pass": null,
+  "detail": "Train·5 of 20 → Train·6 of 20 (served 5)"
+ },
+ {
+  "scn": "dbl",
+  "check": "Check clicked 3× in one task: one answer recorded",
+  "pass": true,
+  "detail": "rescue: +1; cards 1"
+ },
+ {
+  "scn": "dbl",
+  "check": "errors",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "scn": "nav",
+  "check": "Back mid-problem then Forward: same problem, same count",
+  "pass": true,
+  "detail": "back went to #home; Train·2 of 20 → Train·2 of 20"
+ },
+ {
+  "scn": "nav",
+  "check": "after one wrong try, Back/Forward keeps the try count",
+  "pass": true,
+  "detail": "{\"msg\":\"You’ve had one try at this one already.\",\"verdict\":\"✓ Correct\",\"firstTriesRecorded\":1}"
+ },
+ {
+  "scn": "nav",
+  "check": "Back/Forward on the feedback card moves on once",
+  "pass": null,
+  "detail": "Train·2 of 20 → Train·3 of 20"
+ },
+ {
+  "scn": "nav",
+  "check": "hash → practice mid-problem, Back → same Train problem",
+  "pass": true,
+  "detail": "Free practice · 0 done · 0 right first try A2 · Hi | Train·3 of 20 → Train·3 of 20"
+ },
+ {
+  "scn": "nav",
+  "check": "test-out: Back/Forward mid-test",
+  "pass": null,
+  "detail": "Test out of A2·2 of 6 → Test out of A2·2 of 6"
+ },
+ {
+  "scn": "nav",
+  "check": "odd hashes",
+  "pass": true,
+  "detail": "{\"#nonsense\":\"Math practice Next A1 Whole-number operations Value of a digit (the 7 in 3 742 is worth 70\",\"#practice?sub=Z9.nope\":\"Free practice Pick a sub-skill from Topics to practise. Topics\",\"#practice?sub=A1.add&level=99\":\"Free practice · 0 done · 0 right first try A1 · Column addition with carrying · Level 4 Pr\",\"#full?id=A1.nope\":\"Full problems Multi-step problems, answered one step at a time. A wrong step can send you \",\"#placement?testout=Z9\":\"No test-out for this topic yet. Train\",\"#topics?t=Q1\":\"Topics A B C D E F Levels gained per sub-skill (4 each). Free practice never counts as pro\",\"#train?new=1&x=%E0%A4\":\"Train · 1 of 20 A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 1 Hint What is\",\"#sprint?sub=A9.time\":\"Fluency sprint Sprints use levels you’ve already learned. Train first, then come back to b\"}"
+ },
+ {
+  "scn": "nav",
+  "check": "errors",
+  "pass": true,
+  "detail": "[\"warning: Error: Unknown topic Z9\\n    at Module.testOutItems (http://127.0.0.1:8852/src/engine/record.js:192:17)\\n    at testOutScreen (http://127.0.0.1:8852/src/ui/session.js:103:28)\\n    at Module.placementScre\"]"
+ },
+ {
+  "scn": "layout:landscape-844x390",
+  "check": "prompt and answer box both visible above the keypad",
+  "pass": true,
+  "detail": "{\"g1\":{\"vh\":390,\"vw\":844,\"keypad\":0,\"keypadH\":305,\"keypadLeft\":422,\"prompt\":{\"top\":122,\"bottom\":183,\"h\":61},\"boxes\":{\"top\":206,\"bottom\":258,\"h\":52},\"hscroll\":false,\"docH\":390,\"scrollY\":0},\"g2\":{\"vh\":390,\"vw\":844,\"keypad\":0,\"keypadH\":305,\"keypadLeft\":422,\"prompt\":{\"top\":122,\"bottom\":183,\"h\":61},\"boxes\":{\"top\":206,\"bottom\":258,\"h\":52},\"hscroll\":false,\"docH\":390,\"scrollY\":0},\"list\":{\"vh\":390,\"vw\":844,\"keypad\":0,\"keypadH\":305,\"keypadLeft\":422,\"prompt\":{\"top\":85,\"bottom\":176,\"h\":91},\"boxes\":{\"top\":272,\"bottom\":382,\"h\":110},\"hscroll\":false,\"docH\":697,\"scrollY\":163},\"typed\":true,\"verdict\":\"✓ Correct\"}"
+ },
+ {
+  "scn": "layout:landscape-844x390",
+  "check": "no sideways scroll, nothing pinned at top, text ≥ 20px",
+  "pass": true,
+  "detail": "{\"home\":{\"where\":\"home\",\"bad\":[],\"small\":[],\"over\":[],\"hscroll\":false,\"smallFont\":0,\"scrollY\":0,\"docH\":596},\"practice\":{\"where\":\"practice\",\"bad\":[],\"small\":[],\"over\":[],\"hscroll\":false,\"smallFont\":0,\"scrollY\":163,\"docH\":697}}"
+ },
+ {
+  "scn": "layout:zoom200-195x330",
+  "check": "prompt and answer box both visible above the keypad",
+  "pass": true,
+  "detail": "{\"g1\":{\"vh\":330,\"vw\":195,\"keypad\":162,\"keypadH\":162,\"keypadLeft\":0,\"prompt\":{\"top\":-123,\"bottom\":29,\"h\":152},\"boxes\":{\"top\":108,\"bottom\":160,\"h\":52},\"hscroll\":false,\"docH\":790,\"scrollY\":303},\"g2\":{\"vh\":330,\"vw\":195,\"keypad\":162,\"keypadH\":162,\"keypadLeft\":0,\"prompt\":{\"top\":-123,\"bottom\":29,\"h\":152},\"boxes\":{\"top\":108,\"bottom\":160,\"h\":52},\"hscroll\":false,\"docH\":790,\"scrollY\":303},\"list\":{\"vh\":330,\"vw\":195,\"keypad\":162,\"keypadH\":162,\"keypadLeft\":0,\"prompt\":{\"top\":-317,\"bottom\":-52,\"h\":265},\"boxes\":{\"top\":64,\"bottom\":160,\"h\":96},\"hscroll\":false,\"docH\":1277,\"scrollY\":795},\"typed\":true,\"verdict\":\"✓ Correct\"}"
+ },
+ {
+  "scn": "layout:zoom200-195x330",
+  "check": "no sideways scroll, nothing pinned at top, text ≥ 20px",
+  "pass": true,
+  "detail": "{\"home\":{\"where\":\"home\",\"bad\":[],\"small\":[],\"over\":[],\"hscroll\":false,\"smallFont\":0,\"scrollY\":0,\"docH\":1072},\"practice\":{\"where\":\"practice\",\"bad\":[],\"small\":[\"BUTTON.mi-key\\\"7\\\" 31x36\",\"BUTTON.mi-key\\\"8\\\" 31x36\",\"BUTTON.mi-key\\\"9\\\" 31x36\",\"BUTTON.mi-key\\\"⌫\\\" 31x36\",\"BUTTON.mi-key mi-fn\\\"▾\\\" 38x36\",\"BUTTON.mi-key\\\"4\\\" 31x36\",\"BUTTON.mi-key\\\"5\\\" 31x36\",\"BUTTON.mi-key\\\"6\\\" 31x36\",\"BUTTON.mi-key\\\"−\\\" 31x36\",\"BUTTON.mi-key mi-check mi-tall\\\"Check\\\" 38x117\",\"BUTTON.mi-key\\\"1\\\" 31x36\",\"BUTTON.mi-key\\\"2\\\" 31x36\"],\"over\":[\"SPAN.katex right=553\",\"math. right=553\",\"semantics. right=553\",\"mrow. right=553\",\"mo. right=517\",\"mn. right=553\",\"SPAN.katex-html right=553\",\"SPAN.katex-base right=553\"],\"hscroll\":false,\"smallFont\":1,\"scrollY\":795,\"docH\":1277}}"
+ },
+ {
+  "scn": "layout:text200-390x660",
+  "check": "prompt and answer box both visible above the keypad",
+  "pass": true,
+  "detail": "{\"g1\":{\"vh\":660,\"vw\":390,\"keypad\":305,\"keypadH\":305,\"keypadLeft\":0,\"prompt\":{\"top\":15,\"bottom\":259,\"h\":244},\"boxes\":{\"top\":282,\"bottom\":347,\"h\":65},\"hscroll\":false,\"docH\":1156,\"scrollY\":310},\"g2\":{\"vh\":660,\"vw\":390,\"keypad\":305,\"keypadH\":305,\"keypadLeft\":0,\"prompt\":{\"top\":15,\"bottom\":259,\"h\":244},\"boxes\":{\"top\":282,\"bottom\":347,\"h\":65},\"hscroll\":false,\"docH\":1156,\"scrollY\":310},\"list\":{\"vh\":660,\"vw\":390,\"keypad\":305,\"keypadH\":305,\"keypadLeft\":0,\"prompt\":{\"top\":-437,\"bottom\":-11,\"h\":426},\"boxes\":{\"top\":158,\"bottom\":347,\"h\":189},\"hscroll\":false,\"docH\":2000,\"scrollY\":1136},\"typed\":true,\"verdict\":\"✓ Correct\"}"
+ },
+ {
+  "scn": "layout:text200-390x660",
+  "check": "no sideways scroll, nothing pinned at top, text ≥ 20px",
+  "pass": true,
+  "detail": "{\"home\":{\"where\":\"home\",\"bad\":[],\"small\":[],\"over\":[],\"hscroll\":false,\"smallFont\":0,\"scrollY\":0,\"docH\":1496},\"practice\":{\"where\":\"practice\",\"bad\":[],\"small\":[],\"over\":[\"SPAN.katex right=1220\",\"math. right=1220\",\"semantics. right=1220\",\"mrow. right=1220\",\"mn. right=1220\",\"SPAN.katex-html right=1220\",\"SPAN.katex-base right=1220\",\"SPAN.mord right=1220\"],\"hscroll\":false,\"smallFont\":0,\"scrollY\":1136,\"docH\":2000}}"
+ }
+]

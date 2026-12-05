@@ -1,0 +1,18 @@
+day  0 served 20 state 872 B log 2 levels 2 due 2 build 1ms load 0.1ms | A1.place-value@2 A1.round-whole@2 A1.add@1 | pile {"due":0,"scheduled":2}
+day  5 served 20 state 2255 B log 16 levels 16 due 2 build 0.2ms load 0.1ms | A1.subtract@2 A1.times-tables@3 A1.long-mult@2 | pile {"due":1,"scheduled":6}
+day 10 served 20 state 3342 B log 30 levels 30 due 1 build 0.1ms load 0.1ms | A2.divisibility@1 A2.list-factors@1 A2.prime-test@1 | pile {"due":0,"scheduled":8}
+day 15 served 20 state 4428 B log 38 levels 38 due 3 build 0.1ms load 0.1ms | A2.divisibility@2 A2.prime-test@4 A2.prime-factorise@1 | pile {"due":1,"scheduled":11}
+day 20 served 20 state 5745 B log 52 levels 52 due 4 build 0.1ms load 0.1ms | A2.lcm@2 F56.product-rule@2 F56.factorial@1 | pile {"due":0,"scheduled":15}
+day 25 served 20 state 6877 B log 64 levels 64 due 2 build 0.1ms load 0ms | A3.improper-to-mixed@1 A3.mixed-to-improper@1 A3.reciprocal@1 | pile {"due":1,"scheduled":17}
+day 30 served 20 state 8138 B log 75 levels 75 due 3 build 0.1ms load 0.1ms | A3.common-denom@2 A3.compare@1 A3.order@1 | pile {"due":0,"scheduled":21}
+day 35 served 20 state 9123 B log 86 levels 86 due 5 build 0.1ms load 0.1ms | A3.add-like@2 A3.add-unlike@1 A3.add-mixed@1 | pile {"due":0,"scheduled":22}
+day 40 served 20 state 10714 B log 102 levels 102 due 7 build 0.3ms load 0.1ms | A3.divide@1 A3.of-amount@2 A3.express-as-fraction@1 | pile {"due":1,"scheduled":24}
+day 45 served 20 state 11974 B log 116 levels 116 due 4 build 0.1ms load 0.1ms | A4.order@1 A4.frac-to-dec@1 A4.frac-to-recurring@1 | pile {"due":1,"scheduled":24}
+day 50 served 20 state 12973 B log 126 levels 126 due 3 build 0.1ms load 0.1ms | A4.frac-to-dec@4 A4.frac-to-recurring@4 A4.dec-to-frac@1 | pile {"due":1,"scheduled":25}
+day 55 served 20 state 14299 B log 138 levels 138 due 5 build 0.1ms load 0.1ms | A4.recurring-to-frac@4 A4.add-sub@3 A4.multiply@2 | pile {"due":1,"scheduled":26}
+day 59 served 20 state 15152 B log 146 levels 146 due 3 build 0.1ms load 0.1ms | A4.divide@2 A4.round-dp@2 A7.number-line@1 | pile {"due":1,"scheduled":26}
+first-try accuracy 0.806 served 1200 errors 0
+kinds {"frontier":777,"stretch":125,"rescue":91,"jump-test":73,"review":125,"detour":9}
+events {"rescue":93,"rescue-cleared":87,"level-up":146,"review-scheduled":287,"jump-test-offered":29,"jump-test-passed":18,"mastered":32,"jump-test-failed":11,"prerequisite-suggested":3,"detour-done":3,"review-graduated":14}
+skills 42 max hist entries per skill 8 coast.last 20 session 113 B
+size by part {"v":1,"settings":18,"skills":4213,"coast":127,"pending":41,"session":113,"log":10469,"sprint":2,"stats":83}

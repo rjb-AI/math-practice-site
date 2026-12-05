@@ -1,0 +1,146 @@
+[
+ {
+  "scn": "R3-1",
+  "check": "double tap on Next moves on exactly one problem, session not ended, menu stays shut",
+  "pass": true,
+  "detail": "[{\"how\":\"touch double tap\",\"served\":\"0→1\",\"ended\":false,\"menuOpen\":0},{\"how\":\"mouse double-click\",\"served\":\"1→2\",\"ended\":false,\"menuOpen\":0},{\"how\":\"touch double tap\",\"served\":\"2→3\",\"ended\":false,\"menuOpen\":0},{\"how\":\"mouse double-click\",\"served\":\"3→4\",\"ended\":false,\"menuOpen\":0}]"
+ },
+ {
+  "scn": "R3-1",
+  "check": "double tap on Try again goes back to the boxes, session not ended",
+  "pass": true,
+  "detail": "[{\"how\":\"touch\",\"ended\":false,\"boxes\":1,\"menuOpen\":0},{\"how\":\"mouse\",\"ended\":false,\"boxes\":1,\"menuOpen\":0}]"
+ },
+ {
+  "scn": "R3-1",
+  "check": "the confirm card is scrolled into view above the keypad",
+  "pass": true,
+  "detail": "{\"yes\":[214,262],\"padTop\":355}"
+ },
+ {
+  "scn": "R3-1",
+  "check": "\"End session\" hidden until the menu opens; asks inline; \"Keep going\" stays; \"Yes, end it\" ends",
+  "pass": true,
+  "detail": "{\"visibleBeforeMenu\":false,\"visibleInMenu\":true,\"ask\":\"End this session? Answers so far are kept. The rest of the 20 problems are dropped. Yes, end it Keep going\",\"keepGoingStays\":true}"
+ },
+ {
+  "scn": "R3-13",
+  "check": "two clicks queued on one Next move on once",
+  "pass": true,
+  "detail": "served 0 → 1"
+ },
+ {
+  "scn": "R3-1",
+  "check": "no dialogs, no page errors",
+  "pass": true,
+  "detail": "{\"dialogs\":[],\"errors\":[]}"
+ },
+ {
+  "scn": "R3-10",
+  "check": "Back then Forward keeps the test-out where it was",
+  "pass": true,
+  "detail": "Test out of A2·2 of 6 → Test out of A2·2 of 6"
+ },
+ {
+  "scn": "R3-3",
+  "check": "390x660: question (or its summary row) and boxes visible above/beside the keypad, before and after typing",
+  "pass": true,
+  "detail": "{\"g1\":{\"vh\":660,\"vw\":390,\"padH\":305,\"padTop\":355,\"prompt\":{\"top\":122,\"bottom\":183},\"sum\":null,\"boxes\":{\"top\":206,\"bottom\":258},\"hscroll\":false},\"g2\":{\"vh\":660,\"vw\":390,\"padH\":305,\"padTop\":355,\"prompt\":{\"top\":122,\"bottom\":183},\"sum\":null,\"boxes\":{\"top\":206,\"bottom\":258},\"hscroll\":false},\"verdict\":\"✓ Correct\"}"
+ },
+ {
+  "scn": "R3-3",
+  "check": "390x660: keypad height share",
+  "pass": true,
+  "detail": "305 px of 660 (46%)"
+ },
+ {
+  "scn": "R3-3",
+  "check": "390x660: long list: summary row or question and boxes in view; no sideways scroll; nothing pinned at top",
+  "pass": true,
+  "detail": "{\"g3\":{\"vh\":660,\"vw\":390,\"padH\":305,\"padTop\":355,\"prompt\":{\"top\":55,\"bottom\":146},\"sum\":null,\"boxes\":{\"top\":237,\"bottom\":347},\"hscroll\":false},\"hscroll\":false,\"bad\":[]}"
+ },
+ {
+  "scn": "R3-2",
+  "check": "390x660: storage blocked → notice on Home, in the session, and at the end with a working export",
+  "pass": true,
+  "detail": "{\"home\":true,\"train\":true,\"end\":true,\"exportSkills\":[\"A1.place-value\",\"A1.round-whole\"]}"
+ },
+ {
+  "scn": "R3-2",
+  "check": "390x660: nothing pinned at top, no dialogs",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "scn": "R3-3",
+  "check": "844x390: question (or its summary row) and boxes visible above/beside the keypad, before and after typing",
+  "pass": true,
+  "detail": "{\"g1\":{\"vh\":390,\"vw\":844,\"padH\":305,\"padTop\":390,\"prompt\":{\"top\":122,\"bottom\":183},\"sum\":null,\"boxes\":{\"top\":206,\"bottom\":258},\"hscroll\":false},\"g2\":{\"vh\":390,\"vw\":844,\"padH\":305,\"padTop\":390,\"prompt\":{\"top\":122,\"bottom\":183},\"sum\":null,\"boxes\":{\"top\":206,\"bottom\":258},\"hscroll\":false},\"verdict\":\"✓ Correct\"}"
+ },
+ {
+  "scn": "R3-3",
+  "check": "844x390: keypad height share",
+  "pass": true,
+  "detail": "305 px of 390 (78%), beside the question"
+ },
+ {
+  "scn": "R3-3",
+  "check": "844x390: long list: summary row or question and boxes in view; no sideways scroll; nothing pinned at top",
+  "pass": true,
+  "detail": "{\"g3\":{\"vh\":390,\"vw\":844,\"padH\":305,\"padTop\":390,\"prompt\":{\"top\":85,\"bottom\":176},\"sum\":null,\"boxes\":{\"top\":272,\"bottom\":382},\"hscroll\":false},\"hscroll\":false,\"bad\":[]}"
+ },
+ {
+  "scn": "R3-2",
+  "check": "844x390: storage blocked → notice on Home, in the session, and at the end with a working export",
+  "pass": true,
+  "detail": "{\"home\":true,\"train\":true,\"end\":true,\"exportSkills\":[\"A1.place-value\",\"A1.round-whole\"]}"
+ },
+ {
+  "scn": "R3-2",
+  "check": "844x390: nothing pinned at top, no dialogs",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "scn": "R3-3",
+  "check": "zoom200-195x330: question (or its summary row) and boxes visible above/beside the keypad, before and after typing",
+  "pass": true,
+  "detail": "{\"g1\":{\"vh\":330,\"vw\":195,\"padH\":162,\"padTop\":168,\"prompt\":{\"top\":-123,\"bottom\":29},\"sum\":{\"top\":52,\"bottom\":100},\"boxes\":{\"top\":108,\"bottom\":160},\"hscroll\":false},\"g2\":{\"vh\":330,\"vw\":195,\"padH\":162,\"padTop\":168,\"prompt\":{\"top\":-123,\"bottom\":29},\"sum\":{\"top\":52,\"bottom\":100},\"boxes\":{\"top\":108,\"bottom\":160},\"hscroll\":false},\"verdict\":\"✓ Correct\"}"
+ },
+ {
+  "scn": "R3-3",
+  "check": "zoom200-195x330: keypad height share",
+  "pass": true,
+  "detail": "162 px of 330 (49%)"
+ },
+ {
+  "scn": "R3-3",
+  "check": "zoom200-195x330: long list: summary row or question and boxes in view; no sideways scroll; nothing pinned at top",
+  "pass": true,
+  "detail": "{\"g3\":{\"vh\":330,\"vw\":195,\"padH\":162,\"padTop\":168,\"prompt\":{\"top\":-317,\"bottom\":-52},\"sum\":{\"top\":8,\"bottom\":56},\"boxes\":{\"top\":64,\"bottom\":160},\"hscroll\":false},\"hscroll\":false,\"bad\":[]}"
+ },
+ {
+  "scn": "R3-2",
+  "check": "zoom200-195x330: storage blocked → notice on Home, in the session, and at the end with a working export",
+  "pass": true,
+  "detail": "{\"home\":true,\"train\":true,\"end\":true,\"exportSkills\":[\"A1.place-value\",\"A1.round-whole\"]}"
+ },
+ {
+  "scn": "R3-2",
+  "check": "zoom200-195x330: nothing pinned at top, no dialogs",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "scn": "R3-4",
+  "check": "damaged records repaired on load (clamped, hist rebuilt), saved back, notice on Home; Topics and Train work",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Some saved progress on this device was damaged. It has been repaired; levels you had may need a quick re-check. Your last Train session couldn’t be restored, so the next one starts fresh. Your levels are safe. OK Carry on with the placement Skip \",\"st\":{\"wk\":8,\"add\":{\"mastered\":4,\"placed\":0,\"hist\":{},\"review\":null},\"pv\":{\"mastered\":0,\"hist\":{},\"review\":null,\"placed\":0},\"rw\":{\"mastered\":1,\"placed\":0,\"hist\":{},\"review\":null},\"stored\":{\"mastered\":4,\"placed\":0,\"hist\":{},\"review\":null}},\"train\":[\"✓ Correct\",\"✓ Correct\",\"✓ Correct\",\"✓ Correct\"]}"
+ },
+ {
+  "scn": "R3-4",
+  "check": "no page errors",
+  "pass": true,
+  "detail": "[\"warning: Saved progress repaired: [weekly target, A1.place-value: mastered, A1.place-value: hist, A1.place-value: review, A1.add: mastered, A1.add: placed, A1.add: hist 1, A1.add: review]\",\"warning: Saved Train session dropped: unexpected shape\"]"
+ }
+]

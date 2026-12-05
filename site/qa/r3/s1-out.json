@@ -1,0 +1,332 @@
+[
+ {
+  "scn": "blocked-prop",
+  "check": "Home renders",
+  "pass": true,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Start with a quick placement Skip what you alre"
+ },
+ {
+  "scn": "blocked-prop",
+  "check": "Home says progress can’t be saved",
+  "pass": true,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Start with a quick placement Skip what you already know. Next stop: A1 Whole-number ope"
+ },
+ {
+  "scn": "blocked-prop",
+  "check": "Train runs and marks answers",
+  "pass": true,
+  "detail": "✓ Correct | ✗ Not quite | ✓ Correct"
+ },
+ {
+  "scn": "blocked-prop",
+  "check": "session screen says progress can’t be saved",
+  "pass": true,
+  "detail": "Train · 4 of 20 A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 2 Progress isn’t being saved on this device. Stretch One level up. Mistakes here don"
+ },
+ {
+  "scn": "blocked-prop",
+  "check": "Settings export holds this visit’s answers",
+  "pass": true,
+  "detail": "export 808 chars, 3 first tries in hist"
+ },
+ {
+  "scn": "blocked-prop",
+  "check": "Copy export gives a message",
+  "pass": true,
+  "detail": "Copied. Paste it somewhere safe."
+ },
+ {
+  "scn": "blocked-prop",
+  "check": "Settings says progress can’t be saved",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "scn": "blocked-prop",
+  "check": "Import (in memory) message",
+  "pass": null,
+  "detail": "Progress restored. It’s in use now, but this device can’t keep it after you close the page."
+ },
+ {
+  "scn": "blocked-prop",
+  "check": "Home after a session: placement offer gone / Continue shown",
+  "pass": null,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Next A1 Whole-number operations Value of a digit (the 7 in 3 742 is worth 700) · Level 1 0 of 8 levels this"
+ },
+ {
+  "scn": "blocked-prop",
+  "check": "after reload (progress lost, as expected) — any notice?",
+  "pass": true,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Start w"
+ },
+ {
+  "scn": "blocked-prop",
+  "check": "no page errors / dialogs / downloads",
+  "pass": true,
+  "detail": "{\"errors\":[\"warning: Could not save the session SecurityError: Access is denied for this document.\",\"warning: Progress could not be saved on this device (storage blocked or full).\"],\"dialogs\":[],\"downloads\":[]}"
+ },
+ {
+  "scn": "blocked-methods",
+  "check": "Home renders",
+  "pass": true,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Start with a quick placement Skip what you alre"
+ },
+ {
+  "scn": "blocked-methods",
+  "check": "Home says progress can’t be saved",
+  "pass": true,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Start with a quick placement Skip what you already know. Next stop: A1 Whole-number ope"
+ },
+ {
+  "scn": "blocked-methods",
+  "check": "Train runs and marks answers",
+  "pass": true,
+  "detail": "✓ Correct | ✗ Not quite | ✓ Correct"
+ },
+ {
+  "scn": "blocked-methods",
+  "check": "session screen says progress can’t be saved",
+  "pass": true,
+  "detail": "Train · 4 of 20 A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 1 Progress isn’t being saved on this device. Hint What is the value of the digit 5 5"
+ },
+ {
+  "scn": "blocked-methods",
+  "check": "Settings export holds this visit’s answers",
+  "pass": true,
+  "detail": "export 808 chars, 3 first tries in hist"
+ },
+ {
+  "scn": "blocked-methods",
+  "check": "Copy export gives a message",
+  "pass": true,
+  "detail": "Copied. Paste it somewhere safe."
+ },
+ {
+  "scn": "blocked-methods",
+  "check": "Settings says progress can’t be saved",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "scn": "blocked-methods",
+  "check": "Import (in memory) message",
+  "pass": null,
+  "detail": "Progress restored. It’s in use now, but this device can’t keep it after you close the page."
+ },
+ {
+  "scn": "blocked-methods",
+  "check": "Home after a session: placement offer gone / Continue shown",
+  "pass": null,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Next A1 Whole-number operations Value of a digit (the 7 in 3 742 is worth 700) · Level 1 0 of 8 levels this"
+ },
+ {
+  "scn": "blocked-methods",
+  "check": "after reload (progress lost, as expected) — any notice?",
+  "pass": true,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Start w"
+ },
+ {
+  "scn": "blocked-methods",
+  "check": "no page errors / dialogs / downloads",
+  "pass": true,
+  "detail": "{\"errors\":[\"warning: Could not save the session SecurityError: The operation is insecure.\",\"warning: Progress could not be saved on this device (storage blocked or full).\"],\"dialogs\":[],\"downloads\":[]}"
+ },
+ {
+  "scn": "quota-every-set",
+  "check": "Home renders",
+  "pass": true,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Start with a quick placement Skip what you alre"
+ },
+ {
+  "scn": "quota-every-set",
+  "check": "Home says progress can’t be saved",
+  "pass": true,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Start with a quick placement Skip what you already know. Next stop: A1 Whole-number ope"
+ },
+ {
+  "scn": "quota-every-set",
+  "check": "Train runs and marks answers",
+  "pass": true,
+  "detail": "✓ Correct | ✗ Not quite | ✓ Correct"
+ },
+ {
+  "scn": "quota-every-set",
+  "check": "session screen says progress can’t be saved",
+  "pass": true,
+  "detail": "Train · 4 of 20 A1 · Value of a digit (the 7 in 3 742 is worth 700) · Level 2 Progress isn’t being saved on this device. Stretch One level up. Mistakes here don"
+ },
+ {
+  "scn": "quota-every-set",
+  "check": "Settings export holds this visit’s answers",
+  "pass": true,
+  "detail": "export 808 chars, 3 first tries in hist"
+ },
+ {
+  "scn": "quota-every-set",
+  "check": "Copy export gives a message",
+  "pass": true,
+  "detail": "Copied. Paste it somewhere safe."
+ },
+ {
+  "scn": "quota-every-set",
+  "check": "Settings says progress can’t be saved",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "scn": "quota-every-set",
+  "check": "Import (in memory) message",
+  "pass": null,
+  "detail": "Progress restored. It’s in use now, but this device can’t keep it after you close the page."
+ },
+ {
+  "scn": "quota-every-set",
+  "check": "Home after a session: placement offer gone / Continue shown",
+  "pass": null,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Next A1 Whole-number operations Value of a digit (the 7 in 3 742 is worth 700) · Level 1 0 of 8 levels this"
+ },
+ {
+  "scn": "quota-every-set",
+  "check": "after reload (progress lost, as expected) — any notice?",
+  "pass": true,
+  "detail": "Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Start w"
+ },
+ {
+  "scn": "quota-every-set",
+  "check": "no page errors / dialogs / downloads",
+  "pass": true,
+  "detail": "{\"errors\":[\"warning: Could not save the session QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value exceeded the quota.\",\"warning: Progress could not be saved on this device (storage blocked or full).\"],\"dialogs\":[],\"downloads\":[]}"
+ },
+ {
+  "scn": "quota-real",
+  "check": "filled localStorage",
+  "pass": null,
+  "detail": "{\"n\":17,\"total\":5242675}"
+ },
+ {
+  "scn": "quota-real",
+  "check": "answers still marked while storage is full",
+  "pass": true,
+  "detail": "✓ Correct | ✓ Correct | ✓ Correct | ✓ Correct"
+ },
+ {
+  "scn": "quota-real",
+  "check": "state NOT saved while full (unchanged in storage)",
+  "pass": false,
+  "detail": "state 477→587 chars"
+ },
+ {
+  "scn": "quota-real",
+  "check": "learner is told progress isn’t being saved",
+  "pass": true,
+  "detail": "Train · 7 of 20 A1 · Column addition with carrying · Level 1 Progress isn’t being saved on this device. Hint Work out 18 + 41 18+41. 0 ▾ 7 8 9 ⌫ 4 5 6 − 1 2 3 ."
+ },
+ {
+  "scn": "quota-real",
+  "check": "export still works and is newer than storage",
+  "pass": true,
+  "detail": "export 883 chars"
+ },
+ {
+  "scn": "quota-real",
+  "check": "Settings warns",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "scn": "quota-real",
+  "check": "after reload: answers given while full are lost",
+  "pass": null,
+  "detail": "first tries in state after reload: 6 (6 given)"
+ },
+ {
+  "scn": "quota-real",
+  "check": "no page errors",
+  "pass": true,
+  "detail": "[\"warning: Progress could not be saved on this device (storage blocked or full).\",\"warning: Could not save the session QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'mathPractice.trainSession.v1' exceeded the quota.\\n    at saveTrainSession (http://127.0.0\",\"warning: Could not save the session QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'mathPractice.trainSession.v1' exceeded the quota.\\n    at saveTrainSession (http://127.0.0\",\"warning: Could not save the session QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'mathPractice.trainSession.v1' exceeded the quota.\\n    at saveTrainSession (http://127.0.0\",\"warning: Could not save the session QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'mathPractice.trainSession.v1' exceeded the quota.\\n    at saveTrainSession (http://127.0.0\"]"
+ },
+ {
+  "scn": "corrupt:not-json",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Saved progress on this device couldn’t be read (it may be damaged, or from a\",\"loaded\":{\"skills\":0,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"placed\\\":0,\\\"\",\"warnings\":[\"warning: Saved progress unreadable: Expected property name or '}' in JSON at position 1 (line 1 column 2)\"]}"
+ },
+ {
+  "scn": "corrupt:json-null",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Saved progress on this device couldn’t be read (it may be damaged, or from a\",\"loaded\":{\"skills\":0,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"placed\\\":0,\\\"\",\"warnings\":[\"warning: Saved progress unreadable: Not a progress file\"]}"
+ },
+ {
+  "scn": "corrupt:json-array",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Saved progress on this device couldn’t be read (it may be damaged, or from a\",\"loaded\":{\"skills\":0,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"placed\\\":0,\\\"\",\"warnings\":[\"warning: Saved progress unreadable: Not a progress file\"]}"
+ },
+ {
+  "scn": "corrupt:newer-version",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Saved progress on this device couldn’t be read (it may be damaged, or from a\",\"loaded\":{\"skills\":0,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"placed\\\":0,\\\"\",\"warnings\":[\"warning: Saved progress unreadable: Progress file is from a newer version (v2)\",\"warning: Saved progress unreadable: Progress file is from a newer version (v2)\"]}"
+ },
+ {
+  "scn": "corrupt:wrong-types",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Some saved progress on this device was damaged. It has been repaired; levels\",\"loaded\":{\"skills\":0,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"placed\\\":0,\\\"\",\"warnings\":[\"warning: Saved progress repaired: [weekly target, pending, session, coast, stats, skills, log]\"]}"
+ },
+ {
+  "scn": "corrupt:bad-skill-records",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Some saved progress on this device was damaged. It has been repaired; levels\",\"loaded\":{\"skills\":3,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"hist\\\":{\\\"1\\\":\",\"warnings\":[\"warning: Saved progress repaired: [A1.place-value: mastered, A1.place-value: hist, A1.place-value: review, A1.add: mastered, A1.add: placed, A1.add: hist 1, A1.add: review]\"]}"
+ },
+ {
+  "scn": "corrupt:pending-ghost",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Start with a quick placement Skip what you already know. Next stop: A1 Whole\",\"loaded\":{\"skills\":0,\"wk\":8,\"pending\":{\"rescue\":{\"subskill\":\"Z9.ghost\",\"level\":2},\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"Couldn’t make this one.\\n\\nZ9.ghost, Level 2, isn’t available yet.\\n\\nSkip it\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"placed\\\":0,\\\"\",\"warnings\":[\"warning: Could not make problem {subskill: Z9.ghost, level: 2, kind: rescue} Error: Topic Z9 isn't built yet\\n    at topicModule (http://127.0.0.1:8851/src/ui/ctx.js:155:30)\\n    at makeProblem (http://127.0.0.1\",\"warning: Could not make problem {subskill: Z9.ghost, level: 2, kind: rescue} Error: Topic Z9 isn't built yet\\n    at topicModule (http://127.0.0.1:8851/src/ui/ctx.js:155:30)\\n    at makeProblem (http://127.0.0.1\"]}"
+ },
+ {
+  "scn": "corrupt:pending-level-9",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Some saved progress on this device was damaged. It has been repaired; levels\",\"loaded\":{\"skills\":0,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"placed\\\":0,\\\"\",\"warnings\":[\"warning: Saved progress repaired: [pending jump]\"]}"
+ },
+ {
+  "scn": "corrupt:older-shape",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Carry on with the placement Skip what you already know. Next stop: A1 Whole-\",\"loaded\":{\"skills\":2,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":2,\\\"placed\\\":0,\\\"\",\"warnings\":[]}"
+ },
+ {
+  "scn": "corrupt:older-shape-v0",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Carry on with the placement Skip what you already know. Next stop: A1 Whole-\",\"loaded\":{\"skills\":1,\"wk\":5,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":5},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":4,\\\"placed\\\":3,\\\"\",\"warnings\":[]}"
+ },
+ {
+  "scn": "corrupt:train-session-corrupt",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Your last Train session couldn’t be restored, so the next one starts fresh. \",\"loaded\":{\"skills\":0,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"placed\\\":0,\\\"\",\"warnings\":[\"warning: Saved Train session dropped: unexpected shape\"]}"
+ },
+ {
+  "scn": "corrupt:train-session-ghost",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Your last Train session couldn’t be restored, so the next one starts fresh. \",\"loaded\":{\"skills\":0,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"placed\\\":0,\\\"\",\"warnings\":[\"warning: Saved Train session dropped: unexpected shape\"]}"
+ },
+ {
+  "scn": "corrupt:train-session-not-json",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Start with a quick placement Skip what you already know. Next stop: A1 Whole\",\"loaded\":{\"skills\":0,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"placed\\\":0,\\\"\",\"warnings\":[\"warning: Saved Train session dropped: not readable\"]}"
+ },
+ {
+  "scn": "corrupt:placement-junk",
+  "check": "app starts, trains, other screens render",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Start with a quick placement Skip what you already know. Next stop: A1 Whole\",\"loaded\":{\"skills\":0,\"wk\":8,\"pending\":{\"rescue\":null,\"detour\":null,\"jump\":null}},\"train\":\"✓ Correct Train·1 of 20\",\"trainErr\":\"\",\"screens\":[],\"stored\":\"{\\\"v\\\":1,\\\"settings\\\":{\\\"weeklyTarget\\\":8},\\\"skills\\\":{\\\"A1.place-value\\\":{\\\"mastered\\\":0,\\\"placed\\\":0,\\\"\",\"warnings\":[]}"
+ }
+]

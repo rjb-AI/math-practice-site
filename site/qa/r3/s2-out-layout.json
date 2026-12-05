@@ -1,0 +1,38 @@
+[
+ {
+  "scn": "layout:landscape-844x390",
+  "check": "prompt and answer box both visible above the keypad",
+  "pass": true,
+  "detail": "{\"g1\":{\"vh\":390,\"vw\":844,\"keypad\":0,\"keypadH\":305,\"keypadLeft\":422,\"prompt\":{\"top\":122,\"bottom\":183,\"h\":61},\"boxes\":{\"top\":206,\"bottom\":258,\"h\":52},\"hscroll\":false,\"docH\":390,\"scrollY\":0},\"g2\":{\"vh\":390,\"vw\":844,\"keypad\":0,\"keypadH\":305,\"keypadLeft\":422,\"prompt\":{\"top\":122,\"bottom\":183,\"h\":61},\"boxes\":{\"top\":206,\"bottom\":258,\"h\":52},\"hscroll\":false,\"docH\":390,\"scrollY\":0},\"list\":{\"vh\":390,\"vw\":844,\"keypad\":0,\"keypadH\":305,\"keypadLeft\":422,\"prompt\":{\"top\":85,\"bottom\":176,\"h\":91},\"boxes\":{\"top\":272,\"bottom\":382,\"h\":110},\"hscroll\":false,\"docH\":697,\"scrollY\":163},\"typed\":true,\"verdict\":\"✓ Correct\"}"
+ },
+ {
+  "scn": "layout:landscape-844x390",
+  "check": "no sideways scroll, nothing pinned at top, text ≥ 20px",
+  "pass": true,
+  "detail": "{\"home\":{\"where\":\"home\",\"bad\":[],\"small\":[],\"over\":[],\"hscroll\":false,\"smallFont\":0,\"scrollY\":0,\"docH\":596},\"practice\":{\"where\":\"practice\",\"bad\":[],\"small\":[],\"over\":[],\"hscroll\":false,\"smallFont\":0,\"scrollY\":163,\"docH\":697}}"
+ },
+ {
+  "scn": "layout:zoom200-195x330",
+  "check": "prompt and answer box both visible above the keypad",
+  "pass": true,
+  "detail": "{\"g1\":{\"vh\":330,\"vw\":195,\"keypad\":162,\"keypadH\":162,\"keypadLeft\":0,\"prompt\":{\"top\":-123,\"bottom\":29,\"h\":152},\"boxes\":{\"top\":108,\"bottom\":160,\"h\":52},\"hscroll\":false,\"docH\":790,\"scrollY\":303},\"g2\":{\"vh\":330,\"vw\":195,\"keypad\":162,\"keypadH\":162,\"keypadLeft\":0,\"prompt\":{\"top\":-123,\"bottom\":29,\"h\":152},\"boxes\":{\"top\":108,\"bottom\":160,\"h\":52},\"hscroll\":false,\"docH\":790,\"scrollY\":303},\"list\":{\"vh\":330,\"vw\":195,\"keypad\":162,\"keypadH\":162,\"keypadLeft\":0,\"prompt\":{\"top\":-563,\"bottom\":-298,\"h\":265},\"boxes\":{\"top\":-182,\"bottom\":160,\"h\":342},\"hscroll\":false,\"docH\":1523,\"scrollY\":1041},\"typed\":true,\"verdict\":\"✓ Correct\"}"
+ },
+ {
+  "scn": "layout:zoom200-195x330",
+  "check": "no sideways scroll, nothing pinned at top, text ≥ 20px",
+  "pass": true,
+  "detail": "{\"home\":{\"where\":\"home\",\"bad\":[],\"small\":[],\"over\":[],\"hscroll\":false,\"smallFont\":0,\"scrollY\":0,\"docH\":1072},\"practice\":{\"where\":\"practice\",\"bad\":[],\"small\":[\"BUTTON.mi-key\\\"7\\\" 31x36\",\"BUTTON.mi-key\\\"8\\\" 31x36\",\"BUTTON.mi-key\\\"9\\\" 31x36\",\"BUTTON.mi-key\\\"⌫\\\" 31x36\",\"BUTTON.mi-key mi-fn\\\"▾\\\" 39x36\",\"BUTTON.mi-key\\\"4\\\" 31x36\",\"BUTTON.mi-key\\\"5\\\" 31x36\",\"BUTTON.mi-key\\\"6\\\" 31x36\",\"BUTTON.mi-key\\\"−\\\" 31x36\",\"BUTTON.mi-key mi-check mi-tall\\\"Check\\\" 39x117\",\"BUTTON.mi-key\\\"1\\\" 31x36\",\"BUTTON.mi-key\\\"2\\\" 31x36\"],\"over\":[\"SPAN.katex right=658\",\"math. right=658\",\"semantics. right=658\",\"mrow. right=658\",\"mn. right=658\",\"SPAN.katex-html right=658\",\"SPAN.katex-base right=658\",\"SPAN.mord right=658\"],\"hscroll\":false,\"smallFont\":1,\"scrollY\":1041,\"docH\":1523}}"
+ },
+ {
+  "scn": "layout:text200-390x660",
+  "check": "prompt and answer box both visible above the keypad",
+  "pass": true,
+  "detail": "{\"g1\":{\"vh\":660,\"vw\":390,\"keypad\":305,\"keypadH\":305,\"keypadLeft\":0,\"prompt\":{\"top\":14,\"bottom\":258,\"h\":244},\"boxes\":{\"top\":281,\"bottom\":346,\"h\":65},\"hscroll\":false,\"docH\":1156,\"scrollY\":311},\"g2\":{\"vh\":660,\"vw\":390,\"keypad\":305,\"keypadH\":305,\"keypadLeft\":0,\"prompt\":{\"top\":14,\"bottom\":258,\"h\":244},\"boxes\":{\"top\":281,\"bottom\":346,\"h\":65},\"hscroll\":false,\"docH\":1156,\"scrollY\":311},\"list\":{\"vh\":660,\"vw\":390,\"keypad\":305,\"keypadH\":305,\"keypadLeft\":0,\"prompt\":{\"top\":-437,\"bottom\":-11,\"h\":426},\"boxes\":{\"top\":158,\"bottom\":347,\"h\":189},\"hscroll\":false,\"docH\":2000,\"scrollY\":1136},\"typed\":true,\"verdict\":\"✓ Correct\"}"
+ },
+ {
+  "scn": "layout:text200-390x660",
+  "check": "no sideways scroll, nothing pinned at top, text ≥ 20px",
+  "pass": true,
+  "detail": "{\"home\":{\"where\":\"home\",\"bad\":[],\"small\":[],\"over\":[],\"hscroll\":false,\"smallFont\":0,\"scrollY\":0,\"docH\":1496},\"practice\":{\"where\":\"practice\",\"bad\":[],\"small\":[],\"over\":[\"SPAN.katex right=1244\",\"math. right=1244\",\"semantics. right=1244\",\"mrow. right=1244\",\"mn. right=1244\",\"SPAN.katex-html right=1244\",\"SPAN.katex-base right=1244\",\"SPAN.mord right=1244\"],\"hscroll\":false,\"smallFont\":0,\"scrollY\":1136,\"docH\":2000}}"
+ }
+]

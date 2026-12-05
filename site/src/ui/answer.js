@@ -1,18 +1,22 @@
 // One answer cycle: boxes + keypad (mountInput) -> Check -> feedback card -> Try again / Next.
 // Used by sessions, full-problem steps, sprints and test-outs.
 import { mountInput } from '../input/index.js';
-import { h, clear, VERDICT, valueText } from './dom.js';
+import { h, clear, VERDICT, valueText, armTapGuard } from './dom.js';
 import { mathHTML, texHTML } from './math.js';
 import { checkAnswer } from './ctx.js';
 
 const isRight = (v) => v === 'correct' || v === 'correct-note';
 
-// Height of whatever the input module fixed to the bottom of the screen (the keypad).
-function keypadHeight() {
+// Height of whatever the input module fixed to the bottom of the screen (the keypad) over the column `col`.
+// In landscape on a short screen the keypad sits in the right half beside the question (R3-3): it covers
+// nothing in the page column, so it counts as 0.
+function keypadHeight(col) {
   let max = 0;
+  const c = col && col.getBoundingClientRect();
   for (const el of document.body.querySelectorAll('*')) {
     if (getComputedStyle(el).position !== 'fixed') continue;
     const r = el.getBoundingClientRect();
+    if (!r.height || (c && c.width && (r.left >= c.right - 1 || r.right <= c.left + 1))) continue;
     if (r.bottom >= innerHeight - 2) max = Math.max(max, innerHeight - r.top);
   }
   return max;
@@ -34,10 +38,11 @@ export function askAnswer(area, fb, opts) {
   const sumText = opts.summary ? h('span.qsum-t', { html: mathHTML(opts.summary) }) : null;
   const sum = opts.summary ? h('button.qsum', { type: 'button', hidden: true, 'aria-expanded': 'false', onclick: () => {
     const open = !sum.classList.contains('open'); sum.classList.toggle('open', open); sum.setAttribute('aria-expanded', String(open));
-    sumHint.textContent = open ? 'Hide' : 'Show all';
-  } }, h('span.qsum-k', 'Question'), sumText, null) : null;
-  const sumHint = h('span.qsum-h', 'Show all');
-  if (sum) sum.append(sumHint);
+    sumHint.textContent = open ? '▾' : '▸';
+  } }, h('span.qsum-k', 'Question'), null, sumText) : null;
+  // R3-9: a chevron instead of "Show all", so the row stays one line at 200% text and on narrow screens
+  const sumHint = h('span.qsum-h', { 'aria-hidden': 'true' }, '▸');
+  if (sum) { sum.setAttribute('aria-label', 'Question: tap to show it all'); sum.insertBefore(sumHint, sumText); }
   clear(area).append(...(sum ? [sum] : []), box, msg);
   clear(fb);
 
@@ -47,6 +52,7 @@ export function askAnswer(area, fb, opts) {
     if (prev != null) { try { input.setValue(prev); } catch { /* ignore */ } }
     if (attempts > 0 && attempts < tries && prev == null) msg.textContent = 'You’ve had one try at this one already.';
     document.body.classList.add('answering');
+    addEventListener('resize', onResize); // turning the phone moves the keypad (R3-3): make room again
     if (sum) {
       addEventListener('scroll', onScroll, { passive: true });
       const items = box.querySelector('.mi-items');
@@ -61,7 +67,7 @@ export function askAnswer(area, fb, opts) {
   // reserve room for the keypad and keep the answer boxes 8 px above it
   function place() {
     if (!input) return;
-    const kh = keypadHeight();
+    const kh = keypadHeight(area);
     if (opts.spacer) opts.spacer.style.height = (kh ? kh + 8 : 0) + 'px';
     const fit = () => { const r = box.getBoundingClientRect(); const want = r.bottom - (innerHeight - kh - 8); if (want > 0) scrollBy(0, want); };
     fit();
@@ -102,12 +108,15 @@ export function askAnswer(area, fb, opts) {
     const items = box.querySelector('.mi-items');
     if (!items || !sum) return;
     items.style.maxHeight = ''; items.style.overflowY = '';
-    const kh = keypadHeight();
+    const kh = keypadHeight(area);
     const room = innerHeight - kh - 16 - 56 - (box.getBoundingClientRect().height - items.getBoundingClientRect().height);
-    if (items.scrollHeight > room + 1 && room >= 110) { items.style.maxHeight = room + 'px'; items.style.overflowY = 'auto'; }
+    if (items.scrollHeight > room + 1 && room >= 54) { items.style.maxHeight = room + 'px'; items.style.overflowY = 'auto'; }
   }
 
+  let resizeRaf = 0;
+  const onResize = () => { if (!resizeRaf) resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; sizeList(); place(); }); };
   function unmount() {
+    removeEventListener('resize', onResize); if (resizeRaf) cancelAnimationFrame(resizeRaf); resizeRaf = 0;
     if (sum) { removeEventListener('scroll', onScroll); if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
     if (mo) { mo.disconnect(); mo = null; }
     try { input?.destroy(); } catch (e) { console.warn('input destroy failed', e); }
@@ -141,6 +150,7 @@ export function askAnswer(area, fb, opts) {
     const s = VERDICT[v] || VERDICT.wrong;
     const c = h(`div.fb.${s.cls}`, { role: 'status' }, h('p.verdict', h('span.icon', { 'aria-hidden': 'true' }, s.icon), ' ', s.word), ...kids);
     clear(fb).append(c);
+    armTapGuard(); // the card replaces the boxes under the finger: a second tap of a double tap is ignored (R3-1)
     requestAnimationFrame(() => {
       const top = c.getBoundingClientRect().top;
       const btn = focus || c.querySelector('button');
@@ -153,7 +163,7 @@ export function askAnswer(area, fb, opts) {
   }
 
   function showRetry(v, note, extra) {
-    const again = h('button.btn.primary', { onclick: () => { clear(fb); mount(last); } }, 'Try again');
+    const again = h('button.btn.primary', { onclick: () => { clear(fb); mount(last); armTapGuard(); } }, 'Try again');
     const lines = [];
     if (note) lines.push(h('p', note));
     else if (v === 'right-value') lines.push(h('p', 'Right value, wrong form. Check the form asked for.'));

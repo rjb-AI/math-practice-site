@@ -1,6 +1,6 @@
 // Fluency sprint: 60 seconds on one sub-skill you have already learned. One try each; best score kept per sub-skill
 // in the engine state (sprintPool / recordSprint), so it travels with export/import.
-import { h, clear } from './dom.js';
+import { h, clear, armTapGuard } from './dom.js';
 import { mathHTML } from './math.js';
 import { askAnswer } from './answer.js';
 import { ctx, makeProblem, persist, topicOf, subName } from './ctx.js';
@@ -50,6 +50,7 @@ function start(view, it) {
     clear(view).append(h('p.hdr', h('b', 'Sprint'), h('span', '·'), clock, h('span', '·'), h('span', `${s.right} right`)),
       h('p.sub', `${subName(it.subskill)} · Level ${it.level}`), box, area, fbEl,
       h('div.foot', h('button.btn', { onclick: stop }, 'Stop')), spacer);
+    armTapGuard(); // R3-1
     tick();
     let prob;
     try { prob = await makeProblem(it.subskill, it.level); } catch (e) { console.warn(e); return stop(); }

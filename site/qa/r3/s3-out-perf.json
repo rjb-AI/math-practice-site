@@ -1,0 +1,38 @@
+[
+ {
+  "scn": "perf",
+  "check": "first load transfer (to Home, uncompressed python server)",
+  "pass": null,
+  "detail": "1328 KB in 45 requests"
+ },
+ {
+  "scn": "perf",
+  "check": "extra transfer for each topic’s first problem (KB)",
+  "pass": null,
+  "detail": "{\"A1\":52.2,\"A2\":19.4,\"A3\":84.8,\"A4\":28.6,\"A5\":27,\"A6\":32.1,\"A7\":170.2,\"A8\":1.3,\"A9\":33.3,\"A10\":13.7,\"F56\":21.7}"
+ },
+ {
+  "scn": "perf",
+  "check": "largest responses this visit",
+  "pass": null,
+  "detail": "[\"vendor/katex/katex.js 589 KB\",\"data/skills.json 458 KB\",\"src/gen/A3.js 56 KB\",\"src/gen/A8.js 43 KB\",\"src/figure/charts.js 40 KB\",\"src/figure/geometry.js 36 KB\",\"src/input/index.js 33 KB\",\"src/gen/A9.js 32 KB\",\"src/gen/A6.js 31 KB\",\"vendor/katex/fonts/KaTeX_AMS-Regular.woff2 28 KB\",\"src/gen/A4.js 27 KB\",\"src/gen/A5.js 26 KB\"]"
+ },
+ {
+  "scn": "perf",
+  "check": "time to first problem (local)",
+  "pass": null,
+  "detail": "cold 336 ms, warm 201 ms, warm2 177 ms"
+ },
+ {
+  "scn": "perf",
+  "check": "time to first problem (fast-3g)",
+  "pass": null,
+  "detail": "cold 9943 ms, warm 872 ms, warm2 871 ms"
+ },
+ {
+  "scn": "perf",
+  "check": "memory: Home → after a 20-problem Train → after 20 more in practice",
+  "pass": null,
+  "detail": "{\"home\":{\"heapMB\":3.3,\"nodes\":65,\"listeners\":27},\"afterTrain\":{\"heapMB\":5,\"nodes\":4323,\"listeners\":235},\"afterPractice\":{\"heapMB\":5.7,\"nodes\":15702,\"listeners\":639},\"served\":20}"
+ }
+]

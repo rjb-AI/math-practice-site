@@ -1,0 +1,92 @@
+[
+ {
+  "scn": "offline",
+  "check": "Train on a loaded topic keeps working offline",
+  "pass": true,
+  "detail": "✓ Correct | ✓ Correct | ✓ Correct | ✓ Correct"
+ },
+ {
+  "scn": "offline",
+  "check": "a topic not yet loaded (A5) → clear message",
+  "pass": true,
+  "detail": "Free practice · 0 done · 0 right first try A5 · Percentage of an amount · Level 1 Practice doesn’t count as progress. L1 L2 L3 L4 Couldn’t make this one. Percentage of an amount, Level 1, isn’t availa"
+ },
+ {
+  "scn": "offline",
+  "check": "#topics renders offline",
+  "pass": true,
+  "detail": "Topics A B C D E F Levels gained per sub-skill (4 each). Free practice never counts as progress. Test out of a"
+ },
+ {
+  "scn": "offline",
+  "check": "#settings renders offline",
+  "pass": true,
+  "detail": "Settings Weekly target Export Import Reset Weekly target New levels to gain each week. − 8 + Save target Expor"
+ },
+ {
+  "scn": "offline",
+  "check": "#sprint renders offline",
+  "pass": true,
+  "detail": "Fluency sprint Sprints use levels you’ve already learned. Train first, then come back to build speed. Train Ho"
+ },
+ {
+  "scn": "offline",
+  "check": "#full?list=1 renders offline",
+  "pass": true,
+  "detail": "Full problems Multi-step problems, answered one step at a time. A wrong step can send you to drill it. A1 A2 A"
+ },
+ {
+  "scn": "offline",
+  "check": "#home renders offline",
+  "pass": true,
+  "detail": "Math practice Next A1 Whole-number operations Value of a digit (the 7 in 3 742 is worth 700) · Level 1 0 of 8 "
+ },
+ {
+  "scn": "offline",
+  "check": "back online: A5 loads without a reload",
+  "pass": true,
+  "detail": "Free practice · 0 done · 0 right first try A5 · Reverse percentage: find the original · Level 1 Practice doesn’t count as progress. L1 L2 L3 L4 Hint After a 20 "
+ },
+ {
+  "scn": "offline",
+  "check": "back online: placement / topics list still shows A5",
+  "pass": null,
+  "detail": "Math practice Next A1 Whole-number operations Value of a digit (the 7 in 3 742 is worth 700) · Level 1 0 of 8 levels thi"
+ },
+ {
+  "scn": "offline",
+  "check": "reload offline",
+  "pass": null,
+  "detail": "page.reload: net::ERR_INTERNET_DISCONNECTED"
+ },
+ {
+  "scn": "offline",
+  "check": "reload while offline shows the app",
+  "pass": false,
+  "detail": "Tap the dino to play\n\nTry:\n\nChecking the network cables, modem, and router\nReconnecting to Wi-Fi\nERR_INTERNET_DISCONNECT"
+ },
+ {
+  "scn": "offline",
+  "check": "page errors",
+  "pass": null,
+  "detail": "[\"warning: Could not make problem {subskill: A5.percent-of, level: 1, kind: practice} TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:8852/src/gen/A5.js\"]"
+ },
+ {
+  "scn": "offline2",
+  "check": "session plan topics / loaded before going offline",
+  "pass": null,
+  "detail": "{\"items\":\"A4,A4,A7,A4,A4,A4,A7,A4,A4,A7,A4,A4,A4,A7,A4,A4,A7,A4,A7,A4\",\"loaded0\":[\"A4\"]}"
+ },
+ {
+  "scn": "offline2",
+  "check": "what the learner sees offline",
+  "pass": null,
+  "detail": "[\"Train·2 of 20 ✓ Correct\",\"ERR Couldn’t make this one. Here’s another. @Train·3 of 20\",\"Train·3 of 20 ✓ Correct\",\"Train·4 of 20 ✓ Correct\",\"Train·5 of 20 ✓ Correct\",\"ERR Couldn’t make this one. Here’s another. @Train·6 of 20\",\"Train·6 of 20 ✓ Correct\",\"Train·7 of 20 ✓ Correct\",\"ERR Couldn’t make this one. Here’s another. @Train·8 of 20\",\"Train·8 of 20 ✓ Correct\",\"Train·9 of 20 ✓ Correct\",\"Train·10 of 20 ✓ Correct\",\"Train·11 of 20 ✓ Correct\",\"Train·12 of 20 ✓ Correct\",\"Train·13 of 20 ✓ Correct\",\"ERR Couldn’t make this one. Here’s another. @Train·14 of 20\",\"Train·14 of 20 ✓ Correct\",\"Train·15 of 20 ✓ Correct\",\"ERR Couldn’t make this one. Here’s another. @Train·16 of 20\",\"Train·16 of 20 ✓ Correct\",\"ERR Couldn’t make this one. Here’s another. @Train·17 of 20\",\"Train·17 of 20 ✓ Correct\",\"DONE\"]"
+ },
+ {
+  "scn": "offline2",
+  "check": "end screen",
+  "pass": null,
+  "detail": "Session done 4 levels gained Divide decimals: Levels 2–3 Round to a number of decimal places: Levels 2–3 Accuracy: 17 of 17 right first try (100%) Weekly target: 4 of 8 levels this week Next: A4 Decimals · Divide decimals · Level 4 Train again Home"
+ }
+]

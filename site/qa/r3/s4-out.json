@@ -1,0 +1,26 @@
+[
+ {
+  "scn": "iframe:same-origin+scripts, plain server",
+  "check": "loads and trains",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Start with a quick placement Skip what you already know. Next stop: A1 Whole-number operations. Test out o\",\"train\":\"✓ Correct | ✗ Not quite | ✓ Correct || export 808 chars, msg: Text selected. Copy it with your phone’s Copy. || reset: Reset Erase all progress Progress erased.\",\"storage\":\"localStorage ok, keys=1\",\"consoleErrors\":[],\"dialogs\":[],\"downloads\":[]}"
+ },
+ {
+  "scn": "iframe:scripts only, plain server",
+  "check": "shows \"couldn’t start here\" with Try again instead of an endless Loading",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice This page couldn’t start here. Its files were blocked. This can happen when the page is shown inside another page. Open it in its own tab, or try again. Try again Open it in its own tab\",\"storage\":\"n/a\",\"ms\":5}"
+ },
+ {
+  "scn": "iframe:scripts only, CORS server",
+  "check": "loads and trains",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Progress isn’t being saved on this device. Use Settings → Export to keep a copy. Settings → Export Start w\",\"train\":\"✓ Correct | ✗ Not quite | ✓ Correct || export 808 chars, msg: Text selected. Copy it with your phone’s Copy. || reset: Reset Erase all progress Progress erased.\",\"storage\":\"localStorage throws SecurityError\",\"consoleErrors\":[\"warning: Could not save the session SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' \",\"warning: Progress could not be saved on this device (storage blocked or full).\"],\"dialogs\":[],\"downloads\":[]}"
+ },
+ {
+  "scn": "iframe:same-origin+scripts+downloads+modals absent, CORS",
+  "check": "loads and trains",
+  "pass": true,
+  "detail": "{\"home\":\"Math practice Start with a quick placement Skip what you already know. Next stop: A1 Whole-number operations. Test out o\",\"train\":\"✓ Correct | ✗ Not quite | ✓ Correct || export 808 chars, msg: Text selected. Copy it with your phone’s Copy. || reset: Reset Erase all progress Progress erased.\",\"storage\":\"localStorage ok, keys=1\",\"consoleErrors\":[],\"dialogs\":[],\"downloads\":[]}"
+ }
+]
